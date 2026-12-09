@@ -3,270 +3,540 @@
     "slug": "nuxt-intro",
     "label": "Nuxt Introduction",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "labels": {
+      "en": "Nuxt Introduction",
+      "fr": "Introduction à Nuxt",
+      "ru": "Введение в Nuxt",
+      "zh": "Nuxt 简介"
+    }
   },
   {
     "slug": "directory-structure",
     "label": "Directory Structure",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "labels": {
+      "en": "Directory Structure",
+      "fr": "Structure de répertoires",
+      "ru": "Структура каталогов",
+      "zh": "目录结构"
+    }
   },
   {
     "slug": "nuxt-config",
     "label": "Nuxt Config",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "labels": {
+      "en": "Nuxt Config",
+      "fr": "Configuration Nuxt",
+      "ru": "Конфигурация Nuxt",
+      "zh": "Nuxt 配置"
+    }
   },
   {
     "slug": "runtime-config",
     "label": "Runtime Config",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "labels": {
+      "en": "Runtime Config",
+      "fr": "Configuration du runtime",
+      "ru": "Конфигурация рантайма",
+      "zh": "运行时配置"
+    }
   },
   {
     "slug": "environment-variables",
     "label": "Environment Variables",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "labels": {
+      "en": "Environment Variables",
+      "fr": "Variables d'environnement",
+      "ru": "Переменные окружения",
+      "zh": "环境变量"
+    }
   },
   {
     "slug": "auto-imports",
     "label": "Auto-imports",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "labels": {
+      "en": "Auto-imports",
+      "fr": "Imports automatiques",
+      "ru": "Автоматический импорт",
+      "zh": "自动导入"
+    }
   },
   {
     "slug": "typescript-support",
     "label": "TypeScript Support",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "labels": {
+      "en": "TypeScript Support",
+      "fr": "Support TypeScript",
+      "ru": "Поддержка TypeScript",
+      "zh": "TypeScript 支持"
+    }
   },
   {
     "slug": "dev-only",
     "label": "Dev-only",
     "group": "Foundations",
-    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only"
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "labels": {
+      "en": "Dev-only",
+      "fr": "Dev-only",
+      "ru": "Только для разработки",
+      "zh": "仅开发环境"
+    }
   },
   {
     "slug": "rendering-modes",
     "label": "Rendering Modes",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "labels": {
+      "en": "Rendering Modes",
+      "fr": "Modes de rendu",
+      "ru": "Режимы рендеринга",
+      "zh": "渲染模式"
+    }
   },
   {
     "slug": "ssr",
     "label": "Server-Side Rendering",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "labels": {
+      "en": "Server-Side Rendering",
+      "fr": "Rendu côté serveur",
+      "ru": "Рендеринг на стороне сервера",
+      "zh": "服务器端渲染"
+    }
   },
   {
     "slug": "hydration",
     "label": "Hydration",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "labels": {
+      "en": "Hydration",
+      "fr": "Hydratation",
+      "ru": "Гидратация",
+      "zh": "水合"
+    }
   },
   {
     "slug": "spa",
     "label": "SPA",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "labels": {
+      "en": "SPA",
+      "fr": "SPA",
+      "ru": "SPA",
+      "zh": "SPA"
+    }
   },
   {
     "slug": "static-generation",
     "label": "Static Generation",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "labels": {
+      "en": "Static Generation",
+      "fr": "Génération statique",
+      "ru": "Статическая генерация",
+      "zh": "静态生成"
+    }
   },
   {
     "slug": "nitro",
     "label": "Nitro",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "labels": {
+      "en": "Nitro",
+      "fr": "Nitro",
+      "ru": "Nitro",
+      "zh": "Nitro"
+    }
   },
   {
     "slug": "server-routes",
     "label": "Server Routes",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "labels": {
+      "en": "Server Routes",
+      "fr": "Routes serveur",
+      "ru": "Серверные маршруты",
+      "zh": "服务器路由"
+    }
   },
   {
     "slug": "caching",
     "label": "Caching",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "labels": {
+      "en": "Caching",
+      "fr": "Mise en cache",
+      "ru": "Кэширование",
+      "zh": "缓存"
+    }
   },
   {
     "slug": "payload-extraction",
     "label": "Payload Extraction",
     "group": "Rendering",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "labels": {
+      "en": "Payload Extraction",
+      "fr": "Extraction du payload",
+      "ru": "Извлечение полезной нагрузки",
+      "zh": "载荷提取"
+    }
   },
   {
     "slug": "pages",
     "label": "Pages",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "labels": {
+      "en": "Pages",
+      "fr": "Pages",
+      "ru": "Страницы",
+      "zh": "页面"
+    }
   },
   {
     "slug": "layouts",
     "label": "Layouts",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "labels": {
+      "en": "Layouts",
+      "fr": "Mises en page",
+      "ru": "Макеты",
+      "zh": "布局"
+    }
   },
   {
     "slug": "components",
     "label": "Components",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "labels": {
+      "en": "Components",
+      "fr": "Composants",
+      "ru": "Компоненты",
+      "zh": "组件"
+    }
   },
   {
     "slug": "composables",
     "label": "Composables",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "labels": {
+      "en": "Composables",
+      "fr": "Composables",
+      "ru": "Компонуемые функции",
+      "zh": "组合式函数"
+    }
   },
   {
     "slug": "plugins",
     "label": "Plugins",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "labels": {
+      "en": "Plugins",
+      "fr": "Plugins",
+      "ru": "Плагины",
+      "zh": "插件"
+    }
   },
   {
     "slug": "modules",
     "label": "Modules",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "labels": {
+      "en": "Modules",
+      "fr": "Modules",
+      "ru": "Модули",
+      "zh": "模块"
+    }
   },
   {
     "slug": "middleware",
     "label": "Middleware",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "labels": {
+      "en": "Middleware",
+      "fr": "Middleware",
+      "ru": "Middleware",
+      "zh": "中间件"
+    }
   },
   {
     "slug": "error-handling",
     "label": "Error Handling",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
   },
   {
     "slug": "error-page",
     "label": "Error Page",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error"
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "labels": {
+      "en": "Error Page",
+      "fr": "Page d'erreur",
+      "ru": "Страница ошибки",
+      "zh": "错误页面"
+    }
   },
   {
     "slug": "dynamic-routes",
     "label": "Dynamic Routes",
     "group": "App structure",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "labels": {
+      "en": "Dynamic Routes",
+      "fr": "Routes dynamiques",
+      "ru": "Динамические маршруты",
+      "zh": "动态路由"
+    }
   },
   {
     "slug": "use-async-data",
     "label": "useAsyncData",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data"
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "labels": {
+      "en": "useAsyncData",
+      "fr": "useAsyncData",
+      "ru": "useAsyncData",
+      "zh": "useAsyncData"
+    }
   },
   {
     "slug": "use-fetch",
     "label": "useFetch",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch"
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "labels": {
+      "en": "useFetch",
+      "fr": "useFetch",
+      "ru": "useFetch",
+      "zh": "useFetch"
+    }
   },
   {
     "slug": "use-state",
     "label": "useState",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state"
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "labels": {
+      "en": "useState",
+      "fr": "useState",
+      "ru": "useState",
+      "zh": "useState"
+    }
   },
   {
     "slug": "state-management",
     "label": "State Management",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "labels": {
+      "en": "State Management",
+      "fr": "Gestion d'état",
+      "ru": "Управление состоянием",
+      "zh": "状态管理"
+    }
   },
   {
     "slug": "api-handlers",
     "label": "API Handlers",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "labels": {
+      "en": "API Handlers",
+      "fr": "Gestionnaires d'API",
+      "ru": "Обработчики API",
+      "zh": "API 处理器"
+    }
   },
   {
     "slug": "server-api",
     "label": "Server API",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "labels": {
+      "en": "Server API",
+      "fr": "API serveur",
+      "ru": "Серверный API",
+      "zh": "服务器 API"
+    }
   },
   {
     "slug": "validation",
     "label": "Validation",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "labels": {
+      "en": "Validation",
+      "fr": "Validation",
+      "ru": "Валидация",
+      "zh": "验证"
+    }
   },
   {
     "slug": "form-handling",
     "label": "Form Handling",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "labels": {
+      "en": "Form Handling",
+      "fr": "Gestion des formulaires",
+      "ru": "Обработка форм",
+      "zh": "表单处理"
+    }
   },
   {
     "slug": "seo-meta",
     "label": "SEO & Meta",
     "group": "Data",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "labels": {
+      "en": "SEO & Meta",
+      "fr": "SEO et méta",
+      "ru": "SEO и метаданные",
+      "zh": "SEO 与元数据"
+    }
   },
   {
     "slug": "devtools",
     "label": "DevTools",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools"
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "labels": {
+      "en": "DevTools",
+      "fr": "DevTools",
+      "ru": "DevTools",
+      "zh": "DevTools"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "labels": {
+      "en": "Deployment",
+      "fr": "Déploiement",
+      "ru": "Деплой",
+      "zh": "部署"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "image-module",
     "label": "Image Module",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "labels": {
+      "en": "Image Module",
+      "fr": "Module Image",
+      "ru": "Модуль изображений",
+      "zh": "图片模块"
+    }
   },
   {
     "slug": "fonts",
     "label": "Fonts",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "labels": {
+      "en": "Fonts",
+      "fr": "Polices",
+      "ru": "Шрифты",
+      "zh": "字体"
+    }
   },
   {
     "slug": "css",
     "label": "CSS",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling"
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "labels": {
+      "en": "CSS",
+      "fr": "CSS",
+      "ru": "CSS",
+      "zh": "CSS"
+    }
   },
   {
     "slug": "i18n",
     "label": "i18n",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "labels": {
+      "en": "i18n",
+      "fr": "i18n",
+      "ru": "i18n",
+      "zh": "i18n"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   },
   {
     "slug": "security",
     "label": "Security",
     "group": "Ecosystem",
-    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication"
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "labels": {
+      "en": "Security",
+      "fr": "Sécurité",
+      "ru": "Безопасность",
+      "zh": "安全"
+    }
   }
 ]
