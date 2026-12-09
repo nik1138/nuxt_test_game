@@ -1,17 +1,272 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "nuxt-intro",
+    "label": "Nuxt Introduction",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "directory-structure",
+    "label": "Directory Structure",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "nuxt-config",
+    "label": "Nuxt Config",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config"
+  },
+  {
+    "slug": "runtime-config",
+    "label": "Runtime Config",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config"
+  },
+  {
+    "slug": "environment-variables",
+    "label": "Environment Variables",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env"
+  },
+  {
+    "slug": "auto-imports",
+    "label": "Auto-imports",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports"
+  },
+  {
+    "slug": "typescript-support",
+    "label": "TypeScript Support",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript"
+  },
+  {
+    "slug": "dev-only",
+    "label": "Dev-only",
+    "group": "Foundations",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only"
+  },
+  {
+    "slug": "rendering-modes",
+    "label": "Rendering Modes",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+  },
+  {
+    "slug": "ssr",
+    "label": "Server-Side Rendering",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+  },
+  {
+    "slug": "hydration",
+    "label": "Hydration",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration"
+  },
+  {
+    "slug": "spa",
+    "label": "SPA",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+  },
+  {
+    "slug": "static-generation",
+    "label": "Static Generation",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering"
+  },
+  {
+    "slug": "nitro",
+    "label": "Nitro",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine"
+  },
+  {
+    "slug": "server-routes",
+    "label": "Server Routes",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+  },
+  {
+    "slug": "caching",
+    "label": "Caching",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine"
+  },
+  {
+    "slug": "payload-extraction",
+    "label": "Payload Extraction",
+    "group": "Rendering",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering"
+  },
+  {
+    "slug": "pages",
+    "label": "Pages",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages"
+  },
+  {
+    "slug": "layouts",
+    "label": "Layouts",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts"
+  },
+  {
+    "slug": "components",
+    "label": "Components",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components"
+  },
+  {
+    "slug": "composables",
+    "label": "Composables",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables"
+  },
+  {
+    "slug": "plugins",
+    "label": "Plugins",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins"
+  },
+  {
+    "slug": "modules",
+    "label": "Modules",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules"
+  },
+  {
+    "slug": "middleware",
+    "label": "Middleware",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling"
+  },
+  {
+    "slug": "error-page",
+    "label": "Error Page",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error"
+  },
+  {
+    "slug": "dynamic-routes",
+    "label": "Dynamic Routes",
+    "group": "App structure",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing"
+  },
+  {
+    "slug": "use-async-data",
+    "label": "useAsyncData",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data"
+  },
+  {
+    "slug": "use-fetch",
+    "label": "useFetch",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch"
+  },
+  {
+    "slug": "use-state",
+    "label": "useState",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state"
+  },
+  {
+    "slug": "state-management",
+    "label": "State Management",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management"
+  },
+  {
+    "slug": "api-handlers",
+    "label": "API Handlers",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+  },
+  {
+    "slug": "server-api",
+    "label": "Server API",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server"
+  },
+  {
+    "slug": "validation",
+    "label": "Validation",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching"
+  },
+  {
+    "slug": "form-handling",
+    "label": "Form Handling",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching"
+  },
+  {
+    "slug": "seo-meta",
+    "label": "SEO & Meta",
+    "group": "Data",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta"
+  },
+  {
+    "slug": "devtools",
+    "label": "DevTools",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing"
+  },
+  {
+    "slug": "image-module",
+    "label": "Image Module",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images"
+  },
+  {
+    "slug": "fonts",
+    "label": "Fonts",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts"
+  },
+  {
+    "slug": "css",
+    "label": "CSS",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling"
+  },
+  {
+    "slug": "i18n",
+    "label": "i18n",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance"
+  },
+  {
+    "slug": "security",
+    "label": "Security",
+    "group": "Ecosystem",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication"
   }
 ]
