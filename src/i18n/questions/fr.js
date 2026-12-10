@@ -726,7 +726,7 @@ export const questions = [
       "Inliner chaque appel API dans la page"
     ],
     "correctIndex": 1,
-    "explanation": "Nuxt prend en charge des stratégies d'hydratation paresseuse pour que les composants lourds ne s'hydratent que lorsqu'ils sont visibles ou inactifs, améliorant ainsi les performances de chargement.",
+    "explanation": "Nuxt prend en charge des stratégies d'hydratation paresseuse pour que les composants lourds ne s'hydratent que lorsqu'ils sont visibles ou que le navigateur est inactif, ce qui améliore les performances de chargement.",
     "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
     "topics": [
       "performance",
@@ -1003,7 +1003,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "const { data, pending } = await useFetch(\"/api/items\")\n\nQue indique pending dans Nuxt ?",
+    "question": "const { data, pending } = await useFetch(\"/api/items\")\n\nQu'indique pending dans Nuxt ?",
     "options": [
       "Si le composant est hydraté",
       "Si la requête fetch est actuellement en cours",
@@ -1689,7 +1689,7 @@ export const questions = [
       "Il diffère le chargement du composant jusqu'à son besoin"
     ],
     "correctIndex": 3,
-    "explanation": "Nuxt auto-importe les composants préfixés Lazy comme composants asynchrones, en les découpant en code jusqu'à leur rendu.",
+    "explanation": "Nuxt auto-importe les composants préfixés Lazy comme composants asynchrones, en découpant leur code en morceaux séparés chargés à la demande jusqu'au rendu.",
     "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
     "topics": [
       "performance",
@@ -3856,7 +3856,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Comment active-t-on généralement un module Nuxt tiers dans un projet ?",
     "options": [
-      "En l’importent dans app.vue",
+      "En l'important dans app.vue",
       "En le plaçant dans app/pages/",
       "En l’ajoutant au tableau modules de nuxt.config",
       "En nommant un fichier avec .module.vue"
