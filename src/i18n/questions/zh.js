@@ -3698,7 +3698,7 @@ export const questions = [
     "type": "theoretical",
     "question": "@nuxt/image 为优化图片提供了哪个组件？",
     "options": [
-      "<img> (native only)",
+      "<img>（仅原生）",
       "<NuxtImg>",
       "<ImageOptimizer>",
       "<Picture>"
@@ -3785,7 +3785,7 @@ export const questions = [
   {
     "id": 215,
     "type": "theoretical",
-    "question": "Nuxt 应用中的密钥 API 密钥应存放在哪里？",
+    "question": "Nuxt 应用中的机密 API 密钥应存放在哪里？",
     "options": [
       "存放在 runtimeConfig.public 中，使其随处可用",
       "存放在 app.vue 中作为常量",

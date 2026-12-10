@@ -11,7 +11,7 @@ export const questions = [
       "Инструмент сборки, создающий только статические HTML-файлы"
     ],
     "correctIndex": 0,
-    "explanation": "Nuxt — это opinionated мета-фреймворк на Vue, предоставляющий файловую маршрутизацию, рендеринг на стороне сервера, автоимпорт и серверный движок Nitro.",
+    "explanation": "Nuxt — это мета-фреймворк с чёткими собственными соглашениями, построенный на Vue и предоставляющий файловую маршрутизацию, рендеринг на стороне сервера, автоимпорт и серверный движок Nitro.",
     "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
     "topics": [
       "nuxt-intro"
@@ -2302,7 +2302,7 @@ export const questions = [
       "getHeader"
     ],
     "correctIndex": 2,
-    "explanation": "getQuery разбирает строку запроса запроса в обработчике событий Nitro.",
+    "explanation": "getQuery разбирает строку запроса в обработчике событий Nitro.",
     "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
     "topics": [
       "api-handlers",
@@ -3740,7 +3740,7 @@ export const questions = [
       "css"
     ],
     "correctIndex": 3,
-    "explanation": "Массив css в nuxt.config перечисляет пути глобальных таблиц стилей, которые Nuxt внедряет в приложение; компонентно-область стили используют <style scoped> в файлах .vue.",
+    "explanation": "Массив css в nuxt.config перечисляет пути глобальных таблиц стилей, которые Nuxt внедряет в приложение; стили с областью действия компонента используют <style scoped> в файлах .vue.",
     "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
     "topics": [
       "css"
