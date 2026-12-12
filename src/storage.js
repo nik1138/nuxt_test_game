@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'nuxt-test-game-question-mode',
   questionTopics: 'nuxt-test-game-question-topics',
   gameMode: 'nuxt-test-game-game-mode',
+  timer: 'nuxt-test-game-timer',
 };
 
 export function readStoredValue(key) {
