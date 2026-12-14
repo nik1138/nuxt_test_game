@@ -6690,7 +6690,7 @@ export const questions = [
   {
     "id": 378,
     "type": "practical",
-    "question": "```\n// server/api/feedback.post.ts\nexport default defineEventHandler(async (event) => {\n  const body = await readBody(event)\n  if (!body.email?.includes(\"@\")) throw createError({ statusCode: 400, statusMessage: \"Bad email\" })\n  return { ok: true }\n})\n\n// page submits { email: \"no-at-sign\" } as JSON. Quelle est la réponse ?\n```",
+    "question": "```\n// server/api/feedback.post.ts\nexport default defineEventHandler(async (event) => {\n  const body = await readBody(event)\n  if (!body.email?.includes(\"@\")) throw createError({ statusCode: 400, statusMessage: \"Bad email\" })\n  return { ok: true }\n})\n\n// page submits { email: \"no-at-sign\" } as JSON. What is the response?\n```",
     "options": [
       "200 avec { ok: true }, car les handlers serveur font confiance au JSON soumis",
       "200 avec l'email renvoyé, car la validation est réservée au navigateur",
@@ -6906,7 +6906,7 @@ export const questions = [
   {
     "id": 390,
     "type": "practical",
-    "question": "```\n// nuxt.config.ts\nexport default defineNuxtConfig({ experimental: { payloadExtraction: true } })\n\n// les pages /a et /b sont prérendues. Cliquer de /a vers /b dans le navigateur va...\n```",
+    "question": "```\n// nuxt.config.ts\nexport default defineNuxtConfig({ experimental: { payloadExtraction: true } })\n\n// pages /a and /b are prerendered. Clicking from /a to /b in the browser will...\n```",
     "options": [
       "Toujours faire un rechargement complet et rendre /b côté serveur",
       "Récupérer de nouveau le bundle client complet avant le routage",
@@ -8897,6 +8897,15944 @@ export const questions = [
     "topics": [
       "modules",
       "components"
+    ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Quelle paire décrit le mieux les deux moitiés d'une application Nuxt universelle ?",
+    "options": [
+      "Une application Vue rendue dans le navigateur plus un moteur serveur Nuxt distinct",
+      "Un client React plus un backend PHP",
+      "Une coque HTML statique plus uniquement une base de données",
+      "Une application mobile plus une coque de bureau"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nuxt combine l'application cliente Vue avec Nitro, car le rendu universel exige un rendu serveur et client coordonné.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "nitro"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "Pourquoi la convention plutôt que la configuration compte-t-elle au démarrage d'un projet Nuxt ?",
+    "options": [
+      "Elle supprime le besoin de TypeScript",
+      "Les emplacements des fichiers suffisent à créer routes et code partagé sans câblage",
+      "Elle rend chaque page statique",
+      "Elle remplace les composants Vue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les dossiers connus permettent à Nuxt de déduire routes et imports, car une structure prévisible supprime la configuration répétitive.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "Quelle est la principale valeur de Nuxt au-delà de Vue lui-même ?",
+    "options": [
+      "La génération de CSS uniquement",
+      "Un remplacement du HTML",
+      "Le routage, les choix de rendu et les fonctionnalités serveur intégrés à Vue",
+      "Les tests unitaires uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nuxt ajoute des systèmes au niveau application autour de Vue, car pages, données et routes serveur doivent fonctionner ensemble de façon cohérente.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Quelle affirmation sur l'expertise Vue dans une base de code Nuxt est exacte ?",
+    "options": [
+      "Vue ne s'applique qu'aux layouts",
+      "Vue est abandonné après le scaffolding",
+      "Seuls les fichiers serveur utilisent Vue",
+      "Les composants Vue et la réactivité restent le fondement des pages Nuxt"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les pages et composants Nuxt sont des SFC Vue, donc les compétences Vue se transfèrent car Nuxt s'appuie sur ce modèle de composants.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "components"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Pourquoi Nuxt fournit-il un moteur serveur plutôt qu'un simple outil de build ?",
+    "options": [
+      "Pour stocker les fichiers CSS",
+      "Les API, les middlewares et les handlers SSR ont besoin de code serveur à l'exécution",
+      "Pour remplacer le navigateur",
+      "Pour compiler uniquement les templates Vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nitro exécute routes et handlers au moment de la requête, car les applications dynamiques ne peuvent pas servir chaque réponse comme un fichier statique.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "nitro"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Quel type de projet convient le mieux à Nuxt ?",
+    "options": [
+      "Une macro de tableur",
+      "Une application web Vue full-stack nécessitant routage et endpoints serveur",
+      "Une application iOS native uniquement, sans sortie web",
+      "Une page de logo en CSS uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nuxt cible les applications web, car son routage, son SSR et ses fonctionnalités Nitro sont conçus pour des pages et des API livrées au navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "Quand une équipe passe d'une SPA Vue simple à Nuxt, que gagne-t-elle en premier ?",
+    "options": [
+      "La suppression de JavaScript",
+      "La conception automatique de la base de données",
+      "Le routage basé sur les fichiers et des options SSR sans remplacer les composants",
+      "L'empaquetage mobile natif"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nuxt encapsule Vue plutôt que de le remplacer, donc la réflexion existante sur les composants se transpose tandis que routage et rendu gagnent des conventions.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "pages"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Que gère principalement la CLI nuxi dans le cycle de vie d'un projet Nuxt ?",
+    "options": [
+      "Le déploiement des enregistrements DNS",
+      "L'édition des images",
+      "La sauvegarde des bases de données",
+      "La création, le développement, le build et la génération de l'application"
+    ],
+    "correctIndex": 3,
+    "explanation": "nuxi couvre les commandes du projet, car scaffolding, serveurs de développement et builds de production sont des étapes distinctes du cycle de vie.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Pourquoi les montées de version Nuxt sont-elles parfois importantes pour une application mature ?",
+    "options": [
+      "Les conventions et la structure générée évoluent entre versions majeures",
+      "Les composants Vue doivent être réécrits dans un autre langage",
+      "Toutes les routes deviennent statiques",
+      "Node n'est plus pris en charge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les versions majeures peuvent déplacer valeurs par défaut et API, car les conventions du framework font partie de la surface de mise à niveau.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Quelle description distingue Nuxt d'une configuration Vite plus Vue nue ?",
+    "options": [
+      "Vite plus Vue ne peut pas utiliser de composants",
+      "Nuxt ajoute routage intégré, SSR, auto-imports et serveur Nitro",
+      "Nuxt supprime le besoin d'une étape de build en production",
+      "Vue nu n'a pas de réactivité"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'intégration est le différenciateur, car Vue nu laisse le routage, le SSR et le travail serveur à assembler par le développeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Pourquoi Nuxt 4 place-t-il le code de l'application sous app/ par défaut ?",
+    "options": [
+      "Parce que Vue l'exige",
+      "Pour séparer le code source des fichiers de configuration à la racine du projet et des dossiers serveur",
+      "Pour masquer les pages du routage",
+      "Pour stocker la sortie du build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le dossier app délimite le code destiné au navigateur, car configuration, serveur et assets publics ont des rôles distincts au niveau racine.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue assets/ de public/ pour un fichier CSS ?",
+    "options": [
+      "Les fichiers de public/ sont compilés par Vue",
+      "assets/ est servi aux URL racine",
+      "public/ est copié tel quel, assets/ est traité par le bundler",
+      "Les fichiers de assets/ ne peuvent pas être importés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les assets traités par le bundler peuvent être transformés et hashés, alors que les fichiers publics contournent le traitement car ils sont copiés tels quels.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "css"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Où vivent couramment les extensions locales réutilisables du projet et les layers ?",
+    "options": [
+      "Uniquement dans le cache du navigateur",
+      "Uniquement dans node_modules",
+      "Dans public/ comme fichiers statiques",
+      "Dans un dossier layers/ de premier niveau référencé depuis la configuration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les layers sont des unités au niveau du projet, donc ils siègent à côté du code de l'application car la configuration du projet les étend au moment du build.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "modules"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui appartient à la racine du projet plutôt qu'à l'intérieur de app/ ?",
+    "options": [
+      "nuxt.config.ts, package.json et le dossier server/",
+      "Les composants de page",
+      "Les composants de layout",
+      "Les composables utilisés par les pages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers racine configurent l'ensemble du projet et le serveur, alors que app/ contient le code source de l'application cliente.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Pourquoi les fichiers générés dans .nuxt ne doivent-ils pas être édités à la main ?",
+    "options": [
+      "Ils contiennent des secrets de production",
+      "Ils sont régénérés lors des exécutions de prepare et de dev",
+      "Ils sont servis comme assets publics",
+      "Ils remplacent nuxt.config.ts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les déclarations générées sont reconstruites par Nuxt, donc les modifications manuelles disparaissent car le générateur est propriétaire de ce dossier.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Quel est le rapport entre .nuxt et .output ?",
+    "options": [
+      "Les deux sont des dossiers source interchangeables",
+      ".output contient les pages source, .nuxt contient le HTML déployé",
+      ".nuxt contient les artefacts de dev et de types, .output contient le build de production",
+      ".nuxt est le point d'entrée du serveur de production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les artefacts de développement et la sortie déployable servent des étapes différentes, car .output est ce qu'exécute un hôte de production.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "deployment"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "Quel dossier contient le code partagé entre app et server ?",
+    "options": [
+      ".output/",
+      "public/",
+      "app/pages/",
+      "shared/"
+    ],
+    "correctIndex": 3,
+    "explanation": "shared/ existe pour les types et utilitaires utilisables des deux côtés, car ni app/ ni server/ ne convient seul aux deux.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Pourquoi app/app.config.ts se trouve-t-il dans app/ plutôt qu'à la racine ?",
+    "options": [
+      "C'est une configuration d'application destinée à l'exécution, lue par l'application Vue",
+      "Pour le masquer à TypeScript",
+      "Parce que les handlers serveur doivent l'importer",
+      "Pour en faire un asset public"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration d'application façonne thèmes et paramètres pour les composants, donc elle vit avec le code source de l'application car les composants la consomment.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Que devient un fichier ajouté sous public/img/logo.png ?",
+    "options": [
+      "Il devient un composant Vue",
+      "Il est servi à /img/logo.png sans traitement par le bundler",
+      "Il est auto-importé comme un composable",
+      "Il n'apparaît qu'en développement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fichiers publics correspondent directement aux URL racine, car Nuxt copie l'arborescence public telle quelle dans la sortie.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Pourquoi garder le code serveur hors de app/ ?",
+    "options": [
+      "Les fichiers serveur doivent être du CSS",
+      "Le code de app ne peut pas importer Vue",
+      "Les handlers serveur s'exécutent dans Nitro/Node, pas dans le bundle navigateur",
+      "Les pages ne peuvent pas appeler d'API"
+    ],
+    "correctIndex": 2,
+    "explanation": "Séparer le code serveur empêche le code réservé à Node d'entrer dans le graphe client, car les deux environnements d'exécution diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "nitro"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Quand nuxt.config.ts est-il exécuté dans le cycle de vie d'un projet Nuxt ?",
+    "options": [
+      "Uniquement dans les handlers serveur",
+      "À chaque clic dans une page",
+      "Au démarrage du serveur de développement et au moment du build, pas dans le navigateur",
+      "Après le déploiement, par le navigateur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration façonne le build lui-même, donc Nuxt la lit avant le bundling car le code des pages ne peut pas la réexécuter à chaque requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "Pourquoi l'ordre des modules dans le tableau modules peut-il compter ?",
+    "options": [
+      "Les modules s'exécutent dans le navigateur dans l'ordre listé",
+      "L'ordre est alphabétique par nom de paquet",
+      "Seul le premier module se charge",
+      "Les modules ultérieurs peuvent s'appuyer sur les hooks et enregistrements des modules précédents"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules enregistrent des hooks pendant le setup, donc l'ordre modifie ce qui est disponible pour les modules ultérieurs parmi les enregistrements précédents.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "modules"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "Quel rôle joue app.head par rapport à useHead dans un composant ?",
+    "options": [
+      "app.head définit les balises head globales par défaut, useHead les surcharge par page",
+      "app.head ne fonctionne qu'en production",
+      "useHead remplace entièrement nuxt.config",
+      "app.head définit les corps de réponse HTTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs globales par défaut vivent dans la configuration, alors que les composants les affinent car useHead est limité à l'arborescence de rendu du composant.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "À quoi sert la clé vite dans nuxt.config ?",
+    "options": [
+      "Styliser les pages avec des variables CSS",
+      "Personnaliser la configuration du bundler Vite sous-jacent",
+      "Définir des routes serveur",
+      "Définir des secrets d'exécution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nuxt délègue le bundling à Vite, donc la clé vite transmet des options car Nuxt lui-même ne bundle pas.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Que permet l'option alias de définir dans un projet ?",
+    "options": [
+      "Des valeurs d'exécution publiques",
+      "Des gardes de route pour les pages",
+      "Des alias de chemin personnalisés pour les imports au-delà des valeurs par défaut",
+      "Des TTL de cache pour les routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les alias raccourcissent les chemins d'import, donc les définir dans la configuration les rend disponibles dans tout le build car la résolution se fait de façon centralisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Quel paramètre contrôle le port du serveur de développement ?",
+    "options": [
+      "runtimeConfig.public.port",
+      "app.baseURL",
+      "nitro.prerender",
+      "devServer.port"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les options devServer configurent le serveur local, car le port est une préoccupation de développement plutôt qu'un paramètre de route déployé.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "Pourquoi les drapeaux experimental.* sont-ils traités avec prudence ?",
+    "options": [
+      "Ils peuvent changer ou être supprimés avant stabilisation",
+      "Ils désactivent TypeScript",
+      "Ils n'affectent que le CSS",
+      "Ils exigent un preset statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les API expérimentales manquent de garanties de stabilité, donc le code de production en dépend à ses risques car le comportement peut changer.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "Qu'est-ce que typescript.typeCheck active dans un projet Nuxt ?",
+    "options": [
+      "La conversion automatique des fichiers JS en TS",
+      "La vérification de types pendant le build ou le dev selon la configuration",
+      "La suppression des types générés",
+      "La validation des props à l'exécution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Il branche le vérificateur de types dans le flux de travail, car les types générés de l'application doivent être vérifiés par rapport au code du projet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "En quoi les en-têtes de routeRules diffèrent-ils des métadonnées de page ?",
+    "options": [
+      "Il valide les paramètres de route",
+      "Il rend une bannière visible",
+      "Il définit des en-têtes de réponse depuis la configuration serveur pour les routes correspondantes",
+      "Il définit un layout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routeRules sont appliquées par le serveur, donc les en-têtes sont définis avant la réponse car il s'agit d'une configuration au niveau du routeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Que personnalise l'option dir ?",
+    "options": [
+      "Les en-têtes de cache HTTP",
+      "Uniquement le nom du dossier de sortie",
+      "L'ordre des fichiers CSS",
+      "Des emplacements non par défaut tels que les dossiers app et modules"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les conventions de dossiers peuvent être déplacées, donc les surcharges dir permettent aux grands projets d'adapter leur structure car Nuxt lit les dossiers depuis la configuration.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Quel est l'avantage déterminant de runtimeConfig par rapport aux valeurs intégrées à nuxt.config ?",
+    "options": [
+      "Ils remplacent entièrement les fichiers .env",
+      "Ils sont automatiquement chiffrés",
+      "Ils n'existent que dans le navigateur",
+      "Les valeurs peuvent changer par déploiement sans rebuild"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs d'exécution sont lues au démarrage du serveur, donc un seul build sert de nombreux environnements car le déploiement fournit les valeurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "deployment"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Où aboutissent les valeurs publiques de runtimeConfig dans une réponse SSR ?",
+    "options": [
+      "Sérialisées dans le payload envoyé au navigateur",
+      "Uniquement dans les logs serveur",
+      "Uniquement dans le dossier .nuxt",
+      "Comme corps de réponse HTTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration publique doit atteindre le client, donc Nuxt la sérialise dans le payload car l'hydratation a besoin des mêmes valeurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Pourquoi les clés privées de runtimeConfig doivent-elles être déclarées dans nuxt.config ?",
+    "options": [
+      "Pour les publier au navigateur",
+      "Pour que les surcharges d'environnement aient une structure typée et connue à cibler",
+      "Pour les stocker dans le CSS",
+      "Pour les rendre pré-rendues"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés déclarées définissent la forme de la configuration, car les surcharges d'environnement sont mises en correspondance avec cette structure au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Que fait useRuntimeConfig(event) dans un handler serveur ?",
+    "options": [
+      "Il écrit les valeurs dans le payload",
+      "Il récupère la configuration depuis le client",
+      "Il lit la configuration limitée à l'événement de la requête courante",
+      "Il retourne uniquement les clés publiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passer l'événement donne un accès limité à la requête, car les handlers Nitro fonctionnent par requête plutôt que dans une arborescence de composants.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "server-api"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "En quoi runtimeConfig diffère-t-il de app.config.ts en termes de timing ?",
+    "options": [
+      "Les deux servent uniquement à la production",
+      "app.config change à chaque requête",
+      "runtimeConfig est réservé au CSS",
+      "runtimeConfig peut changer au démarrage du serveur, app.config est fixé au build"
+    ],
+    "correctIndex": 3,
+    "explanation": "La configuration d'application est bundlée avec l'application, alors que la configuration d'exécution est injectée par le serveur, donc seule la seconde varie par déploiement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Pourquoi une URL de base d'API publique doit-elle vivre dans runtimeConfig.public plutôt que dans une constante ?",
+    "options": [
+      "Le staging et la production peuvent cibler des hôtes différents à partir d'un seul build",
+      "Les constantes ne peuvent pas être importées",
+      "Les valeurs publiques sont masquées aux utilisateurs",
+      "Cela active le SSR à lui seul"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les environnements diffèrent par l'hôte, donc l'injection à l'exécution évite un rebuild car le même artefact lit sa base par déploiement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si le code du navigateur lit une clé privée de runtimeConfig ?",
+    "options": [
+      "Il affiche le secret du serveur",
+      "Elle vaut undefined côté client car seules les clés publiques sont sérialisées",
+      "Cela déclenche une redirection automatique",
+      "Elle est récupérée paresseusement depuis l'API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés privées ne quittent jamais le serveur, donc l'accès côté client ne donne rien car la sérialisation ne couvre que la branche publique.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Quelle branche de runtimeConfig est sûre pour des feature flags affichés dans l'UI ?",
+    "options": [
+      "process.env dans une page",
+      "Une clé privée de niveau supérieur",
+      "public, car les flags sont destinés à atteindre le navigateur",
+      "Une valeur dans .output"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tout ce qui est rendu dans l'UI est livré au client, donc les flags appartiennent à public car il n'existe aucun lieu sûr pour les masquer.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Pourquoi donner des valeurs par défaut sensées aux clés de runtimeConfig dans nuxt.config ?",
+    "options": [
+      "Les valeurs par défaut rendent les clés publiques",
+      "Les valeurs par défaut sont livrées uniquement dans .output",
+      "Les valeurs par défaut chiffrent les secrets",
+      "Le développement local fonctionne sans fichiers env tandis que les déploiements les surchargent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs par défaut fournissent une base fonctionnelle, car les surcharges s'y superposent au déploiement plutôt que de remplacer toute la forme.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Quel est le risque de placer une URL de base de données dans runtimeConfig.public ?",
+    "options": [
+      "Elle est sérialisée pour chaque visiteur",
+      "Cela ralentit l'hydratation",
+      "Cela casse le routage",
+      "Elle est pré-rendue"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration publique est envoyée aux navigateurs, donc des chaînes de connexion y fuiraient car la sérialisation est prévue par conception.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "security"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Que signale le préfixe NUXT_ dans le nom d'une variable d'environnement ?",
+    "options": [
+      "Il cible les surcharges de runtimeConfig Nuxt",
+      "Il marque une variable CSS",
+      "Il active le pré-rendu",
+      "C'est un drapeau de build réservé à Vite"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nuxt mappe les noms préfixés par NUXT_ vers runtimeConfig, donc le préfixe est la règle de routage des surcharges.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Comment les clés imbriquées de runtimeConfig sont-elles représentées dans les noms de variables d'environnement ?",
+    "options": [
+      "Avec des points dans le nom",
+      "Avec des underscores séparant chaque niveau d'imbrication",
+      "Avec du JSON dans la valeur",
+      "Elles ne peuvent pas être surchargées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les underscores encodent l'imbrication, car les noms d'environnement ne peuvent pas contenir de points, donc chaque niveau devient un segment.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Pourquoi préférer runtimeConfig à import.meta.env pour la configuration de l'application ?",
+    "options": [
+      "runtimeConfig ne fonctionne que dans le CSS",
+      "import.meta.env est toujours secret",
+      "Les changements au moment du déploiement ne nécessitent pas de rebuild et les types suivent la configuration",
+      "Les variables env Vite sont dépréciées partout"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration d'exécution est lue par le serveur par déploiement, alors que l'env Vite est intégré au build, donc les changements de staging sont moins coûteux avec la première.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "Quel est le principal risque d'une variable d'environnement publique de type VITE_ détenant un token ?",
+    "options": [
+      "Les tokens doivent être numériques",
+      "Cela casse le SSR",
+      "Elle est stockée uniquement dans .nuxt",
+      "Les valeurs du build sont intégrées aux assets clients que tout le monde peut lire"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs bundlées côté client sont livrées aux navigateurs, donc y intégrer un secret l'expose car chaque visiteur télécharge le bundle.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "security"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Où s'appliquent les surcharges d'environnement Nuxt par rapport aux valeurs par défaut de nuxt.config ?",
+    "options": [
+      "Les valeurs env l'emportent sur les valeurs par défaut déclarées à l'exécution",
+      "Les valeurs par défaut l'emportent toujours",
+      "Elles sont fusionnées par concaténation de tableaux",
+      "L'env ne s'applique que pendant le build"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'environnement de déploiement a le dernier mot, donc les surcharges remplacent les valeurs par défaut car elles arrivent après le chargement de la configuration.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Pourquoi garder .env.example dans un dépôt tout en excluant .env ?",
+    "options": [
+      "Il est chargé comme configuration de production",
+      "Il documente les noms de variables sans secrets réels",
+      "Il chiffre le fichier réel",
+      "Il remplace runtimeConfig"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les coéquipiers ont besoin de la forme sans identifiants, donc un fichier exemple documente les noms car les valeurs réelles restent hors du contrôle de version.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "security"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Que garantit une variable d'environnement publique quant à sa visibilité ?",
+    "options": [
+      "Elle n'apparaît jamais dans le HTML",
+      "Elle est chiffrée au repos",
+      "Sa valeur est destinée au navigateur et peut être sérialisée",
+      "Elle ne s'applique qu'au CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs NUXT_PUBLIC_ sont livrées au client, donc elles doivent être traitées par conception comme des données publiables.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "Quelle valeur appartient à une variable d'environnement réservée au serveur plutôt qu'à une variable destinée au client ?",
+    "options": [
+      "Un feature flag rendu dans l'UI",
+      "Un titre de site public",
+      "Un chemin de base d'API affiché dans les liens",
+      "Un mot de passe de base de données"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les identifiants ne doivent jamais être sérialisés vers les navigateurs, donc ils restent réservés au serveur car les canaux publics sont lisibles par les visiteurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "security"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Pourquoi redémarrer un serveur Nuxt Node après avoir modifié les variables d'environnement d'exécution ?",
+    "options": [
+      "RuntimeConfig est lu au démarrage, pas à chaque requête depuis le disque",
+      "Les fichiers env sont relus à chaque clic",
+      "Le redémarrage reconstruit l'application",
+      "La configuration publique est mise en cache dans des cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration se charge une fois au démarrage, donc les nouvelles valeurs ne prennent effet qu'après redémarrage car rien ne relit l'environnement à chaque requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config",
+      "deployment"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "À quoi sert de mettre une valeur entre guillemets dans un fichier .env ?",
+    "options": [
+      "À la chiffrer",
+      "À préserver les espaces ou les caractères spéciaux dans la valeur",
+      "À la rendre publique",
+      "À la pré-rendre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les guillemets protègent le contenu littéral, donc les valeurs avec espaces survivent à l'analyse car le chargeur les tronquerait ou les diviserait sinon.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Quel mécanisme fournit l'import manquant quand une page appelle un composable sans import ?",
+    "options": [
+      "Une récupération du fichier à l'exécution",
+      "Le scan Unimport des dossiers connus et des presets au moment du build",
+      "Vue Router",
+      "Le seul chargeur de modules du navigateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le scan au moment du build génère les imports, donc l'appel se résout car Nuxt enregistre les exports avant le bundling.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "composables"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Où TypeScript apprend-il les noms auto-importés ?",
+    "options": [
+      "Dans le texte du fichier nuxt.config",
+      "Uniquement dans les types de package.json",
+      "Dans les fichiers de déclarations générés sous .nuxt",
+      "Dans app.vue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les types générés décrivent les globales, donc l'éditeur les résout car les déclarations .nuxt reflètent le scan.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Quel risque apparaît quand deux dossiers scannés exportent la même forme de nom ?",
+    "options": [
+      "La vérification de types est désactivée",
+      "Les fichiers sont fusionnés automatiquement",
+      "Les imports deviennent optionnels",
+      "Des collisions de noms peuvent masquer ou entrer en conflit pendant la résolution"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un identifiant ne peut lier qu'un seul export, donc des noms dupliqués créent une ambiguïté que le scanner doit résoudre ou signaler.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Comment les dossiers imbriqués sous composables/ affectent-ils les noms auto-importés ?",
+    "options": [
+      "Les exports sont toujours trouvés par le scan de l'arborescence",
+      "Seul le dossier de premier niveau est scanné",
+      "Les fichiers imbriqués deviennent des routes",
+      "Ils exigent toujours un enregistrement manuel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le scan descend récursivement dans les sous-dossiers, donc la profondeur ne masque pas les exports car toute l'arborescence composables est parcourue.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "composables"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "Qu'exige la désactivation des auto-imports (imports.autoImport false) ?",
+    "options": [
+      "Aucun Vue du tout",
+      "Des imports explicites pour les helpers tels que ref et useState",
+      "Des pages en .js uniquement",
+      "La disparition des routes serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Désactiver la transformation supprime les liaisons implicites, donc le code doit importer les noms car rien ne les injecte.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Pourquoi l'import explicite du même symbole reste-t-il valide ?",
+    "options": [
+      "Il crée une seconde copie de Vue",
+      "Nuxt supprime les imports explicites",
+      "La liaison explicite a préséance et cible le même module",
+      "Il désactive le scan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un import explicite résout le même export, donc le comportement est inchangé car les deux pointent vers une même source.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "En quoi l'auto-import des composants diffère-t-il de celui des composables ?",
+    "options": [
+      "Les deux exigent uniquement script setup",
+      "Les composants doivent être enregistrés dans app.vue",
+      "Les composables rendent du markup",
+      "Les composants se résolvent par nom PascalCase dans les templates, les composables sont des fonctions JS"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'usage dans les templates ne requiert aucun import, donc Nuxt mappe les balises vers les fichiers car les composants sont résolus par nom.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "components"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui permet d'appeler les helpers de server/utils dans les handlers sans imports ?",
+    "options": [
+      "Nitro auto-importe depuis server/utils",
+      "Le scan des templates Vue",
+      "Les métadonnées de page",
+      "L'enregistrement CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nitro scanne les utilitaires serveur comme l'application scanne les composables, donc les handlers résolvent les helpers car le preset serveur les enregistre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "nitro"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Pourquoi exécuter nuxi prepare après l'ajout d'un composable à des fins d'éditeur ?",
+    "options": [
+      "Cela reconstruit le CSS",
+      "Cela régénère les types .nuxt pour que les éditeurs reconnaissent la nouvelle globale",
+      "Cela démarre la production",
+      "Cela enregistre les routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les éditeurs lisent les déclarations générées, donc prepare les rafraîchit car les résultats du scan vivent dans .nuxt.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "À quoi sert le module virtuel #imports ?",
+    "options": [
+      "Définir les routes",
+      "Charger le CSS",
+      "Importer explicitement les helpers auto-importés depuis une seule source",
+      "Stocker des secrets"
+    ],
+    "correctIndex": 2,
+    "explanation": "C'est une porte de sortie pour la clarté ou les contextes non scannés, donc y importer donne les mêmes helpers que Nuxt injecterait.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Pourquoi Nuxt génère-t-il des pièces de tsconfig au lieu de livrer un fichier fixe unique ?",
+    "options": [
+      "Pour désactiver le mode strict",
+      "Pour masquer la configuration aux utilisateurs",
+      "Les chemins générés et les paramètres de modules doivent correspondre au projet réel",
+      "Parce que TypeScript interdit un seul fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Alias, modules et layers varient selon le projet, donc la configuration générée s'adapte car un seul fichier statique ne peut pas connaître ces choix.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Qu'est-ce que script setup lang=\"ts\" active pour les props dans un SFC ?",
+    "options": [
+      "Le typage CSS",
+      "La validation des props uniquement à l'exécution",
+      "La conversion automatique en JS",
+      "defineProps en type uniquement avec inférence aux sites d'usage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les props en type uniquement sont vérifiées statiquement, donc les appelants obtiennent des erreurs car le compilateur connaît la forme déclarée.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "components"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le marqueur de prop optionnelle (?) change pour les appelants ?",
+    "options": [
+      "Omettre la prop est autorisé et son type inclut un comportement undefined",
+      "La prop devient une route",
+      "Elle doit être passée comme chaîne",
+      "Elle est toujours requise"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'optionalité élargit l'entrée acceptée, donc l'omission compile car le type déclaré permet l'absence.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "components"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Pourquoi typer useFetch génériquement, comme dans useFetch<T> ?",
+    "options": [
+      "Cela change l'URL",
+      "data reçoit T, donc template et code utilisent la forme du payload en toute sécurité",
+      "Cela désactive les données SSR",
+      "Cela met en cache par type"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le générique se propage dans les refs retournées, donc le code en aval est vérifié car data porte le type déclaré.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Que vérifie satisfies qu'une assertion simple ne vérifie pas ?",
+    "options": [
+      "Il supprime toutes les erreurs",
+      "Il convertit à l'exécution",
+      "La valeur correspond au type tout en gardant son type littéral inféré",
+      "Il rend la valeur"
+    ],
+    "correctIndex": 2,
+    "explanation": "satisfies valide sans élargir, donc les littéraux restent précis car vérification et inférence restent séparées.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Pourquoi augmenter les interfaces nuxt/schema pour runtimeConfig ?",
+    "options": [
+      "Pour définir des routes",
+      "Pour rendre les clés publiques",
+      "Pour stocker du CSS",
+      "Pour donner aux clés de configuration des types précis au-delà des valeurs par défaut inférées"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'augmentation de module étend les interfaces générées, donc les lectures obtiennent des types déclarés car l'inférence depuis les valeurs par défaut peut être trop lâche.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "De quoi les alias de chemin (~ et @) ont-ils besoin dans tsconfig pour le support d'éditeur ?",
+    "options": [
+      "Des paths correspondant aux emplacements résolus de l'application",
+      "Uniquement des alias d'exécution",
+      "Un preset serveur",
+      "Aucune configuration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les éditeurs résolvent les imports via les paths de tsconfig, donc ils doivent refléter les alias du build car navigation et vérification divergeraient sinon.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Pourquoi vérifier les fichiers .vue séparément des fichiers .ts simples ?",
+    "options": [
+      "Les fichiers Vue ne peuvent pas contenir de types",
+      "Les blocs script des SFC exigent une vérification consciente de Vue pour valider templates et props",
+      "tsc gère les SFC nativement",
+      "Les vérifications sont cosmétiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'outillage Vue extrait les scripts SFC avec le contexte du template, donc les erreurs de props et de template remontent car le vérificateur comprend les composants.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Quel est l'avantage du mode strict dans un tsconfig généré ?",
+    "options": [
+      "Il supprime tous les génériques",
+      "Les builds deviennent uniquement plus lents",
+      "null et undefined sont vérifiés, ce qui attrape tôt les bugs de données manquantes",
+      "Il désactive les auto-imports"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les drapeaux stricts font remonter les accès dangereux, donc les bugs apparaissent à la compilation car les valeurs possiblement undefined ne sont plus tolérées en silence.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Pourquoi les paramètres de route issus de useRoute doivent-ils être traités comme des chaînes ?",
+    "options": [
+      "Les routes typées suppriment le besoin",
+      "Nuxt parse les nombres automatiquement",
+      "Les paramètres sont toujours des objets",
+      "Les segments d'URL sont des chaînes, la conversion relève du choix du développeur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le routeur fournit des segments de texte, donc l'arithmétique exige une conversion explicite car la sémantique chaîne plus nombre diffère.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui décide si DevOnly rend le contenu de son slot ?",
+    "options": [
+      "Si JavaScript est activé",
+      "Si le viewport est large",
+      "Si l'utilisateur est connecté",
+      "Si l'application tourne en mode développement"
+    ],
+    "correctIndex": 3,
+    "explanation": "DevOnly est conditionné par l'environnement de développement, donc les builds de production omettent le contenu car la vérification relève du moment de compilation.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Pourquoi préférer DevOnly à un v-if ordinaire pour un panneau de débogage dans les templates ?",
+    "options": [
+      "Il garde le markup de débogage hors du rendu de production sans drapeaux manuels",
+      "Il chiffre le panneau",
+      "Il rend le panneau statique",
+      "Il le charge paresseusement automatiquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le composant incarne déclarativement la vérification dev, donc les templates restent propres car la condition est exprimée une fois par Nuxt.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "En quoi DevOnly diffère-t-il de ClientOnly ?",
+    "options": [
+      "Les deux sont identiques",
+      "DevOnly conditionne au mode dev, ClientOnly conditionne au rendu côté client",
+      "ClientOnly conditionne à la production",
+      "DevOnly rend uniquement côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les deux wrappers répondent à des questions différentes, donc bien choisir compte car le contenu réservé au dev peut toujours être rendu en SSR en développement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "hydration"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "Que devient le code à effets de bord dans un composant enveloppé uniquement par DevOnly en production ?",
+    "options": [
+      "Il s'exécute deux fois",
+      "Il s'exécute à chaque requête",
+      "Cette sous-arborescence n'est pas rendue en production",
+      "Elle est pré-rendue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une sous-arborescence de slot non rendue ne se monte jamais, donc son setup ne s'exécute pas en production car Vue n'instancie que les branches rendues.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "components"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Quand import.meta.dev reste-t-il utile malgré l'existence de DevOnly ?",
+    "options": [
+      "Pour l'analytique de production",
+      "Pour masquer n'importe quel markup",
+      "Pour remplacer ClientOnly",
+      "Pour une logique conditionnelle dans les scripts plutôt que dans les blocs de template"
+    ],
+    "correctIndex": 3,
+    "explanation": "La logique de script a besoin d'une vérification booléenne, donc import.meta.dev convient car les templates ne sont pas le seul lieu où conditionner est nécessaire.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Pourquoi DevOnly rend-il toujours son contenu pendant le SSR en développement ?",
+    "options": [
+      "Le rendu de développement est autorisé, seule la production le supprime",
+      "Le SSR affiche toujours l'UI de débogage",
+      "DevOnly est réservé au client",
+      "Il met en cache en production"
+    ],
+    "correctIndex": 0,
+    "explanation": "La condition porte sur l'environnement plutôt que sur la plateforme, donc le SSR en dev inclut le panneau car la vérification réussit dans les builds de développement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "ssr"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui ne doit jamais être placé uniquement dans DevOnly en comptant sur sa protection ?",
+    "options": [
+      "Un horodatage de build",
+      "De vrais secrets ou contrôles de sécurité, la sûreté en production ne doit pas en dépendre",
+      "Un bouton de débogage",
+      "Des diagnostics console"
+    ],
+    "correctIndex": 1,
+    "explanation": "DevOnly est une aide au rendu, pas une frontière de sécurité, donc s'y fier pour protéger est dangereux car masquer l'UI n'est pas une autorisation.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "security"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "Quel slot DevOnly rend-il ?",
+    "options": [
+      "Uniquement les nœuds texte",
+      "Un slot de repli nommé",
+      "Le contenu de son slot par défaut",
+      "Une cible de téléportation"
+    ],
+    "correctIndex": 2,
+    "explanation": "DevOnly enveloppe le contenu du slot par défaut, donc l'usage consiste simplement à imbriquer l'UI de débogage entre les balises.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "components"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Pourquoi envelopper une arborescence de diagnostics lourde dans DevOnly peut-il réduire la sortie de production ?",
+    "options": [
+      "Elle est déplacée vers des routes serveur",
+      "Elle est mise en cache par le CDN",
+      "Elle devient du CSS",
+      "La sous-arborescence est exclue du graphe de rendu de production"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les branches non rendues peuvent être supprimées par le build, donc les bundles de production rétrécissent car le code de débogage mort n'est pas nécessaire.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "performance"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Quel est le sort habituel du markup DevOnly dans le HTML de production ?",
+    "options": [
+      "Rien de visible n'est émis pour cette sous-arborescence",
+      "Il apparaît comme commentaire HTML avec le markup complet",
+      "Il est envoyé mais masqué par du CSS",
+      "Il est uniquement pré-rendu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu de production ignore le slot, donc les visiteurs ne reçoivent aucun markup de débogage car la branche n'est jamais instanciée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le rendu universel Nuxt en une phrase ?",
+    "options": [
+      "La même application se rend d'abord côté serveur, puis s'hydrate dans le navigateur",
+      "Les pages sont uniquement du HTML statique",
+      "Le navigateur rend, le serveur stocke seulement des fichiers",
+      "Chaque route est une application distincte"
+    ],
+    "correctIndex": 0,
+    "explanation": "Universel signifie qu'une même base de code tourne aux deux endroits, donc le HTML serveur précède l'hydratation car le client prend le relais sur la même arborescence.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "ssr",
+      "hydration"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Que combine le rendu hybride ?",
+    "options": [
+      "Deux bases de données",
+      "Des choix par route tels que SSR, SPA et pré-rendu dans une seule application",
+      "Uniquement des modes CSS",
+      "Des builds natifs et web"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les routeRules laissent les sections différer, donc les pages marketing peuvent être en SSR tandis qu'une zone admin reste réservée au client dans un même déploiement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Quelle routeRule rend une section pré-rendue au moment du build ?",
+    "options": [
+      "swr sur une route de page",
+      "ssr: false",
+      "prerender: true pour les routes correspondantes",
+      "runtimeConfig public"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le pré-rendu fige le HTML au build, donc les requêtes servent des fichiers stockés car la génération a déjà eu lieu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Quel compromis définit le choix du rendu SPA pour une section ?",
+    "options": [
+      "Aucun JavaScript livré",
+      "Plus de CPU serveur par requête",
+      "Des fichiers statiques automatiques",
+      "Des transitions client plus rapides et un hébergement plus simple, au prix du premier affichage et du SEO"
+    ],
+    "correctIndex": 3,
+    "explanation": "La SPA déplace le travail vers le navigateur, donc le premier HTML est plus mince car le contenu attend l'exécution côté client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "spa"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "Quel mode sert un HTML identique généré au build pour chaque visiteur ?",
+    "options": [
+      "La génération statique / le pré-rendu",
+      "Le SSR par requête",
+      "La coque SPA réservée au client",
+      "Le SSR en streaming"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les pages construites une fois sont immuables, donc chaque visiteur reçoit le même fichier car aucun rendu par requête n'a lieu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Pourquoi mélanger les modes dans une application hybride plutôt qu'en choisir un globalement ?",
+    "options": [
+      "Le mélange désactive le routage",
+      "Les sections différentes ont des besoins différents de fraîcheur, de confidentialité et de SEO",
+      "Cela supprime Nitro",
+      "Cela évite l'hydratation partout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contenu public profite du SSR ou du pré-rendu alors que les outils privés y gagnent peu, donc les règles par route adaptent le rendu au besoin.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui tourne toujours côté serveur dans une route avec ssr: false ?",
+    "options": [
+      "Les composants de page rendent du HTML",
+      "Rien, la route n'a pas de serveur",
+      "Le serveur, Nitro et les middlewares servent toujours la coque et les API",
+      "Les données sont récupérées côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "ssr: false change le rendu des pages, pas l'hébergement, donc le serveur Nitro répond toujours car seul le rendu Vue est passé côté client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "spa",
+      "nitro"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "Quelle préoccupation favorise le plus le pré-rendu d'une section de documentation ?",
+    "options": [
+      "Des tableaux de bord authentifiés",
+      "La personnalisation par utilisateur",
+      "Des cours d'actions en direct",
+      "Un contenu immuable qui doit être rapide et indexable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le texte statique gagne à être figé une fois, donc le pré-rendu convient car le contenu change rarement entre visiteurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Comment une page pré-rendue avec extraction de payload navigue-t-elle vers une autre page pré-rendue ?",
+    "options": [
+      "Le client récupère le fichier de payload pour les données de la page cible",
+      "Elle se rend à nouveau côté serveur à chaque clic",
+      "Elle recharge toujours le document complet",
+      "Elle récupère directement depuis une base de données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les payloads extraits voyagent à côté du HTML, donc la navigation cliente charge les données depuis des fichiers car aucun rendu serveur n'est nécessaire.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Quelle affirmation sur le choix de rendu et le premier affichage est exacte ?",
+    "options": [
+      "Tous les modes peignent un premier HTML identique",
+      "Le SSR et le pré-rendu mettent le contenu dans le premier HTML, la SPA attend le JS",
+      "La SPA peint toujours le plus vite",
+      "Le pré-rendu exige d'abord le JS client"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le premier affichage dépend de l'endroit où le HTML est produit, donc les modes server-first livrent le contenu plus tôt dans le flux d'octets.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "performance"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Quel est l'ordre correct d'un chargement de page SSR ?",
+    "options": [
+      "Le navigateur rend, le serveur hydrate",
+      "Le serveur rend HTML et payload, le navigateur l'affiche, puis l'hydrate",
+      "Le payload uniquement, le HTML plus tard",
+      "Le serveur stocke des fichiers, le navigateur rend en premier"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sortie du serveur arrive en premier, donc le navigateur l'affiche puis la met à niveau car l'hydratation s'attache au DOM existant.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "hydration"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Pourquoi le SSR peut-il définir un statut HTTP significatif pour une ressource manquante ?",
+    "options": [
+      "Les clients définissent le statut après chargement",
+      "Le statut est toujours deviné par le CDN",
+      "Le rendu a lieu pendant la requête, donc le statut est connu avant la réponse",
+      "Les hébergeurs statiques l'inventent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le serveur connaît le résultat pendant qu'il traite la requête, donc il peut répondre 404 car rendu et routage sont en cours.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Qu'améliore le streaming SSR avec Suspense ?",
+    "options": [
+      "Les routes API accélèrent",
+      "Toutes les données deviennent statiques",
+      "JavaScript est supprimé",
+      "Le HTML de coque peut arriver avant la fin des sections lentes"
+    ],
+    "correctIndex": 3,
+    "explanation": "La livraison progressive envoie les premiers morceaux, donc le premier affichage attend moins car les sections résolues arrivent en streaming au fur et à mesure.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "performance"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Pourquoi le code de setup des composants doit-il être sûr en isomorphe dans les applications universelles ?",
+    "options": [
+      "Le même setup s'exécute côté serveur et côté client",
+      "Le setup ne s'exécute que dans les tests",
+      "Le serveur interdit les refs",
+      "Le client interdit les fonctions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le code partagé s'exécute dans les deux environnements, donc les appels réservés au navigateur échouent côté serveur car les environnements diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "composables"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui empêche une double récupération quand une page s'hydrate après un SSR ?",
+    "options": [
+      "Le client récupère toujours à nouveau",
+      "Les données sérialisées du payload sont réutilisées via des clés correspondantes",
+      "Le CSS est mis en cache",
+      "Les routes sont pré-rendues"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés du payload relient serveur et client, donc l'hydratation réutilise les résultats car la récupération a déjà eu lieu pendant le rendu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Quel suffixe de plugin exécute du code uniquement pendant le rendu serveur ?",
+    "options": [
+      "Un composant de page",
+      "Un plugin .client.ts",
+      "Un plugin .server.ts",
+      "Un fichier CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les suffixes répartissent les plugins par environnement, donc les plugins serveur s'exécutent pendant le SSR car seul ce côté les charge.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "plugins"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Quel est un coût du SSR par requête à grande échelle ?",
+    "options": [
+      "Les clients font tout le travail de rendu",
+      "Aucun hébergement n'est nécessaire",
+      "Le HTML est figé pour toujours",
+      "Du CPU et de la latence par requête non mise en cache"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rendre à chaque requête consomme du calcul serveur, donc les pages dynamiques populaires ont besoin de cache car chaque visite re-rend.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "caching",
+      "performance"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Pourquoi le SSR aide-t-il les aperçus de liens sociaux ?",
+    "options": [
+      "Les crawlers et les unfurlers reçoivent contenu et métadonnées dans le premier HTML",
+      "Les aperçus exécutent JavaScript entièrement",
+      "Les images sont générées par les clients",
+      "Les balises meta sont optionnelles"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les robots d'aperçu peuvent ne pas exécuter l'application, donc le HTML serveur porte les balises nécessaires car la première réponse est complète.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le pré-rendu par rapport au SSR ?",
+    "options": [
+      "Un rendu client au moment du build",
+      "Un SSR effectué au moment du build pour les routes sélectionnées",
+      "Une sauvegarde de base de données",
+      "La minification CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le pré-rendu réutilise le rendu serveur en avance, donc les fichiers de sortie existent car le rendu a été déplacé au build.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Quel code appartient uniquement à onMounted dans un composant SSR ?",
+    "options": [
+      "Lire useState",
+      "Calculer un total pur",
+      "Accéder aux dimensions de window après le montage",
+      "Retourner des props"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hooks de montage ne s'exécutent que côté client, donc l'accès à window y est sûr car le serveur n'exécute jamais onMounted.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "hydration"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "Que fait réellement l'hydratation au DOM rendu côté serveur ?",
+    "options": [
+      "Elle retélécharge le HTML",
+      "Elle supprime et reconstruit chaque nœud",
+      "Elle attache la réactivité Vue et les écouteurs aux nœuds existants",
+      "Elle convertit les nœuds en CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'hydratation met à niveau le markup existant, donc l'interactivité s'ajoute sans remplacer le DOM car le client adopte l'arborescence du serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Pourquoi la même interaction peut-elle fonctionner avant la fin de l'hydratation dans certains cas ?",
+    "options": [
+      "Le serveur traite les clics",
+      "Le HTML a déjà des écouteurs",
+      "Le CSS gère les clics",
+      "Le rejeu d'événements et l'amélioration progressive varient, mais l'interactivité complète attend en général l'hydratation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le HTML statique affiche le contenu, pourtant les écouteurs Vue s'attachent pendant l'hydratation, donc les contrôles deviennent pleinement interactifs après cette étape.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Quelle source de divergence est causée par le formatage selon la locale ?",
+    "options": [
+      "Le serveur formate une date dans une locale, le client dans une autre",
+      "Une image manquante",
+      "Un CSS lent",
+      "Un gros bundle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des valeurs par défaut de locale différentes produisent des textes différents, donc l'hydratation compare des chaînes dissemblables car le formatage a tourné dans deux environnements.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "Pourquoi générer un UUID dans le setup sans useState risque-t-il une divergence ?",
+    "options": [
+      "Les UUID sont du HTML invalide",
+      "Le client crée un id différent de celui rendu par le serveur",
+      "Les id ne peuvent pas apparaître dans les templates",
+      "Vue interdit le hasard"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque côté génère indépendamment, donc les attributs diffèrent car aucun état partagé ne fait traverser la valeur du serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "use-state"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "À quoi sert le contenu de repli de ClientOnly ?",
+    "options": [
+      "L'UI d'erreur en production",
+      "Le texte SEO du serveur",
+      "Un espace réservé montré avant le montage de la sous-arborescence cliente",
+      "Les styles d'impression CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le repli comble le délai jusqu'au montage, donc les utilisateurs voient un contenu de chargement car le vrai widget n'existe que côté client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Pourquoi ramifier sur localStorage dans le setup est-il un danger d'hydratation ?",
+    "options": [
+      "Le setup ne peut pas utiliser de stores",
+      "Le stockage est chiffré",
+      "Il est toujours vide",
+      "Le serveur ne peut pas le lire, donc le premier rendu client peut différer du HTML serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "La branche serveur manque la valeur stockée, donc le markup diverge car un côté a rendu sans des données que l'autre possède.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Que se passe-t-il en développement quand une divergence d'hydratation sérieuse est détectée ?",
+    "options": [
+      "Vue avertit et peut corriger ou re-rendre l'arborescence affectée",
+      "Le serveur redémarre",
+      "La page devient statique",
+      "Le routage est désactivé"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'outillage de dev signale les divergences pour exposer les bugs, donc des avertissements apparaissent car le client a trouvé un markup incohérent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "Pourquoi un markup purement présentationnel s'hydrate-t-il en général proprement ?",
+    "options": [
+      "Il saute JavaScript",
+      "Les deux côtés rendent une sortie déterministe identique à partir des mêmes données",
+      "Il est pré-rendu",
+      "Il n'a pas de props"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le rendu déterministe correspond, donc l'adoption réussit car les arborescences serveur et cliente concordent nœud par nœud.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Comment useState réduit-il la divergence pour les valeurs générées côté serveur ?",
+    "options": [
+      "Il retarde l'hydratation",
+      "Il met en cache dans des cookies",
+      "Il sérialise la valeur du serveur pour réutilisation côté client",
+      "Il masque la valeur"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'état partagé par clé transfère la valeur choisie, donc le client rend ce que le serveur a rendu car les deux lisent un même résultat stocké.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "use-state"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Pourquoi une extension de navigateur peut-elle causer des avertissements d'hydratation apparents ?",
+    "options": [
+      "Nuxt interdit les extensions",
+      "Les extensions remplacent Vue",
+      "Le HTML est chiffré",
+      "Elle mute le DOM avant l'hydratation par Vue, modifiant l'arborescence attendue"
+    ],
+    "correctIndex": 3,
+    "explanation": "La mutation externe altère les nœuds avant l'adoption, donc des divergences apparaissent car le DOM ne correspond plus à la sortie du serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Que contient en général le HTML initial d'une SPA Nuxt ?",
+    "options": [
+      "Des articles pré-rendus",
+      "Le markup complet de la page",
+      "Des réponses JSON d'API",
+      "Une coque avec scripts et point de montage, le contenu rendu après le JS"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le rendu client signifie que le document est un amorceur, donc le sens apparaît après l'exécution des scripts car Vue construit l'arborescence dans le navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Pourquoi l'actualisation directe d'un lien SPA profond a-t-elle besoin de l'aide de l'hôte sur un hébergement statique ?",
+    "options": [
+      "Le fichier pour ce chemin n'existe pas, donc un repli doit servir la coque",
+      "Nuxt crée des fichiers par route",
+      "Les navigateurs synthétisent du HTML",
+      "Le routeur tourne sans document"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le routage history attend que le serveur retourne l'application pour les chemins inconnus, donc les hébergeurs statiques ont besoin d'une réécriture de repli.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Quel coût d'expérience utilisateur suit la désactivation globale du SSR ?",
+    "options": [
+      "Plus de rendu serveur",
+      "Un premier affichage vide ou en chargement jusqu'à l'exécution du JS",
+      "Une indexation automatique",
+      "Des fichiers par page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rien de substantiel n'arrive d'abord, donc le navigateur affiche une coque pendant le chargement des scripts car le rendu est passé côté client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "performance"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Quelles pages tolèrent le mieux le mode SPA ?",
+    "options": [
+      "Des articles d'actualité destinés à la recherche",
+      "Des pages marketing publiques",
+      "Des outils authentifiés où le SEO et l'indexation du premier affichage comptent peu",
+      "Des pages d'accueil de documentation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les applications interactives privées gagnent peu du contenu SSR, donc le rendu client y coûte moins car les crawlers ne sont pas le public.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Comment la navigation cliente diffère-t-elle entre routes SPA et SSR après le chargement ?",
+    "options": [
+      "Seules les routes statiques naviguent",
+      "La SPA recharge à chaque clic",
+      "Le SSR ne peut pas naviguer côté client",
+      "Les deux naviguent dans le navigateur sans rechargement complet une fois en marche"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le routeur Nuxt gère les transitions côté client dans les deux modes, donc les clics évitent les rechargements de document car la coque de l'application persiste.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "pages"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Quelle conséquence de récupération de données suit ssr: false ?",
+    "options": [
+      "Les récupérations tournent dans le navigateur, le contenu attend leur résultat",
+      "Les données sont figées au build",
+      "Les API sont inutiles",
+      "Le payload est sérialisé côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sans rendu serveur, pas de récupération serveur, donc les états de chargement sont courants car le client doit demander les données après le démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Pourquoi JavaScript est-il en pratique requis pour une application Nuxt en mode SPA ?",
+    "options": [
+      "Le CSS a besoin de JS",
+      "Vue crée l'arborescence de la page dans le navigateur",
+      "Les liens sont des images",
+      "Les hôtes bloquent le HTML"
+    ],
+    "correctIndex": 1,
+    "explanation": "La coque n'a aucun contenu sans exécution, donc les visiteurs sans JS voient peu car le rendu est le devoir du client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Quel est l'avantage de garder une route hybride ssr: false dans une application SSR ?",
+    "options": [
+      "Nitro est supprimé",
+      "Toute l'application devient statique",
+      "Les sections interactives privées peuvent sauter le rendu serveur tandis que les pages publiques gardent le SEO",
+      "Les payloads disparaissent pour les routes SSR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le choix par route limite le compromis, donc seules les sections qui ne gagnent rien au SSR paient le coût du rendu client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "Quelle forme d'hébergement s'associe naturellement à un build SPA pur ?",
+    "options": [
+      "L'hébergement d'e-mails",
+      "Uniquement un serveur Node SSR de longue durée",
+      "Une base de données comme serveur web",
+      "Des fichiers statiques avec une réécriture de repli SPA vers la coque"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un preset statique émet des fichiers, donc l'hôte sert la coque pour les liens profonds car aucun moteur de rendu n'existe au moment de la requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "deployment"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Pourquoi le premier affichage d'une SPA peut-il être rapide malgré une coque vide ?",
+    "options": [
+      "Une coque légère peut se peindre vite, le contenu suit après les scripts",
+      "Le contenu est dans le HTML",
+      "Le JS est sauté",
+      "Les serveurs rendent instantanément"
+    ],
+    "correctIndex": 0,
+    "explanation": "Peindre une coque est peu coûteux, donc le démarrage perçu peut sembler rapide même si le contenu significatif attend le bundle.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "performance"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui est figé quand une route est pré-rendue ?",
+    "options": [
+      "Son HTML et ses données tels qu'au moment du build",
+      "Les futures modifications du CMS",
+      "Les données de session par utilisateur",
+      "Les réponses d'API en direct au moment de la requête"
+    ],
+    "correctIndex": 0,
+    "explanation": "La génération capture un rendu unique, donc les changements ultérieurs de données sont invisibles jusqu'à régénération car les fichiers ne se re-rendent pas.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "Comment l'exploration de liens étend-elle un ensemble pré-rendu ?",
+    "options": [
+      "Elle récupère uniquement le XML du sitemap",
+      "Elle suit les liens rendus pour découvrir davantage de routes",
+      "Elle lit le fichier du routeur",
+      "Elle devine des id numériques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les href découverts deviennent des cibles de génération, donc les pages liées sont figées car l'exploration fait remonter leurs URL pendant le build.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Pourquoi les routes dynamiques doivent-elles en général être listées ou découvrables pour une génération complète ?",
+    "options": [
+      "Les routes ont besoin d'assets",
+      "Les pages dynamiques ne peuvent pas être pré-rendues",
+      "Le builder ne peut pas inventer les valeurs des paramètres",
+      "Les hébergeurs statiques interdisent les crochets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un template comme [id] n'a pas d'URL concrète, donc la génération a besoin d'instances connues car les fichiers sont par chemin concret.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Quelle forme de sortie convient aux dossiers sous un hôte statique pour /about ?",
+    "options": [
+      "Un fichier d'entrée Node",
+      "Toujours about.html uniquement",
+      "about.json",
+      "about/index.html servi à /about"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers index de dossier correspondent proprement aux URL de dossier, donc les serveurs statiques résolvent /about vers son fichier index.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "En quoi le pré-rendu diffère-t-il de la définition globale du preset statique ?",
+    "options": [
+      "Le pré-rendu peut figer des routes sélectionnées tandis que d'autres restent en SSR à l'exécution",
+      "Ce sont toujours des synonymes",
+      "Le preset statique garde un serveur Node",
+      "Le pré-rendu désactive les payloads"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le pré-rendu sélectif mélange routes figées et routes en direct, donc une application SSR peut figer uniquement les sections stables.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Quel contenu est un mauvais candidat au pré-rendu ?",
+    "options": [
+      "Une archive de changelog",
+      "Les données de compte par utilisateur",
+      "Une page à propos",
+      "La documentation d'API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les données personnalisées ne peuvent pas être un fichier partagé unique, donc les pré-rendre fuirait ou serait obsolète car chaque visiteur a besoin de la sienne.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "security"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Qu'ajoute l'extraction de payload pour les sites pré-rendus ?",
+    "options": [
+      "Uniquement l'inlining CSS",
+      "Des cookies de réponse",
+      "Des fichiers de données pour que la navigation cliente n'ait pas à re-rendre les pages",
+      "Des middlewares serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les payloads extraits s'associent aux fichiers HTML, donc les transitions chargent les données sans serveur car la génération a stocké les deux.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Pourquoi reconstruire un site statique après la publication de nouveaux articles ?",
+    "options": [
+      "Les payloads expirent instantanément",
+      "Les CDN bloquent les nouveaux fichiers",
+      "Les routeurs sont compilés dans le HTML",
+      "De nouveaux fichiers HTML doivent être générés pour les nouvelles routes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers sont le produit, donc le nouveau contenu n'existe qu'après génération car les hôtes servent ce que le build a émis.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Quel rôle joue le repli d'un hôte statique pour les chemins non pré-rendus ?",
+    "options": [
+      "Il peut servir la coque SPA ou une page 404 selon la configuration",
+      "Il rend Vue côté serveur",
+      "Il invente les routes manquantes",
+      "Il récupère des API"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les hôtes mappent les chemins manquants par règle, donc le comportement de repli décide si des URL inconnues démarrent l'application ou échouent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "spa"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Quel bénéfice est le plus fort pour les pages publiques pré-rendues ?",
+    "options": [
+      "La personnalisation en direct",
+      "Une livraison répétée rapide depuis des fichiers sans coût de rendu",
+      "La fraîcheur des données par requête",
+      "Des bases de données serverless"
+    ],
+    "correctIndex": 1,
+    "explanation": "Servir des octets stockés est peu coûteux, donc les pages statiques populaires passent facilement à l'échelle car aucun travail de rendu ne reste au moment de la requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "performance"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Qu'adapte principalement un preset Nitro ?",
+    "options": [
+      "La syntaxe des composants Vue",
+      "La sortie du build à un environnement d'hébergement",
+      "Le nommage CSS",
+      "Uniquement les noms de routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les presets ciblent des plateformes, donc les mêmes handlers émettent un serveur Node ou des fonctions edge car les environnements diffèrent par leurs API.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Pourquoi les handlers Nitro sont-ils distincts des pages Vue ?",
+    "options": [
+      "Ils remplacent le routeur",
+      "Ils stylisent uniquement le HTML",
+      "Ils s'exécutent sur un environnement serveur sans API de navigateur",
+      "Ils tournent après l'hydratation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers serveur traitent HTTP directement, donc ils utilisent des utilitaires d'événement car aucune arborescence de composants ne gère les requêtes.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Dans quoi un plugin Nitro peut-il s'insérer que les middlewares ne peuvent pas ?",
+    "options": [
+      "Le stockage du navigateur",
+      "Les clics individuels",
+      "La cascade CSS",
+      "Des événements du cycle de vie de l'application tels que les hooks de réponse de rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les plugins observent des points du cycle de vie à l'échelle du serveur, donc ils peuvent réagir aux étapes de rendu car ils s'enregistrent sur les hooks du moteur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "plugins"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Pourquoi le choix d'un preset orienté Cloudflare limite-t-il les API Node disponibles ?",
+    "options": [
+      "Les environnements edge exposent une surface d'API plus petite que Node",
+      "Cloudflare interdit JavaScript",
+      "Les presets suppriment le routage",
+      "Les Workers ne peuvent pas utiliser fetch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les capacités d'exécution diffèrent, donc les API propres à la plateforme sont indisponibles car le preset cible cet environnement contraint.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Qu'apporte Nitro pendant le développement au-delà des builds de production ?",
+    "options": [
+      "Il minifie uniquement le CSS",
+      "Il exécute et recharge les routes serveur aux côtés de l'application",
+      "Il remplace Vite pour les pages",
+      "Il génère des images"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le serveur de dev monte les handlers avec rechargement en direct, donc les modifications serveur s'appliquent vite car Nitro les sert dans le processus.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Comment Nitro se connecte-t-il à la sortie de rendu SSR Nuxt ?",
+    "options": [
+      "C'est un préprocesseur CSS",
+      "Il compile les templates Vue uniquement en fichiers statiques",
+      "Il héberge le moteur de rendu qui produit les réponses HTML",
+      "Il stocke les routes dans une base de données"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les réponses SSR transitent par le serveur Nitro, donc le rendu est livré en HTTP car Nitro est propriétaire de la gestion des requêtes.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "ssr"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un gestionnaire d'événements dans les termes de Nitro ?",
+    "options": [
+      "Un déclencheur de base de données",
+      "Un écouteur de clic Vue",
+      "Une règle CSS",
+      "Une fonction recevant l'événement HTTP et retournant une valeur de réponse"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les handlers mappent les requêtes vers les réponses, donc retourner des données devient le corps car Nitro sérialise les résultats des handlers.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Pourquoi Nitro prend-il en charge le pré-rendu dans un build serveur dynamique ?",
+    "options": [
+      "Des routes sélectionnées peuvent être figées tandis que d'autres restent en direct",
+      "Chaque route doit être statique",
+      "Les handlers sont supprimés",
+      "Les presets deviennent sans objet"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sortie hybride mélange fichiers et handlers d'exécution, donc les routes stables gagnent la vitesse statique car elles sont générées en avance.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Que garantit un middleware serveur par rapport aux routes ?",
+    "options": [
+      "Il s'exécute après l'envoi des réponses",
+      "Il s'exécute avant les handlers de route pour les requêtes serveur correspondantes",
+      "Il ne tourne que dans le navigateur",
+      "Il remplace les plugins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le middleware enveloppe la gestion des requêtes, donc une configuration comme des en-têtes s'exécute d'abord car les handlers tournent en aval.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "middleware",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Pourquoi les mêmes handlers Nitro peuvent-ils se déployer sur plusieurs presets ?",
+    "options": [
+      "Les presets réécrivent la logique métier",
+      "Les handlers sont écrits en CSS",
+      "Les handlers utilisent des API d'événement portables plutôt que des serveurs propres à l'hôte",
+      "Node est ignoré partout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers portables de type h3 abstrait la plateforme, donc les adaptateurs changent la forme de déploiement car la logique reste neutre vis-à-vis de l'hôte.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Que restreint un suffixe de nom de fichier .get dans server/api ?",
+    "options": [
+      "Le fichier aux pages",
+      "La réponse au JSON",
+      "Le handler aux requêtes GET",
+      "La route au pré-rendu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les suffixes de méthode lient les handlers aux verbes, donc les autres méthodes ne correspondent pas car le routage inclut la méthode.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "En quoi un fichier à segment fourre-tout tel que [...slug] diffère-t-il de [id] ?",
+    "options": [
+      "Il désactive le routage",
+      "Il correspond exactement à un segment",
+      "C'est un fichier statique",
+      "Il capture un ou plusieurs segments restants comme un paramètre de type tableau"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fourre-tout consomment le reste du chemin, donc les URL imbriquées arrivent en plusieurs segments car le joker couvre les barres obliques.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Que signifie [[param]] dans un nom de fichier de route serveur ?",
+    "options": [
+      "Le segment est optionnel",
+      "Le paramètre est numérique",
+      "La route est pré-rendue",
+      "Le handler est mis en cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les doubles crochets marquent l'optionalité, donc la route correspond avec ou sans ce segment car le matcher permet l'absence.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Pourquoi placer les handlers robots.txt et sitemap.xml sous server/routes ?",
+    "options": [
+      "Ils doivent être des pages Vue",
+      "Ces chemins racine se situent hors du namespace /api",
+      "Les dossiers routes ne servent que des images",
+      "Les API ne peuvent pas retourner de texte"
+    ],
+    "correctIndex": 1,
+    "explanation": "server/routes correspond aux URL racine, donc les fichiers bien connus y vivent car /api les préfixerait à tort.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Que produit normalement le retour d'un objet depuis un handler ?",
+    "options": [
+      "Une redirection",
+      "Un rendu de page HTML",
+      "Un corps de réponse JSON",
+      "Un fichier CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nitro sérialise les objets simples en JSON, donc les API retournent des données directement car les handlers sont des endpoints HTTP.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Comment les dossiers sous server/api correspondent-ils aux URL ?",
+    "options": [
+      "Les dossiers deviennent des paramètres de requête",
+      "Les dossiers sont ignorés",
+      "Seuls les fichiers racine routent",
+      "Les dossiers imbriqués deviennent des segments de chemin imbriqués sous /api"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'arborescence reflète l'arborescence d'URL, donc la profondeur des dossiers signifie la profondeur des chemins car le mappage est structurel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Quel est le rôle de event.context dans les routes serveur ?",
+    "options": [
+      "Un sac par requête partagé par le middleware et le handler",
+      "Une base de données globale",
+      "Le stockage du navigateur",
+      "Une portée CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le contexte voyage avec une requête, donc le middleware peut passer des données aux handlers car ils partagent l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "nitro"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser un suffixe de méthode tel que .delete pour un endpoint de suppression ?",
+    "options": [
+      "Il supprime le fichier à l'exécution",
+      "Il documente et restreint le verbe autorisé au niveau du fichier",
+      "Il met la réponse en cache",
+      "Il rend la route statique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les suffixes de verbe encodent le contrat, donc les clients ne correspondent qu'avec la méthode prévue car le routage la vérifie.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui sépare server/routes de server/middleware ?",
+    "options": [
+      "Les deux sont identiques",
+      "Le middleware répond aux chemins, les routes interceptent",
+      "Les routes répondent à des chemins spécifiques, le middleware intercepte d'abord toutes les requêtes correspondantes",
+      "Les routes tournent dans le navigateur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le middleware enveloppe la gestion globalement, alors que les routes terminent des chemins spécifiques car leurs responsabilités diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "middleware"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Pourquoi définir explicitement un type de contenu pour un handler XML ?",
+    "options": [
+      "Pour masquer le handler",
+      "Pour activer le routage",
+      "Pour mettre en cache pour toujours",
+      "Pour que les clients analysent le corps comme du XML plutôt que de deviner"
+    ],
+    "correctIndex": 3,
+    "explanation": "La détection de format compte hors des API JSON, donc l'en-tête indique aux consommateurs le type du payload car le corps seul peut être ambigu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Que signifie maxAge dans un handler Nitro mis en cache ?",
+    "options": [
+      "L'âge maximal d'une page",
+      "La durée de cache des cookies par les clients",
+      "La durée du build",
+      "La durée pendant laquelle une réponse stockée reste fraîche avant recalcul"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le TTL borne la fraîcheur, donc après maxAge le handler recalcule car la valeur stockée a expiré.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "nitro"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Que se passe-t-il au moment où une entrée SWR expire ?",
+    "options": [
+      "Le contenu obsolète est servi pendant qu'une copie fraîche se régénère",
+      "Les requêtes bloquent sur la régénération",
+      "La route est supprimée",
+      "Les clients reçoivent des erreurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stale-while-revalidate échange la fraîcheur instantanée contre la disponibilité, donc la première requête tardive déclenche un rafraîchissement en arrière-plan.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Pourquoi les réponses d'API mises en cache doivent-elles exclure les données privées par utilisateur sur la seule base de l'URL ?",
+    "options": [
+      "Les données privées ne peuvent pas être du JSON",
+      "Un cache d'URL partagé pourrait servir les données d'un utilisateur à un autre",
+      "Le cache interdit les en-têtes",
+      "Les URL sont chiffrées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les caches indexés par URL sont partagés entre visiteurs, donc les payloads personnalisés y sont dangereux car les clés n'incluent pas l'identité.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "security"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Quelle forme de routeRule active SWR pour une section d'API GET ?",
+    "options": [
+      "Un cache dans definePageMeta",
+      "runtimeConfig public swr",
+      "swr: secondes sous routeRules pour le pattern",
+      "Une classe CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routeRules attachent le comportement de cache par pattern, donc les réponses GET correspondantes sont servies depuis le cache Nitro dans la fenêtre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "En quoi la mise en cache d'une page pré-rendue diffère-t-elle du SWR sur une route en direct ?",
+    "options": [
+      "Le pré-rendu se rafraîchit par requête",
+      "Ils sont identiques",
+      "Le SWR se fige au build",
+      "Le pré-rendu se fige au build, le SWR se rafraîchit à l'exécution à l'expiration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers du build ne changent jamais avant reconstruction, alors que les entrées SWR se régénèrent après expiration car le serveur reste en direct.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Qu'ajoute defineCachedEventHandler par rapport à un handler simple retournant des données ?",
+    "options": [
+      "Il stocke et rejoue les réponses avec des options de cache",
+      "Il rend dans le navigateur",
+      "Il désactive le routage",
+      "Il chiffre les corps"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'enveloppe mise en cache gère le stockage et le TTL, donc les appels répétés réutilisent les résultats car l'enveloppe intercepte le recalcul.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Pourquoi donner à un handler mis en cache un staleMaxAge distinct de maxAge ?",
+    "options": [
+      "Pour définir la durée de vie des cookies",
+      "Pour borner la durée pendant laquelle la diffusion obsolète pendant rafraîchissement peut continuer",
+      "Pour pré-rendre plus de routes",
+      "Pour changer l'URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "La tolérance à l'obsolescence est sa propre fenêtre, donc les clients continuent de recevoir de vieilles données uniquement pour ce surplus car les limites d'âge sont distinctes.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Quel est l'effet habituel du cache sur la charge de l'origine/API pour des données populaires ?",
+    "options": [
+      "Aucun effet sur la charge",
+      "Plus d'exécutions par requête",
+      "Moins d'exécutions de handler pour les requêtes répétées dans la fenêtre",
+      "La charge passe uniquement aux navigateurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les rejeux sautent le corps du handler, donc les appels en amont chutent car les réponses mises en cache court-circuitent le recalcul.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "performance"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Quand le TTL de cache doit-il être court ?",
+    "options": [
+      "Jamais, un long TTL est toujours préférable",
+      "Pour des assets versionnés immuables",
+      "Pour une page à propos statique",
+      "Quand les données sous-jacentes changent souvent et que l'obsolescence coûte cher"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les exigences de fraîcheur fixent la fenêtre, donc des données changeant vite exigent un TTL court car l'expiration est le déclencheur du rafraîchissement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui invalide une entrée SWR Nitro sans attendre le TTL ?",
+    "options": [
+      "L'expiration et la revalidation, ou le redéploiement qui vide le stockage",
+      "Un actualisation du navigateur",
+      "Des changements CSS",
+      "La navigation cliente"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les caches d'exécution vivent dans le stockage du serveur, donc seuls l'expiration, les voies de purge manuelle ou le redéploiement les vident car les clients ne peuvent pas muter le cache serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "deployment"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui est stocké dans un payload Nuxt pour une page récupérant des données ?",
+    "options": [
+      "Les résultats de données async par clé (et l'état associé) pour l'hydratation/navigation",
+      "Uniquement du texte CSS",
+      "Des identifiants de base de données",
+      "Le code source du serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les payloads portent les valeurs récupérées par clé, donc le code client trouve les résultats sans récupérer à nouveau car les deux côtés partagent les clés.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Comment l'extraction diffère-t-elle pour les pages pré-rendues et les pages SSR en direct ?",
+    "options": [
+      "L'extraction ne fonctionne qu'en dev",
+      "Les pages pré-rendues émettent des fichiers de payload distincts, le SSR en direct intègre le payload au HTML",
+      "Les pages en direct émettent des fichiers par requête",
+      "Les pages pré-rendues n'ont pas de payload"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les fichiers conviennent à la sortie statique, alors que les réponses en streaming intègrent les données, donc le support diffère car l'un est généré en avance.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Pourquoi des fichiers de payload distincts aident-ils l'hébergement statique ?",
+    "options": [
+      "Les routes deviennent dynamiques",
+      "Les handlers tournent plus vite",
+      "HTML et données peuvent être mis en cache et réutilisés indépendamment comme fichiers",
+      "Le CSS est supprimé"
+    ],
+    "correctIndex": 2,
+    "explanation": "La livraison statique est basée sur des fichiers, donc séparer les données du markup permet aux hôtes de mettre chacun en cache correctement car ils changent selon des calendriers différents.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "caching"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui doit correspondre entre le code de la page et le payload à l'hydratation ?",
+    "options": [
+      "Les sommes de contrôle d'images",
+      "L'ordre des classes CSS",
+      "Les noms d'hôte du serveur",
+      "Les clés de données async utilisées pour stocker et lire les résultats"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés sont le schéma d'adressage, donc des clés divergentes manquent les données stockées car la recherche se fait par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Pourquoi la navigation cliente entre pages pré-rendues évite-t-elle le rendu serveur ?",
+    "options": [
+      "Le fichier de payload cible fournit ses données",
+      "Le navigateur rend le serveur",
+      "Les hôtes statiques rendent Vue",
+      "Les API sont intégrées aux liens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les payloads générés remplacent une récupération serveur, donc les transitions chargent des fichiers car la génération a pré-calculé les réponses.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui est dupliqué quand l'extraction est désactivée sur de nombreuses pages pré-rendues partageant des données ?",
+    "options": [
+      "Rien ne change",
+      "Le même payload est intégré dans chaque fichier HTML",
+      "Les routes se multiplient",
+      "Le CSS se duplique uniquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les payloads intégrés se répètent par document, donc des fichiers distincts évitent de copier les données partagées dans chaque page.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Quelles récupérations alimentent le payload ?",
+    "options": [
+      "Les requêtes d'images",
+      "Un fetch client simple dans onMounted après l'hydratation",
+      "Les résultats de useFetch et useAsyncData pendant le rendu",
+      "Les imports CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les composables de données universels sérialisent leurs résultats, donc leurs clés alimentent le payload car le rendu les a attendus.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Pourquoi les payloads peuvent-ils contenir des valeurs publiques de runtimeConfig côté client ?",
+    "options": [
+      "Les serveurs les masquent dans des images",
+      "Elles sont récupérées par le CSS",
+      "Les navigateurs les devinent",
+      "Elles font partie de l'état d'application sérialisé envoyé pour l'hydratation"
+    ],
+    "correctIndex": 3,
+    "explanation": "La configuration publique voyage avec le payload, donc le code client lit des valeurs identiques car la sérialisation inclut la branche publique.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Que se passe-t-il lors de la navigation vers une route SSR non pré-rendue dans une application hybride ?",
+    "options": [
+      "Un rendu serveur ou une requête de données fournit les données de la nouvelle page",
+      "Son fichier de payload statique est récupéré",
+      "La navigation échoue silencieusement",
+      "L'ancien payload est réutilisé à tort"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les routes en direct n'ont pas de payload figé, donc le client doit obtenir des données fraîches car la génération ne les a jamais produites.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Pourquoi garder des clés de payload stables entre déploiements d'une même page ?",
+    "options": [
+      "Les clés sont des URL",
+      "Les résultats stockés sont appariés par clé pendant l'hydratation",
+      "Les clés chiffrent les données",
+      "Les clés définissent des en-têtes"
+    ],
+    "correctIndex": 1,
+    "explanation": "La stabilité préserve le contrat de recherche, donc les résultats sérialisés sont trouvés car les noms de clés sont l'index.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui fait de users.vue plus users/profile.vue une route imbriquée plutôt que deux sœurs ?",
+    "options": [
+      "Les deux fichiers partagent un préfixe dans le système de fichiers",
+      "La page parente rend un point de sortie enfant pour le contenu profile",
+      "Vue Router imbrique automatiquement par nom",
+      "profile est importé par users"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'imbrication exige que le parent héberge son enfant, donc users.vue agit comme une coque de type layout car NuxtPage en son sein rend l'enfant apparié.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Que fait definePageMeta sans instruction d'import ?",
+    "options": [
+      "Il enregistre un plugin",
+      "Il récupère des données",
+      "C'est une macro de compilateur que Nuxt transforme en métadonnées de route",
+      "Il crée un fichier de layout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les macros sont compilées par le framework, donc les métadonnées atteignent le routeur car Nuxt scanne l'appel au moment du build.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Pourquoi changer uniquement un paramètre dynamique ne remonte-t-il pas toujours le composant de page par défaut ?",
+    "options": [
+      "NuxtPage désactive la réactivité",
+      "Les paramètres sont mis en cache par le serveur",
+      "Les pages sont statiques",
+      "Vue réutilise l'instance du composant quand l'enregistrement de route reste le même"
+    ],
+    "correctIndex": 3,
+    "explanation": "La navigation sur le même enregistrement réutilise les instances, donc le setup ne se réexécute pas sauf si clé différente car le routeur Vue réutilise le composant.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Qu'accomplit une pageKey basée sur fullPath sur NuxtPage ?",
+    "options": [
+      "Force une instance de page fraîche quand le chemin complet change",
+      "Chiffre la route",
+      "Pré-rend la page",
+      "Change l'URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Utiliser le chemin comme clé rend chaque URL une instance distincte, donc les changements de paramètres remontent car Vue suit l'identité par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Où aboutit une URL sans correspondance dans une application Nuxt standard ?",
+    "options": [
+      "Une page blanche générée",
+      "Le flux de gestion d'erreurs, typiquement une page d'erreur 404",
+      "Le contenu de app.vue inchangé",
+      "Uniquement le layout le plus proche"
+    ],
+    "correctIndex": 1,
+    "explanation": "Aucune page correspondante signifie que le routage échoue, donc le chemin d'erreur répond car il n'y a aucun composant à rendre.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "error-page"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue pages/index.vue de pages.vue à la racine ?",
+    "options": [
+      "pages.vue sert uniquement aux 404",
+      "Ils sont identiques",
+      "index.vue est l'enfant pour /, pages.vue à la racine envelopperait toutes les routes enfants",
+      "index.vue ne peut pas avoir de métadonnées"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un pages.vue racine devient une coque parente, alors que index.vue est uniquement la route d'accueil car l'imbrication est structurelle.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Pourquoi placer un fichier de page fourre-tout pour des sections de documentation ?",
+    "options": [
+      "Il met les pages en cache",
+      "Il valide les id",
+      "Il rend les routes statiques",
+      "Il capture des segments de chemin restants arbitraires dans un seul composant"
+    ],
+    "correctIndex": 3,
+    "explanation": "La profondeur des chemins de documentation varie, donc un seul composant joker les gère car le paramètre collecte le reste.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Qu'ajoute un alias dans definePageMeta ?",
+    "options": [
+      "Une autre URL qui se résout vers la même route de page",
+      "Une réponse de redirection",
+      "Une seconde copie du composant",
+      "Un layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les alias enregistrent des chemins supplémentaires pour un enregistrement, donc les deux URL rendent la page car le routeur les apparie.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Comment Nuxt sait-il qu'un fichier sous pages/ doit devenir une route ?",
+    "options": [
+      "Il est listé dans un manifeste de routeur",
+      "Son chemin relatif à pages/ est converti en enregistrement de route",
+      "App.vue l'importe",
+      "Les routes serveur le déclarent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le routage basé sur les fichiers dérive des enregistrements de l'emplacement, donc ajouter le fichier suffit car le scan du build crée l'entrée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Quel est le contenu par défaut de NuxtPage quand aucune route enfant ne correspond à une page parente ?",
+    "options": [
+      "Le layout par défaut se répète",
+      "Une erreur 404 nécessairement",
+      "La page parente rend avec un point de sortie enfant vide",
+      "Rien du tout à l'écran"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une route parente peut correspondre sans enfant, donc son point de sortie reste vide car aucun enregistrement imbriqué n'a été sélectionné.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Comment le contenu d'une page entre-t-il dans un composant de layout ?",
+    "options": [
+      "Comme un enregistrement de route enfant",
+      "Via une prop nommée page",
+      "Par son slot par défaut rendu par NuxtLayout",
+      "Uniquement via Teleport"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les layouts sont des enveloppes avec un slot, donc la page appariée rend à l'intérieur car NuxtLayout la transmet comme contenu de slot.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Pourquoi un layout partagé persiste-t-il en général lors de la navigation cliente ?",
+    "options": [
+      "Les pages remplacent les layouts à chaque clic",
+      "Les layouts sont du HTML statique",
+      "La navigation recharge tout",
+      "L'instance du composant de layout n'est pas remontée pour les pages sœurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le même enregistrement de layout réutilise l'instance, donc l'état de l'en-tête survit car Vue garde le composant monté.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "performance"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Qu'accomplit le forçage d'un changement de clé de layout ?",
+    "options": [
+      "Remonte le layout avec un état local frais",
+      "Masque le layout",
+      "Le pré-rend",
+      "Désactive le slot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une nouvelle clé signifie une nouvelle instance, donc l'état du setup se réinitialise car Vue traite des clés différentes comme des composants différents.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "Comment les noms de layout sont-ils dérivés des noms de fichiers ?",
+    "options": [
+      "Seuls les mots uniques en minuscules fonctionnent",
+      "Les noms de fichiers en kebab-case correspondent à des noms de layout en camelCase",
+      "Les noms viennent des métadonnées de page",
+      "Les noms de fichiers deviennent des URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le nommage des fichiers se convertit en identifiants, donc my-layout se résout en myLayout car Nuxt normalise le nom de base.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Pourquoi error.vue pourrait-il éviter le layout par défaut ?",
+    "options": [
+      "Les layouts ne peuvent pas rendre d'erreurs",
+      "Les pages d'erreur interdisent les slots",
+      "Le layout défaillant peut lui-même être la source de l'erreur",
+      "Le SSR exige des pages nues"
+    ],
+    "correctIndex": 2,
+    "explanation": "Réutiliser une coque cassée risque un second échec, donc les pages d'erreur rendent de façon autonome car on ne peut pas faire confiance au layout.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "error-page"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Quel est le rôle de NuxtLayout quand aucun dossier layouts n'existe ?",
+    "options": [
+      "App.vue est contourné",
+      "Le routage échoue",
+      "Un layout par défaut est généré",
+      "Les pages rendent sans layout enveloppant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les layouts sont des coques optionnelles, donc leur absence signifie simplement un rendu de page nu car NuxtLayout n'a rien où insérer le slot.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Pourquoi placer le chrome conditionné par l'auth dans un layout plutôt que dans chaque page ?",
+    "options": [
+      "Toutes les pages utilisant ce layout partagent la coque et sa logique une fois",
+      "Les layouts contournent les middlewares",
+      "Les pages ne peuvent pas avoir d'en-têtes",
+      "Le chrome devient statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "La structure partagée vit une fois, donc les pages héritent de la coque conditionnée car le layout les enveloppe chacune.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "middleware"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Que signifie layout: false dans definePageMeta pour cette page ?",
+    "options": [
+      "Le layout par défaut deux fois",
+      "Aucun layout n'enveloppe la page",
+      "Un fichier de layout nu est requis",
+      "Le SSR est désactivé"
+    ],
+    "correctIndex": 1,
+    "explanation": "False en exclut entièrement de l'enveloppe, donc la page rend seule car aucun enregistrement de layout n'est sélectionné.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "En quoi un layout diffère-t-il d'une page parente avec NuxtPage ?",
+    "options": [
+      "Les layouts sont réservés au serveur",
+      "Ce sont le même type de composant",
+      "Un layout enveloppe les pages sans être une route, une page parente est elle-même une route",
+      "Les pages parentes ne peuvent pas avoir de templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les layouts possèdent le chrome hors du routage, alors que les pages parentes correspondent aux URL car seules les pages sont des enregistrements de route.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Pourquoi l'état d'un layout peut-il être un mauvais lieu pour des données par page ?",
+    "options": [
+      "Les pages écrasent les layouts",
+      "Les layouts ne peuvent pas détenir de refs",
+      "L'état y est réservé au serveur",
+      "Le layout persiste entre les pages, donc son état leur survit"
+    ],
+    "correctIndex": 3,
+    "explanation": "La persistance lors de la navigation signifie que des valeurs obsolètes demeurent, donc les données propres à une page appartiennent aux pages car les layouts ne se réinitialisent pas par route.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "state-management"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Que contrôlent les suffixes .client.vue et .server.vue ?",
+    "options": [
+      "Uniquement le chargement paresseux",
+      "La portée CSS",
+      "La correspondance de route",
+      "Si un composant rend uniquement côté client ou uniquement côté serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les suffixes répartissent le rendu par environnement, donc des composants réservés au serveur et au client existent car certains codes ne peuvent pas tourner partout.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "ssr"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Pourquoi un composant .client.vue n'apparaît-il pas dans le HTML SSR ?",
+    "options": [
+      "Il ne peut se monter que dans le navigateur, donc la sortie serveur laisse un espace réservé",
+      "Nuxt supprime les composants clients",
+      "Il devient du CSS",
+      "Il est plutôt pré-rendu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le code réservé au navigateur peut toucher window, donc le SSR le saute car le serveur ne peut pas exécuter cet environnement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "hydration"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Qu'est-ce que pathPrefix false change pour les composants imbriqués ?",
+    "options": [
+      "Les dossiers deviennent des routes",
+      "Les noms utilisent uniquement le nom du fichier sans préfixes de dossier",
+      "Les composants deviennent globaux",
+      "Les imports deviennent requis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le préfixage est une configuration optionnelle, donc le désactiver raccourcit les noms car la résolution ne rajoute plus les segments de dossier.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Comment les orthographes de balises en kebab-case et en PascalCase se rapportent-elles dans les templates ?",
+    "options": [
+      "Le kebab devient une route",
+      "Seul le PascalCase fonctionne dans Nuxt",
+      "Les deux peuvent résoudre le même composant auto-importé",
+      "La casse crée des doublons"
+    ],
+    "correctIndex": 2,
+    "explanation": "La résolution des templates Vue est flexible quant à la casse, donc app-button atteint AppButton car Nuxt enregistre des noms normalisés.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Quel risque suit deux composants se résolvant vers le même nom ?",
+    "options": [
+      "Les props se combinent",
+      "Les routes fusionnent",
+      "Le CSS fusionne",
+      "Une résolution ambiguë où la priorité du scan décide ou avertit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une balise ne peut pas lier deux sources de façon prévisible, donc des enregistrements dupliqués entrent en conflit car les identifiants doivent être uniques.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Pourquoi scanner des répertoires de composants personnalisés via la configuration ?",
+    "options": [
+      "Les projets peuvent organiser les composants hors du dossier par défaut",
+      "Le dossier par défaut cesse de fonctionner",
+      "Les composants deviennent des routes",
+      "Le SSR est activé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le scan est basé sur l'emplacement, donc des dossiers supplémentaires étendent l'enregistrement car Nuxt ne peut auto-importer que ce qu'il scanne.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "À quoi renonce un composant réservé au serveur ?",
+    "options": [
+      "À la sortie HTML",
+      "À l'interactivité cliente et à l'hydratation pour cette sous-arborescence",
+      "Aux props",
+      "Aux slots"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les composants serveur rendent du HTML sans instances clientes, donc ils échangent la réactivité contre une sortie côté serveur car aucune hydratation n'a lieu.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "ssr"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Pourquoi le préfixe Lazy est-il utile pour un composant de modale rarement ouverte ?",
+    "options": [
+      "Il supprime les props",
+      "Il pré-rend la modale",
+      "Son chunk ne se télécharge qu'à son premier rendu",
+      "Il chiffre le code"
+    ],
+    "correctIndex": 2,
+    "explanation": "La résolution paresseuse diffère le chargement, donc le bundle attend jusqu'au besoin car le composant est montré conditionnellement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "performance"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Que signifie global: true sur une entrée de répertoire de composants ?",
+    "options": [
+      "Ils sautent le scan",
+      "Ils deviennent des routes",
+      "Ils tournent uniquement côté serveur",
+      "Ces composants sont enregistrés globalement pour les templates"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'enregistrement global élargit la disponibilité au-delà de la portée locale, donc l'usage ne requiert aucun import local car l'application les enregistre partout.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Comment les slots permettent-ils aux layouts et enveloppes de rester génériques ?",
+    "options": [
+      "Les parents fournissent des régions de contenu nommées que l'enfant rend",
+      "Les slots deviennent des routes",
+      "Les slots stockent l'état",
+      "Les slots désactivent les props"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les points de sortie de slot acceptent du markup externe, donc les enveloppes composent flexiblement car la possession du contenu reste chez les parents.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "Par quoi commence conventionnellement un composable Nuxt bien nommé ?",
+    "options": [
+      "use, correspondant à son nom de fonction exportée pour l'auto-import",
+      "get, comme les verbes REST",
+      "Le nom de la page",
+      "Un préfixe de composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'auto-import se base sur les noms exportés, donc useX communique l'intention et s'enregistre de façon prévisible car la convention est par nom.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "Pourquoi un composable ne peut-il appeler les hooks de cycle de vie de façon fiable que pendant le setup ?",
+    "options": [
+      "Les hooks sont du CSS",
+      "Les hooks ont besoin du contexte d'une instance de composant active",
+      "Les composables tournent après le montage",
+      "Nuxt interdit les fonctions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vue suit l'instance courante pendant le setup, donc les hooks s'enregistrent car le contexte n'y existe que de façon synchrone.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si les refs retournées sont déstructurées depuis un résultat de composable réactif ?",
+    "options": [
+      "Les valeurs se figent globalement",
+      "Les refs deviennent des routes",
+      "La réactivité peut se perdre sauf si les refs sont préservées ou déballées correctement",
+      "Le setup se réexécute à chaque lecture"
+    ],
+    "correctIndex": 2,
+    "explanation": "La déstructuration simple coupe l'objet ref, donc les mises à jour cessent de se propager car la liaison ne suit plus la source.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "Pourquoi composer d'autres composables à l'intérieur d'un composable ?",
+    "options": [
+      "Pour sauter le setup",
+      "Pour créer des routes",
+      "Pour masquer des fichiers",
+      "Pour réutiliser une logique partagée telle que l'état et la récupération de façon cohérente"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les helpers en couches partagent le comportement, donc les fonctionnalités complexes se construisent à partir de primitives car chaque couche reste utilisable indépendamment.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue un état de module singleton d'un état de composable par appel ?",
+    "options": [
+      "La portée de module est partagée par tous les appelants, les refs par appel sont distinctes",
+      "Les deux sont identiques",
+      "Le singleton est réservé au serveur",
+      "L'état par appel est global"
+    ],
+    "correctIndex": 0,
+    "explanation": "La portée détermine le partage, donc les refs de niveau module fuient entre composants par conception car une variable existe par module.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "state-management"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "Pourquoi les composables async doivent-ils être attendus dans le setup quand les données SSR comptent ?",
+    "options": [
+      "L'async est requis par le CSS",
+      "L'attente bloque le rendu jusqu'à la résolution des données pour le premier HTML",
+      "Le serveur saute les promesses",
+      "Les clients mettent les promesses en cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'await de premier niveau suspend le composant, donc le SSR inclut les résultats car le rendu attend leur résolution.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "ssr",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "Que peut fournir useRequestURL que l'information relative de route ne peut pas ?",
+    "options": [
+      "Les cookies clients",
+      "Des lignes de base de données",
+      "L'origine absolue de la requête courante pendant le SSR",
+      "Des assets statiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers SSR connaissent l'URL complète de la requête, donc construire des liens absolus est possible car le serveur voit le schéma et l'hôte.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "ssr"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "Pourquoi plusieurs exports d'un même fichier de composables deviennent-ils tous auto-importables ?",
+    "options": [
+      "Nuxt en choisit un au hasard",
+      "Seuls les exports par défaut sont scannés",
+      "Le nom du fichier limite les exports",
+      "Le scan enregistre chaque export, pas seulement ceux préfixés par use"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le registre indexe les exports nommés, donc chacun devient une globale car le scan est basé sur les exports.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "Quel est le danger de l'état de niveau module dans un composable SSR ?",
+    "options": [
+      "Il peut fuiter des valeurs entre requêtes simultanées sur un même serveur",
+      "Il est toujours sérialisé",
+      "Il désactive le setup",
+      "Il pré-rend les pages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les processus serveur traitent de nombreuses requêtes avec des modules partagés, donc l'état mutable de premier niveau traverse les requêtes car les instances ne sont pas isolées.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "use-state"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "Quand les API du navigateur doivent-elles être lues dans un composable ?",
+    "options": [
+      "Au premier niveau du module",
+      "Dans onMounted ou des branches réservées au client",
+      "Pendant le setup SSR",
+      "Dans les handlers serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le montage garantit un environnement navigateur, donc l'accès à window y est sûr car le setup peut tourner côté serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "hydration"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "Pourquoi les valeurs fournies par les plugins commencent-elles conventionnellement par $ ?",
+    "options": [
+      "Pour en faire des classes CSS",
+      "Pour les espaces de nommer face aux propriétés de l'application et signaler l'injection",
+      "Pour chiffrer les valeurs",
+      "Pour pré-rendre les plugins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le préfixe marque les services injectés, donc les collisions avec les propriétés utilisateur sont évitées car le namespace est réservé par convention.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "Que fait parallel: true sur une promesse de plugin au démarrage ?",
+    "options": [
+      "Il duplique son setup",
+      "Il le charge uniquement dans le navigateur",
+      "Il permet à ce plugin de tourner en concurrence avec d'autres plugins parallèles",
+      "Il désactive globalement l'ordre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les plugins parallèles peuvent se chevaucher, donc le temps de démarrage peut chuter car l'attente séquentielle est supprimée pour les plugins indépendants.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "performance"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "Que garantit dependsOn entre plugins ?",
+    "options": [
+      "Les deux deviennent réservés au client",
+      "Les plugins partagent l'état",
+      "L'ordre est alphabétique",
+      "Les plugins nommés se terminent avant l'exécution du plugin dépendant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les dépendances sérialisent un sous-graphe, donc l'ordre tient même avec exécution parallèle car les dépendants attendent leurs prédécesseurs nommés.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "Pourquoi un plugin universel tourne-t-il deux fois lors d'un premier chargement SSR ?",
+    "options": [
+      "Une fois côté serveur, une fois à la création de l'application cliente",
+      "À cause du HMR",
+      "Deux fois côté serveur",
+      "Uniquement dans les devtools"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deux instances d'application existent de part et d'autre de la frontière, donc le setup universel s'exécute par côté car serveur et client créent chacun une application.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "ssr"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "Comment un plugin peut-il écouter des événements de cycle de vie à l'échelle de l'application ?",
+    "options": [
+      "Via des sélecteurs CSS",
+      "Via nuxtApp.hook pour les hooks d'application nommés",
+      "Via les seuls fichiers de route",
+      "Via des assets publics"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le bus de hooks diffuse le cycle de vie, donc les plugins réagissent aux étapes created et mounted car l'enregistrement est événementiel.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "Pourquoi l'état placé sur $provides n'est-il pas automatiquement partagé du serveur au client ?",
+    "options": [
+      "Provide est réservé au CSS",
+      "Les plugins sont statiques",
+      "Serveur et client sont des instances d'application distinctes avec des exécutions de plugins distinctes",
+      "Nuxt clone les singletons"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque côté exécute ses propres plugins, donc les valeurs doivent être sérialisées explicitement car les instances ne partagent pas la mémoire.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "ssr",
+      "use-state"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "Vers quoi enforce: 'post' déplace-t-il un plugin ?",
+    "options": [
+      "Le middleware",
+      "L'exécution réservée au client",
+      "La sortie pré-rendue",
+      "La fin de l'ordre d'exécution des plugins"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les plugins post tournent après les autres, donc ils peuvent s'appuyer sur les valeurs fournies car l'ordre garantit les prédécesseurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "Pourquoi enregistrer des propriétés globales via des plugins plutôt que dans le setup des pages ?",
+    "options": [
+      "Chaque composant accède alors à un service configuré unique",
+      "Les pages ne peuvent pas importer",
+      "Les plugins rendent du markup",
+      "Les services deviennent statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le setup central injecte une fois à l'échelle de l'application, donc les consommateurs partagent la configuration car les provides vivent sur l'instance d'application.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si le setup d'un plugin lève une erreur pendant le SSR ?",
+    "options": [
+      "La page rend sans le remarquer",
+      "La création de l'application échoue pour cette requête et la gestion d'erreurs répond",
+      "Le client réessaie le plugin",
+      "Seul le CSS est affecté"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les plugins tournent avant le rendu, donc une erreur avorte le démarrage car aucune page ne peut se monter sur une instance d'application cassée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "Pourquoi garder le setup des plugins synchrone pour de petites lectures de configuration ?",
+    "options": [
+      "Le synchrone active le SSR",
+      "Les plugins async sont interdits",
+      "Évite de retarder le montage de l'application par un travail async inutile immédiatement",
+      "Cela met les plugins en cache"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le démarrage bloque sur les promesses des plugins, donc des awaits inutiles ralentissent le premier rendu car le montage attend leur achèvement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "performance"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "Pourquoi les modules séparent-ils le code entre setup au moment du build et dossiers d'exécution ?",
+    "options": [
+      "Le CSS l'exige",
+      "Pour doubler le nombre de fichiers",
+      "Le setup mute le build, les composants d'exécution tournent dans l'application",
+      "Les routes ont besoin de copies"
+    ],
+    "correctIndex": 2,
+    "explanation": "La logique de module a deux durées de vie, donc l'enregistrement a lieu au build alors que le code livré tourne plus tard car les phases diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "À quoi aide un résolveur de module créé avec createResolver ?",
+    "options": [
+      "Hacher des mots de passe",
+      "Résoudre le DNS",
+      "Créer des routes depuis des URL",
+      "Localiser des fichiers relativement à l'implémentation du module"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules se déplacent entre projets, donc la résolution relative trouve les fichiers livrés car des chemins absolus casseraient la portabilité.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "Comment les options de module dans nuxt.config fusionnent-elles en général avec les valeurs par défaut ?",
+    "options": [
+      "La configuration du projet a préséance sur les valeurs par défaut du module",
+      "Les valeurs par défaut l'emportent toujours",
+      "Les options sont ignorées",
+      "Seules les variables env comptent"
+    ],
+    "correctIndex": 0,
+    "explanation": "La configuration utilisateur surcharge les valeurs par défaut livrées, donc les projets personnalisent les modules car la configuration est la dernière couche appliquée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "Que fait addImports depuis un module ?",
+    "options": [
+      "Ajoute des pages",
+      "Enregistre des composables/utilitaires pour l'auto-import",
+      "Ajoute uniquement du CSS",
+      "Crée des routes d'API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les helpers de Kit étendent la surface de l'application, donc les helpers enregistrés deviennent des globales car le module informe Nuxt à leur sujet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "Pourquoi déclarer la compatibilité de version Nuxt dans les métadonnées du module ?",
+    "options": [
+      "Pour activer le pré-rendu",
+      "Pour définir le titre de l'application",
+      "Pour échouer clairement sur les versions de framework non prises en charge",
+      "Pour mettre les modules en cache"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les API changent entre versions majeures, donc déclarer le support permet à Nuxt d'avertir tôt car l'incompatibilité remonterait sinon en erreurs cryptiques.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un layer par rapport à un module ?",
+    "options": [
+      "Les modules sont des dossiers de pages",
+      "Ce sont des synonymes",
+      "Les layers tournent uniquement dans les navigateurs",
+      "Un layer est une tranche de projet réutilisable, un module est une extension du build"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les layers contribuent des fichiers d'application et de la configuration, alors que les modules programment le build, donc leurs points d'extension diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "Pourquoi enregistrer un plugin d'exécution depuis un module plutôt que le copier dans app/plugins ?",
+    "options": [
+      "Le module le livre versionné avec la fonctionnalité",
+      "Les plugins ne peuvent pas vivre dans les applications",
+      "Cela masque le plugin dans le CSS",
+      "Cela saute Nuxt"
+    ],
+    "correctIndex": 0,
+    "explanation": "La distribution regroupe les pièces d'exécution, donc les utilisateurs reçoivent le comportement en activant le module car les fichiers voyagent avec le paquet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "plugins"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "Qu'est-ce que la mutation de nuxt.options dans le setup d'un module permet ?",
+    "options": [
+      "Éditer le DOM du navigateur",
+      "Lire et ajuster la configuration de projet résolue",
+      "Écrire dans la base de données",
+      "Définir des cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le setup reçoit les options résolues, donc les modules peuvent s'adapter car les décisions du build ont besoin du contexte du projet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "Pourquoi séparer les templates de module des fichiers d'exécution écrits à la main ?",
+    "options": [
+      "Les fichiers d'exécution sont interdits",
+      "Les templates sont du CSS",
+      "Les templates sont générés dans .nuxt avec des imports résolus",
+      "La génération saute TypeScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les fichiers générés peuvent importer à travers les frontières du build, donc les templates collent le setup au runtime car les chemins sont résolus à la génération.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "Que change la désactivation d'un module dans la configuration ?",
+    "options": [
+      "Les pages qui l'utilisent sont corrigées automatiquement",
+      "Ses fichiers source sont supprimés",
+      "Seul le CSS est retiré",
+      "Son setup et ses enregistrements sont omis du build"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules sont des extensions opt-in, donc les retirer de la liste supprime leurs effets car rien d'autre ne les enregistre.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "Dans quel ordre les middlewares nommés d'un tableau s'exécutent-ils ?",
+    "options": [
+      "Toujours en parallèle",
+      "En ordre alphabétique inverse",
+      "Par heure de création du fichier",
+      "Dans l'ordre listé dans middleware de definePageMeta"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les tableaux définissent la séquence, donc les gardes se composent de façon prévisible car chacune s'exécute avant la suivante.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Que représentent les arguments to et from dans un middleware de route ?",
+    "options": [
+      "Les objets de route cible et de route courante",
+      "Les corps de requête et de réponse",
+      "Les props et les emits",
+      "Le serveur et le client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le contexte de navigation a la forme de routes, donc les gardes inspectent destination et origine car ces champs portent paramètres et métadonnées.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "pages"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "Comment le fait de ne rien retourner depuis un middleware de route affecte-t-il la navigation ?",
+    "options": [
+      "La navigation avorte silencieusement",
+      "La navigation se poursuit normalement",
+      "Cela redirige vers l'accueil",
+      "Cela recharge la page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Undefined signifie autoriser par défaut, donc les gardes ne bloquent qu'en retournant une redirection ou un avortement car le flux continue sinon.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "Quand les middlewares de route globaux s'exécutent-ils pour une requête SSR directe ?",
+    "options": [
+      "Uniquement en production",
+      "Uniquement après un clic",
+      "Pendant la résolution initiale de la route côté serveur aussi bien que pour les transitions clientes",
+      "Uniquement pour les routes d'API"
+    ],
+    "correctIndex": 2,
+    "explanation": "La navigation initiale est toujours une navigation, donc les gardes globales tournent côté serveur car la première route y est résolue.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "ssr"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "Pourquoi protéger une page de connexion contre les boucles de redirection dans le middleware d'auth ?",
+    "options": [
+      "Les redirections sont mises en cache",
+      "La connexion interdit les cookies",
+      "Le middleware global saute les pages de connexion",
+      "Les utilisateurs non authentifiés doivent pouvoir atteindre la connexion elle-même"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une redirection générale piégerait aussi la destination, donc des exemptions préviennent les boucles car garde et cible doivent différer.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "Qu'y a-t-il d'unique dans un middleware anonyme en ligne dans definePageMeta ?",
+    "options": [
+      "Une fonction peut être listée directement au lieu d'un fichier nommé",
+      "Il tourne uniquement côté serveur",
+      "Il saute les objets de route",
+      "Il devient un plugin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le tableau de métadonnées accepte des fonctions, donc les gardes locales à la page ne requièrent aucun fichier de middleware car la définition est en ligne.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "pages"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "Pourquoi garder le middleware de route exempt de travail async lourd ?",
+    "options": [
+      "L'async est interdit",
+      "Il retarde chaque navigation jusqu'à sa résolution",
+      "Le middleware saute Suspense",
+      "Le travail passe au CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "La navigation attend les gardes, donc des vérifications lentes ressemblent à un retard car le routeur attend chaque middleware.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "En quoi le middleware de route diffère-t-il du middleware serveur Nitro ?",
+    "options": [
+      "Le middleware de route gère les API",
+      "Ils sont identiques",
+      "Le middleware de route garde la navigation Vue, le middleware serveur intercepte les requêtes HTTP",
+      "Le middleware serveur rend les pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des couches différentes partagent un nom, donc leurs points d'exécution diffèrent car l'un enveloppe le routage et l'autre HTTP.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "nitro"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "À quoi une garde peut-elle utiliser route.meta ?",
+    "options": [
+      "Des variables CSS",
+      "Stocker des mots de passe",
+      "Le pré-rendu",
+      "Lire des drapeaux définis par definePageMeta pour décider"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les métadonnées sont le canal de configuration par page, donc les gardes y lisent car les pages y déclarent leurs exigences.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "pages"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "Pourquoi assainir un paramètre de requête de redirection retour dans le middleware d'auth ?",
+    "options": [
+      "Les redirections ouvertes sont une surface d'attaque",
+      "Les requêtes sont des types",
+      "La connexion ignore les paramètres",
+      "Le middleware ne peut pas lire les requêtes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les cibles fournies par l'utilisateur peuvent quitter le site, donc autoriser uniquement les chemins locaux prévient l'abus car les redirections honorent la valeur fournie.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "Quels champs façonnent un objet createError ?",
+    "options": [
+      "statusCode, statusMessage, fatal et data optionnel",
+      "Uniquement une classe CSS",
+      "Uniquement des paramètres de route",
+      "Des valeurs de cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ces champs définissent le statut de réponse et la présentation, donc les handlers communiquent du sens car l'objet d'erreur porte des métadonnées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "En quoi une erreur de fetch non fatale diffère-t-elle d'une erreur fatale levée ?",
+    "options": [
+      "Les deux remplacent toujours la page",
+      "La non fatale atterrit dans la ref d'erreur pour gestion locale, la fatale remplace la page",
+      "Aucune ne peut être attrapée",
+      "La fatale est seulement journalisée"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sévérité décide de la portée, donc une reprise locale est possible pour les erreurs en ref car la page elle-même a survécu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "Que change fatal: true sur createError ?",
+    "options": [
+      "Il met la page en cache",
+      "Il devient uniquement un avertissement console",
+      "L'erreur échappe vers la page d'erreur plein écran",
+      "Il pré-rend l'erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les erreurs fatales remontent au-delà de la gestion locale, donc la coque de l'application est remplacée car une reprise sur place est impossible.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "Pourquoi retourner un statusMessage générique depuis un handler serveur en cas d'échec ?",
+    "options": [
+      "Pour activer le cache",
+      "Pour accélérer la réponse",
+      "Pour masquer le code de statut",
+      "Pour éviter de fuiter des détails internes aux clients"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les messages sont visibles par les clients, donc les détails internes restent côté serveur dans les logs car leur divulgation aide les attaquants.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "Que fait clearError() sans redirection ?",
+    "options": [
+      "Efface l'état d'erreur pour que l'application puisse rendre à nouveau",
+      "Recharge le document",
+      "Supprime la route",
+      "Réessaie la récupération en échec"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'effacement réinitialise l'état de la frontière d'erreur, donc le rendu reprend car Nuxt ne détient plus l'échec.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Quand une UI d'erreur en ligne est-elle préférable à showError ?",
+    "options": [
+      "Pour des routes manquantes",
+      "Pour des échecs récupérables où la coque de la page reste utile",
+      "Pour des plantages de layout",
+      "Pour des échecs SSR fatals"
+    ],
+    "correctIndex": 1,
+    "explanation": "La gestion locale préserve le contexte, donc des tiroirs de réessai battent une page pleine quand le cadre a survécu car la sévérité est faible.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Quel statut HTTP accompagne un createError 404 levé pendant le SSR ?",
+    "options": [
+      "500 toujours",
+      "200 avec une bannière d'erreur",
+      "404 sur la réponse",
+      "302 vers l'accueil"
+    ],
+    "correctIndex": 2,
+    "explanation": "statusCode pilote la ligne de réponse, donc serveurs et crawlers voient la vérité car le SSR valide le statut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "ssr"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Pourquoi journaliser des erreurs détaillées côté serveur avant de lever une erreur propre ?",
+    "options": [
+      "Les erreurs exigent des fichiers",
+      "Les logs remplacent les réponses",
+      "Les clients lisent les logs serveur",
+      "Les opérateurs ont besoin de diagnostics que les clients ne doivent pas recevoir"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deux publics ont besoin de détails différents, donc la journalisation capture les causes alors que le message levé reste sûr car la divulgation est contrôlée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "security"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le champ data sur createError permet ?",
+    "options": [
+      "Des détails supplémentaires structurés à afficher par la page d'erreur",
+      "Des corps de requête",
+      "Des TTL de cache",
+      "Des alias de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les payloads personnalisés voyagent avec l'erreur, donc les pages peuvent expliquer le contexte car l'objet porte plus qu'un message.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "Comment une page doit-elle traiter une erreur de fetch 401 dans une zone authentifiée ?",
+    "options": [
+      "L'ignorer et rendre des blancs",
+      "Rediriger vers la connexion ou showError, ne pas rendre un contenu privé vide",
+      "La mettre en cache comme un succès",
+      "La pré-rendre"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'échec d'authentification est un problème au niveau navigation, donc la gestion envoie l'utilisateur ailleurs car l'UI privée ne peut pas rendre sans identité.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui remplace l'arborescence normale de l'application dans app/error.vue ?",
+    "options": [
+      "Uniquement le point de sortie de page",
+      "Tout le rendu layout/page pour cette réponse d'erreur",
+      "Uniquement le slot d'en-tête",
+      "Rien, c'est un fragment dans les pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les pages d'erreur tiennent lieu de racine de l'application, donc les layouts sont contournés car l'échec peut les impliquer.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "layouts"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "Comment la prop error et useError() se rapportent-ils dans error.vue ?",
+    "options": [
+      "La prop est du CSS, le composable des données",
+      "useError retourne une route",
+      "Les deux exposent l'objet d'erreur actif",
+      "Ce sont des systèmes sans rapport"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un même état d'erreur alimente les deux voies d'accès, donc les deux lectures fonctionnent car elles reflètent le même échec.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "Quels champs d'erreur sont les plus utiles pour une UI d'erreur conditionnelle ?",
+    "options": [
+      "Les chemins de fichiers de route",
+      "Uniquement des traces de pile",
+      "Les cookies de requête",
+      "statusCode et statusMessage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les champs de statut catégorisent l'échec pour les humains, donc brancher dessus rend un texte adapté car les codes portent du sens.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "Pourquoi un simple NuxtLink d'accueil dans error.vue peut-il être insuffisant après une erreur fatale ?",
+    "options": [
+      "L'état d'erreur fatal doit être effacé avant que le routage normal ne reprenne",
+      "Les liens sont désactivés dans les pages d'erreur",
+      "La route d'accueil est supprimée",
+      "NuxtLink a besoin du SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "La frontière d'erreur retient le rendu, donc la navigation seule peut ne pas en sortir car clearError libère d'abord l'état.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "Que combine clearError({ redirect: '/' }) ?",
+    "options": [
+      "Uniquement l'effacement de logs",
+      "L'effacement de l'erreur et la navigation vers la cible",
+      "Un redémarrage du serveur",
+      "Le pré-rendu de l'accueil"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'option couple reprise et routage, donc un seul appel permet d'en sortir car réinitialisation d'état et navigation sont toutes deux demandées.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "Les erreurs JSON d'API Nitro passent-elles par app/error.vue ?",
+    "options": [
+      "Uniquement en dev",
+      "Oui, toujours en HTML",
+      "Non, les handlers d'API retournent des erreurs HTTP directement, error.vue gère les erreurs de rendu de l'application",
+      "Via les layouts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des couches distinctes gèrent des échecs distincts, donc le JSON d'API reste au format API car error.vue est un composant racine Vue.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "server-api"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "Pourquoi éviter de récupérer des données de layout partagé dans error.vue ?",
+    "options": [
+      "Les récupérations causent des redirections",
+      "Les pages d'erreur ne peuvent pas du tout récupérer",
+      "Les données sont chiffrées",
+      "La sous-arborescence défaillante peut être celle qui fournit ces données"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les dépendances de la coque cassée sont peu fiables, donc une UI statique autonome est plus sûre car le chemin d'erreur doit minimiser les hypothèses.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Sur quoi un bloc spécifique au 404 dans error.vue doit-il se baser ?",
+    "options": [
+      "error.statusCode === 404",
+      "La longueur du nom de route",
+      "L'agent utilisateur",
+      "La présence d'une image"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les codes de statut distinguent introuvable des autres échecs, donc la branche se base sur le code car le texte diffère selon la cause.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "Pourquoi inclure une action de reprise dans une page d'erreur personnalisée ?",
+    "options": [
+      "Le SEO exige des liens",
+      "Les utilisateurs ont besoin d'un chemin retour vers une route fonctionnelle",
+      "Les erreurs doivent journaliser",
+      "Les layouts exigent des boutons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une impasse bloque les visiteurs, donc les actions clearError rétablissent le flux car elles réinitialisent l'état de la frontière.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "Quelle est la page d'erreur par défaut quand aucun app/error.vue n'existe ?",
+    "options": [
+      "La page d'accueil",
+      "Une page blanche vide",
+      "Le rendu d'erreur stylé intégré de Nuxt",
+      "Une réponse JSON pour les pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le framework livre une UI de repli, donc les erreurs se présentent toujours sensiblement car Nuxt fournit une racine par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "Comment plusieurs segments dynamiques dans un même chemin se comportent-ils ?",
+    "options": [
+      "Ils fusionnent en une seule chaîne",
+      "Seul le premier segment est capturé",
+      "Chaque segment entre crochets devient son propre paramètre nommé",
+      "Ils deviennent des paramètres de requête"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque crochet nomme une capture, donc les ressources imbriquées exposent chaque id car l'analyseur lie segment par segment.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue un paramètre de chemin d'une valeur de chaîne de requête ?",
+    "options": [
+      "Les valeurs de requête créent des routes",
+      "Ils sont identiques",
+      "Les paramètres sont chiffrés",
+      "Les paramètres sont des segments structurels, les valeurs de requête sont des extras optionnels après ?"
+    ],
+    "correctIndex": 3,
+    "explanation": "La position du segment définit les paramètres, alors que la requête est auxiliaire, donc la correspondance en dépend car le motif du routeur les inclut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "Pourquoi surveiller route.params de façon réactive dans une page de détail ?",
+    "options": [
+      "Les instances de composant sont réutilisées lors des changements de paramètres",
+      "Les paramètres sont des chaînes statiques",
+      "Le setup se réexécute par navigation",
+      "Les watchers sont requis par Vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "La navigation sur le même enregistrement réutilise le setup, donc les watchers récupèrent à nouveau car les lectures uniques deviennent obsolètes quand l'identité change.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "composables"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "Quel type un paramètre fourre-tout prend-il dans useRoute ?",
+    "options": [
+      "Un compte numérique",
+      "Un tableau de chaînes de segments restants (ou forme chaîne selon l'accès)",
+      "Un objet de fichiers",
+      "Undefined toujours présent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les segments restants se collectent dans l'ordre, donc les chemins imbriqués arrivent en séquence car le joker capture chaque pièce.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "Pourquoi préserver les zéros de tête quand un paramètre id est traité comme un code ?",
+    "options": [
+      "Vue retire les zéros",
+      "Les nombres gardent les zéros",
+      "Les paramètres sont des chaînes et les zéros de tête sont du texte significatif",
+      "Les id sont des entiers dans les URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le texte préserve le formatage, donc convertir tôt perd de l'information car l'analyse numérique jette les zéros de tête.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "Quel nom de route le routage basé sur les fichiers dérive-t-il typiquement pour users/[id].vue ?",
+    "options": [
+      "index toujours",
+      "Uniquement des routes sans nom",
+      "Le hachage du fichier",
+      "Un nom de type users-id issu des segments du chemin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les noms sont générés depuis les segments, donc les liens peuvent les utiliser car un nommage prévisible aide la navigation programmatique.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "Quand un segment optionnel est-il préférable à un segment requis ?",
+    "options": [
+      "Quand le chemin de base est une route significative à lui seul",
+      "Quand les id sont obligatoires",
+      "Jamais, les optionnels sont invalides",
+      "Quand les paramètres doivent être des nombres"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'optionnel correspond aux deux profondeurs, donc les pages de liste peuvent partager le composant de détail car l'absence est un état valide.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "Pourquoi valider un paramètre avant de l'utiliser comme clé de base de données ?",
+    "options": [
+      "Les paramètres sont de confiance",
+      "Les valeurs malformées doivent donner proprement un 404 au lieu d'interroger du vide",
+      "Les bases de données rejettent les chaînes",
+      "Les routes valident automatiquement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'entrée d'URL n'est pas digne de confiance, donc des contrôles de garde préviennent des recherches fantaisistes car tout texte peut occuper un segment.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "validation"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Comment un segment dynamique interagit-il avec des fichiers frères statiques ?",
+    "options": [
+      "Les deux rendent ensemble",
+      "Le dynamique l'emporte toujours sur le statique",
+      "Les noms statiques ont typiquement préséance pour leur chemin exact",
+      "Les fichiers statiques sont ignorés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les correspondances exactes sont plus spécifiques, donc le routage les préfère car l'ordre de spécificité résout l'ambiguïté.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "Qu'est-ce que route.fullPath inclut que les paramètres seuls n'incluent pas ?",
+    "options": [
+      "Le code source du composant",
+      "Uniquement le motif",
+      "Les en-têtes du serveur",
+      "La chaîne de requête et le hachage tels que visités"
+    ],
+    "correctIndex": 3,
+    "explanation": "fullPath est l'URL concrète, donc il porte des extras au-delà des segments capturés car il représente l'emplacement réel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "Que rapporte le champ status de useAsyncData ?",
+    "options": [
+      "Des compteurs de succès de cache",
+      "Le statut HTTP du CSS",
+      "La qualité de correspondance de route",
+      "idle, pending, success ou error du cycle de la récupération"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le statut reflète la progression async, donc l'UI peut brancher car quatre états décrivent le parcours de la requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Que fournit une option default() dans useAsyncData ?",
+    "options": [
+      "La valeur de données avant la résolution du handler",
+      "Un repli de route",
+      "Une politique de réessai",
+      "Une clé de cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs par défaut remplissent l'intervalle en attente, donc les templates rendent des espaces réservés car les données commencent à la valeur fournie.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "À quoi l'option watch de useAsyncData lie-t-elle la récupération ?",
+    "options": [
+      "La position de défilement",
+      "Des sources réactives choisies dont les changements réexécutent le handler",
+      "Des classes CSS",
+      "Des redémarrages du serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Watch enregistre des dépendances, donc les changements réexécutent avec empressement car ces sources sont des déclencheurs déclarés.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "En quoi le rôle d'execute diffère-t-il de refresh ?",
+    "options": [
+      "execute est du CSS",
+      "Ils sont opposés dans toutes les versions",
+      "execute tourne en respectant des options comme les gardes immediate, refresh force une réexécution d'une récupération active",
+      "refresh vide uniquement le cache"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux déclenchent du travail avec des sémantiques différentes, donc bien choisir compte car l'exécution respecte la configuration de récupération alors que refresh récupère l'état courant.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'immediate: false empêche au setup ?",
+    "options": [
+      "L'hydratation",
+      "Le SSR lui-même",
+      "La vérification de types",
+      "L'exécution automatique du handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le contrôle manuel diffère la première exécution, donc le setup se termine en idle car l'exécution attend un appel explicite.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "Pourquoi donner aux pages de liste une clé dérivée des paramètres dans useAsyncData ?",
+    "options": [
+      "Chaque ensemble de paramètres obtient sa propre entrée en cache",
+      "Les clés deviennent des URL",
+      "Les clés chiffrent les filtres",
+      "Les clés désactivent toujours la déduplication"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'identité par clé sépare les variantes, donc changer de paramètres montre des données en cache correctes car les entrées sont adressées par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "Qu'est-ce que lazy: true change pour le blocage de navigation ?",
+    "options": [
+      "La récupération est désactivée",
+      "La navigation n'est pas bloquée en attendant la récupération",
+      "Le SSR est entièrement sauté",
+      "Les données deviennent statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy découple la validation de route de l'achèvement, donc les écrans rendent des coques car le handler se résout en arrière-plan.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "performance"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "Quand transform s'exécute-t-il par rapport au stockage des données ?",
+    "options": [
+      "Uniquement côté serveur une fois pour toujours",
+      "Après le rendu dans le CSS",
+      "Sur le résultat brut du handler avant son stockage dans data",
+      "Sur le template uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "La transformation façonne le stockage, donc les consommateurs voient la valeur mappée car la sortie brute est traitée d'abord.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "Que devient une erreur de handler pendant le SSR avec useAsyncData ?",
+    "options": [
+      "Elle devient une redirection",
+      "Elle fait toujours planter le serveur",
+      "Elle est avalée silencieusement dans default",
+      "Elle est capturée dans error/status et sérialisée vers le client"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les erreurs font partie de l'état async, donc l'hydratation connaît l'échec car la sérialisation inclut le statut d'erreur.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "Pourquoi préférer une fonction handler à une promesse nue dans useAsyncData ?",
+    "options": [
+      "Nuxt peut réexécuter, dédupliquer et sérialiser des récupérations basées sur des fonctions",
+      "Les promesses ne peuvent pas se résoudre",
+      "Les fonctions sont du CSS",
+      "Les handlers sautent les clés"
+    ],
+    "correctIndex": 0,
+    "explanation": "La réexécution exige un appelable, donc refresh fonctionne car le handler peut tourner à nouveau contrairement à une promesse unique.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "Qu'est-ce que useLazyFetch change par rapport à useFetch ?",
+    "options": [
+      "La navigation n'est pas bloquée sur l'achèvement de la récupération initiale",
+      "Il supprime les données SSR",
+      "Il désactive les payloads",
+      "Il récupère uniquement dans le CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les variantes paresseuses découplent la validation de l'achèvement, donc les écrans se peignent plus tôt car les données arrivent en streaming après la navigation.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "performance"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser une instance $fetch avec baseURL pour une API externe ?",
+    "options": [
+      "Elle pré-rend les appels",
+      "Elle centralise hôte et en-têtes pour de nombreux appels",
+      "Elle remplace les routes",
+      "Elle chiffre les tokens"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options d'instance s'appliquent par appel, donc la configuration répétée vit une fois car l'usine capture les valeurs par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "Que font couramment les intercepteurs onRequest dans useFetch ?",
+    "options": [
+      "Ils mettent les réponses en cache pour toujours",
+      "Ils rendent des pages d'erreur",
+      "Ils attachent ou mutent des en-têtes avant l'envoi de la requête",
+      "Ils changent de routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hooks de requête tournent avant l'envoi, donc des en-têtes d'auth peuvent être ajoutés car l'appel est sur le point de partir.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "security"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "Que fait pick dans les options de useFetch ?",
+    "options": [
+      "Il choisit du CSS",
+      "Il choisit une route",
+      "Il choisit un serveur",
+      "Il sélectionne un sous-ensemble de clés de la réponse à stocker"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pick taille les payloads, donc data ne détient que les clés nécessaires car le stockage applique la sélection après la récupération.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "En quoi l'option query diffère-t-elle de la concaténation de chaînes dans l'URL ?",
+    "options": [
+      "Les valeurs sont encodées et structurées par la couche fetch",
+      "Elle ajoute du texte brut non encodé",
+      "Elle devient le chemin",
+      "Elle désactive la réactivité"
+    ],
+    "correctIndex": 0,
+    "explanation": "La gestion structurée des requêtes encode les valeurs, donc les paramètres sont sûrs car la sérialisation est centralisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "Qu'observe onResponseError que onResponse ne peut pas observer ?",
+    "options": [
+      "Uniquement les payloads réussis",
+      "Les réponses en échec avec leur statut et leur corps pour des effets de bord",
+      "Le CSS",
+      "Les avertissements de build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hooks d'erreur tournent en cas de rejet, donc la journalisation et les redirections pour les échecs ont lieu car la branche est distincte.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "Pourquoi passer des en-têtes de façon réactive dans useFetch ?",
+    "options": [
+      "Les serveurs ignorent les en-têtes",
+      "Les en-têtes deviennent des routes",
+      "Les changements de token doivent s'appliquer à la prochaine récupération surveillée",
+      "Cela active le pré-rendu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les sources réactives redéclenchent les récupérations, donc des identifiants frais sont utilisés car watch inclut l'entrée modifiée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "security"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue $fetch de useFetch dans un contexte de gestionnaire d'événements ?",
+    "options": [
+      "useFetch ne fonctionne que dans le CSS",
+      "Les deux sérialisent des payloads",
+      "$fetch rend des pages",
+      "$fetch est une requête simple sans intégration de payload SSR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le fetch simple retourne des promesses, alors que useFetch enregistre l'état du cycle de vie, donc le contexte décide car les avantages de payload exigent le composable.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "Que fait method: 'POST' avec body dans useFetch ?",
+    "options": [
+      "Envoie une requête client/serveur portant le corps sérialisé",
+      "Pré-rend un formulaire",
+      "Crée une route",
+      "Met en cache indéfiniment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options de fetch correspondent à la sémantique HTTP, donc les mutations voyagent dans le corps car la requête est construite depuis les options.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "form-handling"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "Quand useFetch est-il préférable à useAsyncData avec $fetch ?",
+    "options": [
+      "Jamais, ils sont sans rapport",
+      "Quand URL, méthode et gestion de payload correspondent directement aux options de fetch",
+      "Uniquement dans les fichiers CSS",
+      "Uniquement pour des assets statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "useFetch encapsule useAsyncData avec façonnage de requête, donc la gestion ergonomique d'URL est le gain car l'enveloppe ajoute de la sémantique.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "Quand un initialiseur useState est-il invoqué côté client après un SSR ?",
+    "options": [
+      "Toujours, en écrasant l'état du serveur",
+      "Pas si une valeur sérialisée pour la clé existe déjà",
+      "Uniquement dans les devtools",
+      "Après chaque navigation"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'état du payload l'emporte sur l'initialisation cliente, donc la valeur du serveur est adoptée car l'hydratation réutilise les entrées sérialisées.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "ssr"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Quelle durée de vie les données useState simples ont-elles entre rechargements complets ?",
+    "options": [
+      "Elles persistent dans des cookies",
+      "Elles persistent dans localStorage",
+      "Elles se réinitialisent, rien n'est persisté dans le stockage",
+      "Elles persistent dans le CDN"
+    ],
+    "correctIndex": 2,
+    "explanation": "useState vit dans la mémoire de l'application et le payload, donc les rechargements repartent de zéro car aucun magasin durable ne le soutient.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "Pourquoi useState accepte-t-il une fonction d'initialisation plutôt qu'une valeur prête ?",
+    "options": [
+      "Cela active le pré-rendu",
+      "Les fonctions se sérialisent comme état",
+      "Les valeurs doivent être des fonctions",
+      "La création est paresseuse et consciente du serveur, évitant travail inutile et divergence"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'initialisation paresseuse ne tourne que lors de la première création de la clé, donc les clés inutilisées ne coûtent rien et la création côté serveur est contrôlée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "Que se passe-t-il si deux fonctionnalités réutilisent accidentellement une même clé useState avec des formes différentes ?",
+    "options": [
+      "Elles partagent et corrompent un seul emplacement",
+      "Nuxt espace par composant",
+      "Les clés se préfixent automatiquement par fichier",
+      "Les types fusionnent en sécurité"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les clés sont des adresses globales, donc les collisions aliasent le stockage car l'identité est la clé seule.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "Comment une mutation imbriquée via un tableau useState reste-t-elle réactive ?",
+    "options": [
+      "Les tableaux sont copiés à chaque lecture",
+      "La valeur stockée est un proxy réactif Vue",
+      "Le SSR sérialise à chaque mutation",
+      "Push contourne la réactivité"
+    ],
+    "correctIndex": 1,
+    "explanation": "useState enveloppe les valeurs de façon réactive, donc les changements profonds notifient car la ref détient un proxy.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "composables"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Où les données useState apparaissent-elles dans un document SSR ?",
+    "options": [
+      "Dans les fichiers CSS",
+      "Uniquement dans des cookies",
+      "Dans le payload/état sérialisé pour l'hydratation",
+      "Dans les en-têtes de réponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'état voyage avec le payload, donc l'hydratation cliente l'adopte car la sérialisation porte les valeurs par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "Pourquoi useState est-il préférable à un singleton de module pour des données par requête ?",
+    "options": [
+      "Le SSR interdit les modules",
+      "Les singletons sont toujours plus rapides",
+      "Les modules ne peuvent pas détenir de refs",
+      "L'état est limité par instance d'application/requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "La limitation par requête prévient les fuites entre requêtes, donc les valeurs restent isolées car chaque rendu obtient son propre magasin.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "ssr"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "Qu'est-ce que retourner une copie détachée de la valeur useState casse ?",
+    "options": [
+      "Le lien vivant vers l'état réactif partagé",
+      "La sérialisation",
+      "L'enregistrement de clé",
+      "Les clés d'hydratation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les copies coupent la ref, donc les mises à jour cessent de se propager car les consommateurs détiennent un instantané et non la source.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "composables"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Quand le stockage par cookie bat-il useState pour une préférence ?",
+    "options": [
+      "Pour un état de survol transitoire",
+      "Quand elle doit survivre aux rechargements et être lisible pendant le SSR",
+      "Pour des totaux calculés",
+      "Pour des drapeaux locaux à un composant"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cookies arrivent avec les requêtes, donc le SSR peut les lire et les rechargements les conservent car la persistance est dans le pot du navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "state-management"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "Pourquoi garder des clés useState descriptives et espacées par namespace ?",
+    "options": [
+      "Les clés définissent des cookies",
+      "Les clés deviennent des URL",
+      "Les clés globales sujettes aux collisions sont le principal mode d'échec",
+      "Les clés sont du CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'adressage global exige de l'intention, donc la discipline de nommage prévient les alias car il n'y a aucune portée automatique.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "Quel stockage convient à une valeur nécessaire pendant le SSR et entre rechargements ?",
+    "options": [
+      "useState seul",
+      "Une ref locale simple",
+      "L'état useCookie",
+      "Une variable de module"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les cookies voyagent sur les requêtes et persistent dans le navigateur, donc le SSR les lit après les rechargements car le pot est durable.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "security"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "Quand un magasin Pinia dédié bat-il des clés useState éparpillées ?",
+    "options": [
+      "Pour des variables CSS",
+      "Pour un seul basculement",
+      "Pour des données serveur par requête",
+      "Quand de nombreux composants partagent un état structuré avec actions et besoins d'outillage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les magasins organisent l'état partagé complexe, donc l'échelle les justifie car des clés éparpillées deviennent ingérables sans structure.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "Que préserve storeToRefs que la déstructuration simple perd ?",
+    "options": [
+      "La réactivité des champs individuels du magasin",
+      "La sérialisation serveur",
+      "La persistance par cookie",
+      "Les paramètres de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les refs restent liées à l'état du magasin, donc les mises à jour se propagent car toRefs retourne des liaisons vivantes plutôt que des instantanés.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "composables"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "Comment @pinia/nuxt porte-t-il l'état SSR du magasin au client ?",
+    "options": [
+      "Les magasins se synchronisent via des cookies",
+      "Il sérialise l'état initial du magasin dans le payload",
+      "Les clients récupèrent à nouveau toutes les actions",
+      "L'état vit dans le CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sérialisation du payload relie les instances, donc l'hydratation adopte l'état du serveur car le module l'émet.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "Quel état doit rester local à un composant dans une ref simple ?",
+    "options": [
+      "L'utilisateur authentifié entre pages",
+      "Les totaux du panier partagés dans toute l'application",
+      "Un drapeau de survol/ouverture utilisé par un seul composant",
+      "La préférence de thème"
+    ],
+    "correctIndex": 2,
+    "explanation": "La portée doit correspondre au partage, donc l'UI d'un seul composant reste locale car un partage plus large exigerait une source partagée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "Que fournit default() de useCookie à la première visite ?",
+    "options": [
+      "Un contenu pré-rendu",
+      "Un secret serveur",
+      "Un id de session",
+      "La valeur utilisée jusqu'à ce qu'un cookie soit réellement défini"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs par défaut amorcent les cookies absents, donc le premier rendu a une valeur car rien n'est encore stocké.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Pourquoi l'état par cookie est-il visible du serveur lors des requêtes suivantes ?",
+    "options": [
+      "Les navigateurs envoient les cookies avec chaque requête à l'origine",
+      "Nuxt lit localStorage côté serveur",
+      "Les cookies vivent uniquement dans les payloads",
+      "Les serveurs interrogent les navigateurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le transport par requête est le mécanisme des cookies, donc le SSR voit les préférences car le navigateur les attache.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "Quel type d'état appartient à useState plutôt qu'à un magasin ?",
+    "options": [
+      "Des flux de panier complexes",
+      "Des valeurs partagées simples compatibles SSR sans actions",
+      "Uniquement des préférences persistées",
+      "Le contenu de base de données serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le partage léger convient aux clés, donc les petites valeurs restent simples car les magasins ajoutent un cérémonial injustifié à cette échelle.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "use-state"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "En quoi les actions Pinia diffèrent-elles en rôle SSR ?",
+    "options": [
+      "Les actions sont du CSS",
+      "Elles tournent uniquement dans les devtools",
+      "Elles peuvent tourner côté serveur et leurs mutations se sérialisent vers le client",
+      "Les actions sautent l'état"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les actions exécutées côté serveur façonnent l'état initial, donc l'hydratation cliente part des résultats du serveur car la sérialisation suit.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "ssr"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Quel est le principal coût d'un sur-partage global de l'état ?",
+    "options": [
+      "Les types sont supprimés",
+      "Les pages ne peuvent pas rendre",
+      "Le SSR est désactivé",
+      "Les valeurs obsolètes ou couplées deviennent difficiles à comprendre"
+    ],
+    "correctIndex": 3,
+    "explanation": "La portée globale masque la propriété, donc les bugs se multiplient car tout consommateur peut muter des valeurs partagées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "Qu'est-ce que l'argument event dans un handler Nitro ?",
+    "options": [
+      "Une règle CSS",
+      "Une instance de composant Vue",
+      "Le schéma de la base de données",
+      "L'objet contexte requête/réponse HTTP pour cet appel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les handlers reçoivent un événement par requête, donc les helpers y lisent car toutes les données de requête pendent à cet objet.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "Comment Nitro sérialise-t-il un nombre retourné depuis un handler ?",
+    "options": [
+      "Comme texte du corps de réponse",
+      "Comme un rendu de page",
+      "Comme une redirection",
+      "Toujours comme une erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les primitives retournées deviennent des corps, donc les endpoints scalaires fonctionnent car Nitro convertit en chaîne les retours non-objets.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "Qu'accomplit setResponseStatus(event, 201) ?",
+    "options": [
+      "Crée une route",
+      "Définit le code de statut HTTP de la réponse en cours de construction",
+      "Démarre une transaction de base de données",
+      "Pré-rend le handler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le statut est une métadonnée de réponse, donc les endpoints de création signalent correctement car la réponse finale le porte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "Pourquoi les valeurs de requête arrivent-elles en chaînes dans les résultats de getQuery ?",
+    "options": [
+      "Les handlers convertissent automatiquement",
+      "Nuxt chiffre les nombres",
+      "Les URL sont du texte, l'analyse ne convertit pas les nombres",
+      "La requête est binaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le transport texte préserve les caractères, donc l'interprétation numérique est explicite car aucun canal typé n'existe.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "Que produit une clé de requête répétée avec getQuery ?",
+    "options": [
+      "Un objet imbriqué",
+      "Uniquement la dernière valeur toujours",
+      "Une erreur",
+      "Un tableau de ses valeurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "La multiplicité est préservée en tableaux, donc les collecteurs peuvent lire toutes les valeurs car l'analyse garde les répétitions.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "Quand retourner un objet simple plutôt qu'une chaîne est-il préférable dans une API ?",
+    "options": [
+      "Pour des contrats de données JSON que les clients analysent structurellement",
+      "Uniquement pour des téléchargements de fichiers",
+      "Jamais pour les API",
+      "Uniquement pour des pages HTML"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les objets se sérialisent en JSON avec structure, donc les clients consomment des champs car des payloads typés battent le scraping de texte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "Que garantit le fait de lever createError dans un handler ?",
+    "options": [
+      "Une page d'erreur Vue en HTML",
+      "Une réponse d'erreur HTTP structurée avec son statut",
+      "Un 200 silencieux",
+      "Une réessai par Nitro"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs serveur sont des réponses protocole, donc statut et message voyagent car les clients branchent dessus.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "Pourquoi séparer un handler mis en cache d'un handler simple pour un rapport lent ?",
+    "options": [
+      "Le cache rend du HTML",
+      "Les handlers simples ne peuvent pas retourner de données",
+      "defineCachedEventHandler rejoue des résultats coûteux dans le TTL",
+      "Les rapports lents ont besoin de pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le rejeu évite le recalcul, donc le travail coûteux est amorti car l'enveloppe stocke les réponses.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "À quoi getRouterParams sert-il par rapport à getRouterParam ?",
+    "options": [
+      "Définir des cookies",
+      "Lire des en-têtes",
+      "Analyser des corps",
+      "Lire tous les segments nommés à la fois comme un objet"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'accès pluriel retourne toute la carte, donc les routes à plusieurs segments se déstructurent proprement car un appel rassemble les captures.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "Pourquoi valider les entrées du handler plutôt que de faire confiance aux champs clients ?",
+    "options": [
+      "Les requêtes sont par définition une entrée non fiable",
+      "La validation améliore le CSS",
+      "Les handlers ne peuvent pas lire les corps",
+      "Les clients envoient toujours les bons types"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'entrée réseau est hostile, donc les contrôles protègent la logique car les valeurs arrivent d'inconnus.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "validation"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "Qu'est-ce que event.context fournit entre middlewares et handlers ?",
+    "options": [
+      "Un stockage partagé par requête sur l'objet événement",
+      "Un état serveur global",
+      "Le stockage du navigateur",
+      "Une portée CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le contexte est attaché à une requête, donc le middleware amont passe des valeurs en aval car les deux partagent l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "nitro"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "En quoi setHeader diffère-t-il d'appendHeader ?",
+    "options": [
+      "Ils sont identiques",
+      "set remplace une valeur d'en-tête, append en ajoute une autre",
+      "append supprime des valeurs",
+      "set ne fonctionne que sur les requêtes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Remplacement contre addition compte pour les en-têtes à valeurs multiples, donc bien choisir préserve ou écrase car les sémantiques diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "Pourquoi lire les en-têtes de requête avec des helpers plutôt que req brut ?",
+    "options": [
+      "Les helpers rendent du HTML",
+      "req brut est indisponible partout",
+      "Les helpers normalisent la casse et un accès sûr aux presets",
+      "Les en-têtes sont des routes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les helpers portables abstraient les environnements, donc l'accès aux en-têtes fonctionne entre presets car les objets Node bruts varient selon l'hôte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "nitro"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "Que fait readBody avec un payload POST JSON ?",
+    "options": [
+      "Définit des cookies de réponse",
+      "Retourne des paramètres de requête fusionnés",
+      "Diffuse un fichier vers le disque",
+      "Analyse le flux de requête en un objet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les corps arrivent en flux, donc l'analyse matérialise les champs car les handlers ont besoin d'une entrée structurée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "Pourquoi getHeader apparie-t-il les noms sans tenir compte de la casse ?",
+    "options": [
+      "Les noms d'en-têtes HTTP sont des jetons insensibles à la casse",
+      "Nuxt passe les URL en minuscules",
+      "Les cookies plient la casse",
+      "Les méthodes plient la casse"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sémantique RFC ignore la casse, donc les recherches normalisent car les émetteurs peuvent choisir n'importe quelle casse.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "À quoi event.path sert-il dans un middleware ?",
+    "options": [
+      "Lire le JSON POST",
+      "Ramifier la logique selon le chemin d'URL demandé",
+      "Définir des cookies",
+      "Rendre des pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le chemin est analysé depuis la cible de la requête, donc le middleware peut limiter le comportement car les données de routage sont sur l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "middleware"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "Pourquoi définir des cookies depuis des handlers serveur plutôt que du JS de page ?",
+    "options": [
+      "Les handlers rendent plus vite",
+      "Le JS ne peut pas définir de cookies",
+      "Les cookies de session httpOnly sont inaccessibles aux scripts par conception",
+      "Les cookies sont du CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les drapeaux définis côté serveur protègent les tokens, donc les scripts ne peuvent pas les voler car httpOnly masque les valeurs au JS.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "security"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "Qu'accomplit deleteCookie ?",
+    "options": [
+      "Liste tous les cookies",
+      "Lit la valeur du cookie",
+      "Chiffre les cookies",
+      "Expire le cookie dans la réponse du navigateur"
+    ],
+    "correctIndex": 3,
+    "explanation": "La suppression est un Set-Cookie expiré, donc la déconnexion efface l'état car le navigateur abandonne le token.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "security"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "Pourquoi transmettre des en-têtes sélectionnés lors d'un proxy en amont dans un handler ?",
+    "options": [
+      "L'amont peut avoir besoin de l'auth ou du contexte de locale du client",
+      "Les en-têtes deviennent le corps",
+      "Le proxy interdit les en-têtes",
+      "Les cookies sont des URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "La transmission sélective préserve le contexte, donc la logique amont fonctionne car les métadonnées de la requête originale voyagent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "Qu'expose event.node dans les handlers à preset Node ?",
+    "options": [
+      "Des refs Vue",
+      "Les objets requête/réponse Node bruts comme porte de sortie",
+      "La fenêtre du navigateur",
+      "Des poignées de base de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les presets Node autorisent un accès de bas niveau, donc les cas avancés peuvent descendre aux flux car l'abstraction les expose.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "nitro"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "Pourquoi la validation côté serveur est-elle obligatoire malgré les contrôles clients ?",
+    "options": [
+      "Les serveurs sont plus rapides",
+      "Les clients peuvent être contournés, les serveurs ne doivent pas faire confiance aux données de requête",
+      "Les clients ne peuvent pas valider",
+      "La validation est uniquement cosmétique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les frontières de confiance siègent au réseau, donc les contrôles serveur sont la vraie porte car tout client peut forger des payloads.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui distingue la validation sémantique de la validation de format ?",
+    "options": [
+      "La sémantique est du CSS",
+      "Elles sont identiques",
+      "La sémantique vérifie le sens en contexte, le format vérifie forme/motif",
+      "Le format est toujours réservé au serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un email peut être bien formé mais faux pour le compte, donc les contrôles de contexte dépassent le motif car le sens exige des règles de domaine.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "Quand 422 est-il plus adapté que 400 pour un rejet de handler ?",
+    "options": [
+      "Un plantage serveur",
+      "Une syntaxe JSON malformée",
+      "Une route manquante",
+      "Une requête bien formée dont les valeurs échouent aux règles métier"
+    ],
+    "correctIndex": 3,
+    "explanation": "Contenu non traitable décrit une syntaxe valide avec des valeurs invalides, donc le statut communique la cause car les clients branchent dessus.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "Qu'accomplit le partage d'un même schéma entre client et serveur ?",
+    "options": [
+      "Des règles et types cohérents des deux côtés",
+      "Un rendu automatique",
+      "Le chiffrement",
+      "Des pages statiques"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une définition pilote les deux couches, donc la dérive disparaît car une source unique décrit l'entrée acceptable.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "Que lève readValidatedBody en cas d'échec de schéma ?",
+    "options": [
+      "Une redirection vers l'accueil",
+      "Une erreur 400 décrivant les problèmes de validation",
+      "Un corps undefined silencieux",
+      "Un 200 avec des valeurs par défaut"
+    ],
+    "correctIndex": 1,
+    "explanation": "La lecture validée échoue fermée, donc les handlers ne procèdent jamais sur une mauvaise entrée car le helper rejette avant de retourner des données.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "server-api"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "Pourquoi convertir explicitement les chaînes de formulaire avant les contrôles numériques de schéma ?",
+    "options": [
+      "Les schémas rejettent toute entrée",
+      "Les nombres ne peuvent pas être envoyés",
+      "Les valeurs de formulaire arrivent en chaînes, les nombres exigent des règles de conversion",
+      "La coercition est automatique partout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le transport texte perd les types, donc une coercition explicite définit l'acceptation car les devinettes implicites masquent les bugs.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "form-handling"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "Que produit le retour false d'une fonction validate de route ?",
+    "options": [
+      "Le pré-rendu",
+      "Une page blanche",
+      "Une redirection à l'accueil",
+      "Une erreur 404 pour cette navigation"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'échec de validation rejette l'enregistrement de route, donc le flux d'erreur répond car la page ne doit pas rendre des paramètres invalides.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "Pourquoi limiter la taille d'upload côté serveur indépendamment des attributs accept d'entrée ?",
+    "options": [
+      "Accept est une indication d'UI, les attaquants peuvent envoyer n'importe quoi",
+      "Les fichiers rétrécissent automatiquement",
+      "Les navigateurs appliquent les limites du serveur",
+      "Le multipart est plafonné par le CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les indications clientes sont consultatives, donc des plafonds serveur protègent les ressources car des requêtes forgées ignorent le filtre du sélecteur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "Qu'est-ce que l'autorisation par liste blanche empêche que les listes noires manquent ?",
+    "options": [
+      "Toutes les attaques",
+      "Les valeurs inattendues hors de l'ensemble connu",
+      "Les erreurs de type",
+      "Les gros payloads"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'énumération des valeurs connues et bonnes est plus étroite, donc les surprises sont rejetées car des valeurs inconnues échouent par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "Où l'encodage pertinent pour XSS doit-il avoir lieu pour du texte utilisateur dans les templates ?",
+    "options": [
+      "Dans les paramètres de route",
+      "Dans le CSS",
+      "Vue interpolation échappe par défaut, le HTML brut exige un assainissement délibéré",
+      "Nulle part"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échappement est le contrat de rendu, donc v-html exige de l'intention car l'interpolation neutralise déjà le markup.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "security",
+      "components"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "Pourquoi empêcher l'action par défaut sur l'envoi d'un formulaire SPA ?",
+    "options": [
+      "Pour le rendre statique",
+      "Pour désactiver la validation",
+      "Pour arrêter une soumission native pleine page et la gérer en JS",
+      "Pour pré-rendre le formulaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les envois natifs rechargent les documents, donc l'interception garde l'application en vie car la gestion passe à la fonction d'envoi.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "Que donne pending à une UI de formulaire pendant l'envoi ?",
+    "options": [
+      "Un cookie",
+      "Le corps de réponse",
+      "Une route",
+      "Un signal pour désactiver les contrôles et montrer la progression"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'état en attente reflète le travail en cours, donc les doubles envois peuvent être bloqués car l'UI sait qu'une requête tourne.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "Pourquoi ajouter des fichiers à FormData plutôt qu'en JSON pour les uploads ?",
+    "options": [
+      "L'encodage multipart porte des parties de fichier binaires avec les champs",
+      "Le JSON ne peut pas envoyer de texte",
+      "FormData pré-rend",
+      "Les fichiers deviennent des routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multipart sépare fichiers et champs, donc les navigateurs encodent le binaire en sécurité car le texte JSON ne peut pas porter proprement des octets bruts.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "server-api"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui peut mal tourner avec fileInput.files[0] à l'envoi ?",
+    "options": [
+      "Il existe toujours",
+      "Il vaut undefined quand aucun fichier n'a été choisi",
+      "Il devient du JSON",
+      "Il duplique le fichier"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sélection est optionnelle jusqu'au choix, donc le code doit garder l'absence car l'accès par index sur une liste vide donne undefined.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "Où le retour de validation de formulaire appartient-il après un 400 serveur ?",
+    "options": [
+      "Dans l'URL",
+      "Uniquement dans les logs serveur",
+      "Mappé vers les champs à côté des entrées",
+      "Dans le CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les utilisateurs corrigent les champs en contexte, donc rendre les erreurs en ligne répare le flux car le message est lié à son entrée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "Pourquoi réinitialiser ou naviguer après un envoi réussi ?",
+    "options": [
+      "Pour masquer des erreurs",
+      "Pour vider le serveur",
+      "Pour recharger le CSS",
+      "Pour refléter l'achèvement et prévenir les réenvois accidentels"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le succès terminal exige un nouvel état, donc l'UI avance car l'objectif précédent du formulaire est rempli.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "Que donne v-model sur les entrées au handler d'envoi ?",
+    "options": [
+      "Les valeurs courantes tapées dans l'état réactif du formulaire",
+      "La réponse du serveur",
+      "Le contenu du fichier analysé",
+      "Les paramètres de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "La liaison bidirectionnelle reflète les frappes, donc l'envoi lit l'état vivant car le modèle suit les entrées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "composables"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "Pourquoi les handlers d'envoi doivent-ils se garder contre une double exécution ?",
+    "options": [
+      "Les formulaires ne peuvent pas s'envoyer deux fois",
+      "Les doubles clics peuvent créer des enregistrements dupliqués",
+      "Pending est décoratif",
+      "Les serveurs dédupliquent toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les POST répétés dupliquent les effets, donc désactiver pendant pending prévient les accidents car les mutations ne sont pas idempotentes par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "Quel est le rôle des attributs name dans la construction native de FormData ?",
+    "options": [
+      "Ils routent les formulaires",
+      "Ils stylisent les entrées",
+      "Ils étiquettent les champs que le serveur lit par clé",
+      "Ils chiffrent les valeurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés adressent les parties, donc le code serveur trouve les champs car multipart est un conteneur par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "server-api"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "Quand $fetch est-il préférable à une action de formulaire native dans une SPA Nuxt ?",
+    "options": [
+      "Uniquement sans JavaScript",
+      "Jamais dans les SPA",
+      "Uniquement pour des pages GET",
+      "Quand la gestion doit rester côté client avec état typé et erreurs"
+    ],
+    "correctIndex": 3,
+    "explanation": "La soumission programmatique préserve l'état de l'application, donc retour et pending s'intègrent car le JS possède le flux.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "Que demande robots: 'noindex' aux crawlers ?",
+    "options": [
+      "Le masquer visuellement aux utilisateurs",
+      "Bloquer le serveur",
+      "Supprimer la page",
+      "Ne pas indexer la page dans les résultats de recherche"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les directives d'indexation sont des métadonnées consultatives, donc les moteurs de recherche omettent l'URL car l'étiquette robots demande l'exclusion.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "Pourquoi définir og:url en plus de og:title ?",
+    "options": [
+      "Les partages sociaux se canonisent vers l'URL visée",
+      "Cela change le routage",
+      "Cela définit des cookies",
+      "Cela chiffre les liens"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'identité Open Graph a besoin de l'adresse canonique, donc les partages se résolvent correctement car les crawlers lisent og:url comme l'id de l'objet.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un lien canonique empêche ?",
+    "options": [
+      "La mise en cache des pages",
+      "La fragmentation du contenu dupliqué entre variantes d'URL",
+      "Le SSR",
+      "Le routage client"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les variantes se concurrencent dans les classements, donc déclarer l'URL maîtresse consolide les signaux car les crawlers suivent la déclaration.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "Pourquoi le head livré en SSR compte-t-il pour les crawlers ?",
+    "options": [
+      "Le head est dans le CSS",
+      "Les crawlers exécutent tout le JS",
+      "La première réponse porte titre/meta sans exécuter le JS",
+      "Les métas exigent l'hydratation"
+    ],
+    "correctIndex": 2,
+    "explanation": "De nombreux robots limitent le JS, donc le head serveur assure la découverte car les balises arrivent dans le document initial.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "ssr"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "Que contrôlent htmlAttrs dans useHead ?",
+    "options": [
+      "Les routes",
+      "Les en-têtes HTTP",
+      "Les images meta",
+      "Les attributs sur l'élément html racine tels que lang"
+    ],
+    "correctIndex": 3,
+    "explanation": "La configuration du head atteint les attributs de l'élément document, donc la déclaration de langue est possible car useHead modélise toute la portée du head.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "i18n"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "À quoi sert JSON-LD dans le head ?",
+    "options": [
+      "Des données structurées décrivant la page pour des résultats enrichis",
+      "Le stylage",
+      "Le routage",
+      "Le stockage d'état"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les descriptions lisibles par machine enrichissent les listes, donc les fonctionnalités de recherche peuvent les analyser car le type de script est dédié.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "Pourquoi des titres uniques par page ?",
+    "options": [
+      "Les titres routent les pages",
+      "Les résultats de recherche et les onglets distinguent les pages",
+      "Le SSR exige l'unicité",
+      "Le CSS dépend des titres"
+    ],
+    "correctIndex": 1,
+    "explanation": "La duplication confond utilisateurs et classements, donc des titres distincts identifient le contenu car le titre est l'étiquette principale.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "Que demande twitter:card summary_large_image ?",
+    "options": [
+      "Aucune indexation",
+      "Un lecteur vidéo",
+      "Une grande carte d'aperçu utilisant l'image twitter",
+      "Une page statique"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les types de cartes façonnent les embeds sociaux, donc choisir large demande cette mise en page car les plateformes honorent les métadonnées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "Pourquoi définir og:locale sur des pages multilingues ?",
+    "options": [
+      "Pour changer les routes",
+      "Pour traduire Vue",
+      "Pour définir des cookies",
+      "Pour déclarer la langue du contenu aux crawlers sociaux"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les métadonnées de locale désambiguïsent les variantes, donc les aperçus correspondent à la langue car les crawlers lisent la déclaration.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "i18n"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "Que se passe-t-il quand des composants imbriqués appellent useSeoMeta avec des titres conflictuels ?",
+    "options": [
+      "L'application la plus interne/récente l'emporte pour cette portée de rendu",
+      "Les titres se concatènent",
+      "Le SSR échoue",
+      "Les deux apparaissent toujours en balises dupliquées"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les entrées du head se surchargent par portée, donc les appels au niveau page affinent les valeurs par défaut car la méta la plus proche a préséance.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "À quel environnement les Nuxt DevTools sont-ils destinés ?",
+    "options": [
+      "Le développement local d'un projet Nuxt",
+      "Les utilisateurs finaux en production",
+      "La construction d'images CI",
+      "L'hébergement statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les DevTools inspectent le serveur de dev et les internes de l'application, donc ils appartiennent au développement car la production expose inutilement les internes.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "Qu'est-ce que la vue Payload dans les DevTools aide à diagnostiquer ?",
+    "options": [
+      "La spécificité CSS",
+      "Les clés et valeurs sérialisées de données async pour la route courante",
+      "Le DNS",
+      "Les schémas de base de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des clés obsolètes ou manquantes expliquent le comportement d'hydratation, donc inspecter le payload résout des mystères de données car l'état y est visible.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "Pourquoi vérifier d'abord les modules enregistrés dans les DevTools quand une fonctionnalité manque ?",
+    "options": [
+      "Cela installe des paquets",
+      "L'onglet Modules édite le code",
+      "Cela confirme si le module s'est réellement chargé et sa configuration",
+      "Cela redémarre Nitro"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les échecs d'enregistrement sont fréquents, donc vérifier la présence sépare les erreurs de configuration car l'onglet liste les modules chargés.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "modules"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "Que peuvent révéler les vues de chronologie/performance ?",
+    "options": [
+      "L'historique Git",
+      "Les mots de passe des utilisateurs",
+      "Le trafic de production",
+      "Des tâches longues et des temps de rendu pendant le développement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le profilage fait remonter les causes de saccades, donc le travail lent est localisé car les temps sont enregistrés localement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "performance"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "Pourquoi désactiver l'exposition des DevTools en déploiement de production ?",
+    "options": [
+      "Cela peut exposer les internes du projet et des surfaces de débogage",
+      "Cela ralentit le CSS",
+      "Cela casse le routage",
+      "Cela a besoin d'une base de données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les outils d'inspection sont une surface d'attaque, donc la production les garde fermés car les internes ne doivent pas être livrés aux visiteurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "security"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "Qu'est-ce que la vue Pages/routes aide à vérifier ?",
+    "options": [
+      "Les formats d'images",
+      "Les enregistrements de route appariés et les paramètres pour l'URL courante",
+      "Les drapeaux de cookies",
+      "Les hachages de build"
+    ],
+    "correctIndex": 1,
+    "explanation": "La confusion de routage se résout en voyant les enregistrements, donc la correspondance est inspectable car les DevTools listent les routes résolues.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "pages"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "Comment les onglets DevTools personnalisés des modules s'intègrent-ils au modèle ?",
+    "options": [
+      "Les utilisateurs éditent le cœur des DevTools",
+      "Les onglets sont uniquement du CSS",
+      "Les modules peuvent contribuer leurs propres panneaux d'inspection",
+      "Les onglets remplacent les pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'extensibilité permet à l'outillage de partir avec les fonctionnalités, donc les modules font remonter l'état car le framework héberge leurs panneaux.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "modules"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "Pourquoi ouvrir les DevTools depuis la CLI dans un dépôt frais ?",
+    "options": [
+      "Cela déploie",
+      "Cela construit la production",
+      "Cela lint les fichiers",
+      "Cela démarre ou attache le panneau au projet en cours d'exécution"
+    ],
+    "correctIndex": 3,
+    "explanation": "La commande branche l'UI au contexte de développement, donc l'inspection commence car le serveur et le panneau se connectent.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un aperçu des versions dans les DevTools aide à écarter ?",
+    "options": [
+      "Des incompatibilités de versions Nuxt/Vue/modules",
+      "Des erreurs typographiques de page",
+      "Des API lentes",
+      "Des images manquantes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des versions incompatibles causent des bugs fantômes, donc les vérifier d'abord rétrécit les causes car l'environnement est visible.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "Quand les DevTools sont-ils plus utiles que les logs console ?",
+    "options": [
+      "Pour livrer des produits",
+      "Quand on inspecte payload, routes, modules ou temps structurés par le framework",
+      "Toujours pour des questions CSS uniquement",
+      "En production"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'état interne structuré bat les impressions éparpillées, donc des vues ciblées répondent aux questions de framework car elles lisent les internes Nuxt.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "Que représente un artefact de déploiement issu de nuxi build ?",
+    "options": [
+      "Des fichiers source nécessitant le serveur de dev",
+      "Une sortie exécutable ou statique prête à héberger telle que construite",
+      "Un dump de base de données",
+      "L'historique Git"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sortie du build est l'unité déployable, donc l'hébergement exécute des artefacts car l'outillage de dev ne fait pas partie de la livraison prod.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "Pourquoi déployer un même artefact de build en staging et en production avec des env différents ?",
+    "options": [
+      "Les artefacts diffèrent selon l'hôte",
+      "Les variables env sont compilées dans le CSS",
+      "La configuration d'exécution sépare les environnements sans rebuilds",
+      "Les branches construisent automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration injectée au démarrage porte les différences d'environnement, donc des octets identiques servent les deux car les valeurs arrivent au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "Qu'est-ce que l'aperçu d'un build vérifie que le mode dev ne peut pas ?",
+    "options": [
+      "La vitesse du HMR",
+      "L'inférence de types",
+      "La surveillance de fichiers",
+      "Le comportement du bundle de production depuis .output"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'aperçu exécute l'artefact, donc le comportement déployé est testé car les transformations de dev diffèrent de la sortie de build.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "Pourquoi définir app.baseURL lors d'un hébergement sous /portal/ ?",
+    "options": [
+      "Routes et URL d'assets doivent être préfixées du sous-chemin",
+      "Cela change le port du serveur",
+      "Cela active le SSR",
+      "Cela définit des cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'hébergement en sous-chemin casse les URL absolues, donc la configuration de base aligne les liens car le préfixe fait partie de chaque chemin.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "Quel type d'application ne doit pas choisir le preset statique ?",
+    "options": [
+      "Un site de documentation",
+      "Une application ayant besoin de routes d'API serveur en direct au moment de la requête",
+      "Une page d'atterrissage",
+      "Un blog pré-rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sortie statique n'a aucun handler d'exécution, donc les API au moment de la requête ont besoin d'un preset serveur car les fichiers ne peuvent pas exécuter de logique.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nitro"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "Pourquoi garder l'artefact de build précédent pour un retour arrière ?",
+    "options": [
+      "Les hôtes suppriment uniquement les anciens builds",
+      "Les artefacts expirent automatiquement",
+      "Le redéployer restaure la dernière version connue bonne",
+      "Le retour arrière exige des modifications de code source"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les artefacts immuables s'échangent atomiquement, donc revenir en arrière est redéployer des octets car la sortie précédente est inchangée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "À quoi sert un endpoint de santé dans un déploiement ?",
+    "options": [
+      "Il remplace la surveillance",
+      "Il rend la page d'accueil",
+      "Il stocke uniquement des métriques",
+      "Des sondes vérifient que le serveur répond avant l'arrivée du trafic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des contrôles de disponibilité peu coûteux gardent la publication, donc les déploiements cassés sont attrapés car la sonde exerce le serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "Pourquoi les presets serverless acceptent-ils des démarrages à froid ?",
+    "options": [
+      "Les instances démarrent à la demande depuis des artefacts de fonction",
+      "Ils pré-rendent tout",
+      "Ils exécutent Node éternellement",
+      "Ils sautent les handlers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le paiement par invocation échange de la latence, donc les premiers accès réveillent des fonctions car aucun serveur chaud ne persiste.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nitro"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "Quelle parité compte entre build CI et build local ?",
+    "options": [
+      "La même taille d'écran",
+      "Les mêmes dépendances verrouillées et commandes produisent l'artefact",
+      "Uniquement les mêmes fuseaux horaires",
+      "Le même navigateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "La reproductibilité attrape la dérive, donc le fait que la CI reflète les commandes locales assure que les octets livrés correspondent aux attentes car les lockfiles pinent les entrées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "Quand les assets doivent-ils utiliser une URL CDN dans la configuration ?",
+    "options": [
+      "Pour les handlers serveur",
+      "Pour les routes d'API",
+      "Quand les assets statiques sont hébergés séparément de l'origine de l'application",
+      "Jamais avec Nuxt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Des origines d'assets distinctes réduisent la latence, donc cdnURL pointe les builds vers elles car les URL d'assets sont générées de façon centralisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "Que prépare setup() de @nuxt/test-utils pour les tests e2e ?",
+    "options": [
+      "Un téléchargement de navigateur",
+      "Uniquement des mocks unitaires",
+      "Une instance de serveur Nuxt construite que les tests peuvent requêter",
+      "Des images d'instantanés"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'e2e a besoin d'un vrai serveur, donc setup en construit et en démarre un car les tests HTTP exigent l'artefact en cours d'exécution.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "En quoi mountSuspended diffère-t-il du montage simple de Vue Test Utils ?",
+    "options": [
+      "Il a toujours besoin d'un navigateur",
+      "Il saute le rendu",
+      "Il tourne en production",
+      "Il monte dans un contexte d'application Nuxt avec support de setup async"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le contexte Nuxt et Suspense sont fournis, donc les composables fonctionnent car le harnais simule l'environnement de l'application.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "components"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "Pourquoi utiliser url() dans les tests e2e plutôt que des ports localhost codés en dur ?",
+    "options": [
+      "Le serveur de test écoute sur un port aléatoire attribué",
+      "Les ports sont secrets",
+      "URL est une route",
+      "Les hôtes interdisent localhost"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les ports éphémères évitent les collisions, donc le helper retourne la base réelle car setup l'a choisie dynamiquement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "Que substitue registerEndpoint dans les tests unitaires ?",
+    "options": [
+      "Des éléments DOM",
+      "Des handlers pour les appels $fetch/useFetch dans l'application mockée",
+      "Des fichiers CSS",
+      "Des routes vers des pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des endpoints factices répondent dans le processus, donc les composants récupèrent sans serveur car le registre intercepte les appels.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "Pourquoi préférer Vitest dans les tests unitaires Nuxt ?",
+    "options": [
+      "C'est un linter",
+      "Il rend les navigateurs nativement",
+      "Il s'intègre aux transformations Vite et à l'environnement de test Nuxt",
+      "Il construit la production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le pipeline Vite partagé simplifie la gestion des SFC, donc les tests tournent dans le même monde de transformations car l'écosystème s'aligne.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "Qu'exige mockNuxtImport pour remplacer un composable ?",
+    "options": [
+      "Un redémarrage du serveur",
+      "Un stub CSS",
+      "Un renommage de route",
+      "Une usine explicite retournant l'implémentation mockée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les mocks hissés ont besoin d'usines, donc la forme du double est déclarée car les imports sont réécrits avant exécution.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "composables"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "Pourquoi tester les handlers serveur via HTTP en e2e plutôt qu'en unitaires uniquement ?",
+    "options": [
+      "Le routage, la sérialisation et le comportement de statut sont exercés de bout en bout",
+      "Les unitaires ne peuvent pas importer les handlers",
+      "HTTP est plus rapide",
+      "Les handlers sont des composants"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les surfaces d'intégration correspondent aux vrais clients, donc les bugs de contrat apparaissent car toute la pile participe.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "Quelle convention de suffixe de fichier les exemples de tests Nuxt utilisent-ils couramment ?",
+    "options": [
+      "Des composants .test.vue",
+      "Des fichiers .spec.ts ramassés par le glob du test runner",
+      ".only.ts",
+      ".snap.js"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les globs du runner collectent les specs, donc le nommage conditionne la découverte car les motifs d'inclusion sont basés sur le nom de fichier.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "Pourquoi mountSuspended pour un composant attendant useFetch dans le setup ?",
+    "options": [
+      "Il pré-rend les données",
+      "Le montage simple attend aussi les récupérations de premier niveau",
+      "Il attend le setup async dans un contexte Nuxt",
+      "Il stubbe toujours automatiquement fetch"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le setup async est suspendu jusqu'à résolution, donc le harnais doit gérer les promesses car le montage retourne après disponibilité.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "Quelle est la principale valeur du test d'un handler Nitro avec $fetch(url(...)) ?",
+    "options": [
+      "Il mocke tout",
+      "Il teste le CSS",
+      "Il saute le routage",
+      "Il vérifie le vrai statut HTTP et le contrat JSON de l'endpoint"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les appels en boîte noire correspondent aux consommateurs, donc les régressions de contrat remontent car sérialisation et routage participent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "server-api"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "Que fait un fournisseur d'images dans @nuxt/image ?",
+    "options": [
+      "Il compile le CSS",
+      "Il stocke des mots de passe",
+      "Il crée des routes",
+      "Il effectue des transformations telles que redimensionnement/formatage pour une plateforme source"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fournisseurs s'adaptent aux sources, donc des fichiers locaux ou des CDN se transforment de façon cohérente car le fournisseur implémente les opérations.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un preset nommé dans la configuration d'images ?",
+    "options": [
+      "Un ensemble réutilisable de modificateurs appliqué par nom de preset",
+      "Un layout de page",
+      "Une route serveur",
+      "Une famille de polices"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les presets standardisent les transformations, donc des tailles répétées restent cohérentes car les modificateurs sont nommés une fois dans la configuration.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "Pourquoi spécifier à la fois largeur et hauteur sur NuxtImg ?",
+    "options": [
+      "Cela active le SSR",
+      "Le ratio d'aspect réserve l'espace et prévient le décalage de layout",
+      "Cela compresse deux fois",
+      "Cela définit des routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les boîtes réservées stabilisent le layout, donc la page ne saute pas au chargement de l'image car les dimensions fixent le ratio.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "Quand l'image principale du hero ne doit-elle pas être paresseuse ?",
+    "options": [
+      "Uniquement pour les icônes",
+      "Ne jamais charger les images paresseusement",
+      "Quand elle est au-dessus de la ligne de flottaison et affecte le LCP",
+      "Dans des listes sous la ligne de flottaison"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le chargement eager priorise le premier affichage, donc la livraison du hero accélère le chargement perçu car le navigateur récupère immédiatement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "Que fait en général le modificateur fit: 'cover' ?",
+    "options": [
+      "Ajoute du flou",
+      "Étire à des pixels exacts",
+      "Supprime l'arrière-plan",
+      "Recadre aux dimensions remplies en gardant le ratio d'aspect"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cover remplit la boîte en recadrant, donc le layout reste exact car le dépassement est rogné plutôt que déformé.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "Pourquoi préférer la négociation de format avec des sources picture ?",
+    "options": [
+      "Les navigateurs choisissent des formats modernes pris en charge avec repli",
+      "Cela désactive les images",
+      "Cela change automatiquement les dimensions",
+      "Cela chiffre les fichiers"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sélection de source est basée sur les capacités, donc AVIF/WebP atteignent les navigateurs capables car des replis demeurent pour les autres.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "components"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "Que fournit un espace réservé flou pendant le chargement ?",
+    "options": [
+      "L'image complète plus vite",
+      "Un aperçu de basse qualité qui lisse l'attente perçue",
+      "Du texte alternatif",
+      "Une route"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des aperçus lissés masquent le délai réseau, donc la qualité perçue monte car un substitut minuscule remplit la boîte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "Pourquoi configurer des fournisseurs pour des images distantes ?",
+    "options": [
+      "Les fournisseurs remplacent src",
+      "Les URL distantes deviennent automatiquement des fichiers locaux",
+      "Les transformations ont lieu sur la plateforme distante ou un proxy selon les règles du fournisseur",
+      "Les domaines n'ont jamais besoin de contrôles"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'optimisation distante est déléguée, donc des paramètres de fournisseur ciblent des services externes car IPX local ne peut pas traiter des hôtes arbitraires de la même façon.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "Qu'active densities=\"1x 2x\" sur NuxtImg ?",
+    "options": [
+      "Le chargement paresseux",
+      "Deux images côte à côte",
+      "Un layout double largeur",
+      "Des variantes Retina servies par densité de pixels de l'appareil"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les candidats de densité correspondent aux affichages, donc les écrans nets obtiennent des fichiers plus nets car les descripteurs srcset guident le choix.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "Pourquoi définir un texte alternatif même avec des images optimisées ?",
+    "options": [
+      "L'accessibilité et le repli quand les images échouent",
+      "Uniquement le SEO",
+      "Cela remplace src",
+      "Cela active le cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les équivalents texte servent l'accès non visuel, donc le sens survit aux visuels manquants car alt est le contrat.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "theoretical",
+    "question": "Qu'est-ce que @nuxt/fonts change principalement à la livraison des webfonts ?",
+    "options": [
+      "Les polices sont auto-hébergées/optimisées au lieu de requêtes tierces à l'exécution",
+      "Le CSS est supprimé",
+      "Les polices deviennent des images",
+      "Les routes gagnent des polices"
+    ],
+    "correctIndex": 0,
+    "explanation": "La livraison locale réduit la latence tierce et les fuites de vie privée, donc le contrôle passe au build car les assets sont bundlés.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "theoretical",
+    "question": "Pourquoi restreindre les graisses dans la configuration families ?",
+    "options": [
+      "Les graisses changent le sens du texte",
+      "Seules les faces nécessaires se téléchargent, réduisant le payload",
+      "Cela active le texte SSR",
+      "Cela définit des routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque graisse est un fichier, donc l'énumération taille les octets car des faces inutilisées ne sont jamais récupérées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "theoretical",
+    "question": "Qu'est-ce que font-display: swap priorise ?",
+    "options": [
+      "Ne jamais charger les polices",
+      "Du texte blanc jusqu'à la perfection",
+      "Montrer vite du texte de repli, échanger quand prêt",
+      "Le rendu statique"
+    ],
+    "correctIndex": 2,
+    "explanation": "Swap échange un flash contre la lisibilité, donc le contenu apparaît immédiatement car le repli rend d'abord.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "theoretical",
+    "question": "Pourquoi ajuster les métriques de police de repli dans @nuxt/fonts ?",
+    "options": [
+      "Cela pré-rend le texte",
+      "Cela change les noms de famille",
+      "Cela chiffre les polices",
+      "Des replis plus proches de la vraie police réduisent le décalage de layout à l'échange"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'appariement métrique rétrécit le reflot, donc le saut d'échange diminue car les avancées approchent la face chargée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "theoretical",
+    "question": "Qu'offre une police variable par rapport aux graisses discrètes ?",
+    "options": [
+      "Une plage de graisses dans un fichier, interpolée par le navigateur",
+      "Aucun CSS nécessaire",
+      "Le rendu serveur",
+      "La traduction automatique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un seul fichier variable couvre les graisses, donc le payload chute car l'interpolation remplace plusieurs fichiers statiques.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "theoretical",
+    "question": "Pourquoi sous-ensembler une police pour un site monolingue ?",
+    "options": [
+      "Les sous-ensembles changent l'orthographe",
+      "Moins de glyphes signifient des fichiers plus petits à télécharger",
+      "Cela active les routes",
+      "Cela supprime les replis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les scripts inutilisés sont des octets morts, donc le sous-ensemblage taille le payload car la couverture de glyphes correspond au contenu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "theoretical",
+    "question": "Qu'accomplit le préchargement d'une police critique ?",
+    "options": [
+      "Il met les routes en cache",
+      "Il rend le texte côté serveur",
+      "Il démarre tôt la récupération de la police pour le texte au-dessus de la ligne de flottaison",
+      "Il compresse le CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une récupération précoce raccourcit la fenêtre d'échange, donc le premier affichage se stabilise plus tôt car le navigateur priorise le fichier.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "theoretical",
+    "question": "Pourquoi garder une pile de repli sensée dans font-family CSS ?",
+    "options": [
+      "Elles remplacent @font-face",
+      "Les replis sont décoratifs",
+      "Les piles définissent des routes",
+      "Si la webfont échoue, une face système rend toujours le texte"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'échec doit dégrader gracieusement, donc des familles secondaires garantissent un texte lisible car la primaire peut ne jamais arriver.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "theoretical",
+    "question": "Quel bénéfice de vie privée suit l'auto-hébergement des polices ?",
+    "options": [
+      "Les visiteurs ne contactent plus le fournisseur de polices à chaque page",
+      "Les polices deviennent secrètes",
+      "Les IP sont masquées par Nuxt",
+      "Le CSS est chiffré"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les requêtes tierces fuient IP et référents, donc les localiser supprime ce canal car les requêtes restent first-party.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "security"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "theoretical",
+    "question": "Quand font-display: optional est-il un choix sensé ?",
+    "options": [
+      "Toujours pour les grands titres hero",
+      "Quand éviter un reflot d'échange compte plus qu'obtenir la police de marque",
+      "Quand les polices ne se chargent jamais",
+      "Uniquement pour l'impression"
+    ],
+    "correctIndex": 1,
+    "explanation": "Optional peut sauter le chargement après une courte fenêtre, donc le layout reste stable car le repli est accepté vite.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "theoretical",
+    "question": "Comment le CSS scopé évite-t-il les fuites entre composants ?",
+    "options": [
+      "Les sélecteurs sont supprimés après le rendu",
+      "Un attribut de hachage par composant est ajouté aux sélecteurs et aux éléments",
+      "Le CSS tourne uniquement côté serveur",
+      "Les noms de classes deviennent des routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les attributs de hachage lient les règles à un composant, donc la fuite s'arrête car la correspondance exige ce marqueur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "theoretical",
+    "question": "Quel problème :deep() résout-il dans les styles scopés ?",
+    "options": [
+      "Le chargement de polices",
+      "Les réinitialisations globales",
+      "Le stylage d'éléments à l'intérieur de composants enfants au-delà de leur frontière de portée",
+      "Les transitions de route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les internes des enfants manquent le hachage du parent, donc les sélecteurs profonds percent car la portée les bloquerait sinon.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'une liaison de classe de module CSS donne à un composant ?",
+    "options": [
+      "Un état rendu côté serveur",
+      "Une classe utilitaire globale",
+      "Une nouvelle route",
+      "Un nom de classe unique généré exposé via $style"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les modules hachent les noms localement, donc les collisions disparaissent car la liaison résout l'identifiant généré.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "theoretical",
+    "question": "Pourquoi l'ordre compte-t-il pour les feuilles de style globales dans css de nuxt.config ?",
+    "options": [
+      "Les feuilles ultérieures gagnent les égalités de spécificité dans la cascade",
+      "L'ordre élève la spécificité",
+      "Le premier fichier bloque les autres",
+      "Nuxt les trie alphabétiquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cascade retombe sur l'ordre source, donc la séquence d'enregistrement décide des égalités car la spécificité est égale.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "theoretical",
+    "question": "Vers quoi une entrée de configuration css peut-elle pointer en plus d'un fichier du projet ?",
+    "options": [
+      "Un handler serveur",
+      "Un fichier CSS dans node_modules référencé par chemin de paquet",
+      "Un composant de page",
+      "Une table de base de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "La résolution du bundler gère les chemins de paquet, donc les styles de bibliothèque rejoignent le bundle car Vite résout l'import.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "theoretical",
+    "question": "En quoi un lien de feuille de style useHead diffère-t-il d'une entrée css de configuration ?",
+    "options": [
+      "Le CSS de configuration saute la cascade",
+      "Les liens du head ne peuvent pas charger de CSS",
+      "Le lien du head est un simple lien de document, le CSS de configuration est bundlé/traité",
+      "Les deux sont identiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le bundling transforme et ordonne les assets, alors qu'un lien y réfère seulement, donc le traitement diffère car un pipeline possède le fichier.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "theoretical",
+    "question": "Quelle partie d'un composant enfant le CSS scopé du parent peut-il styler ?",
+    "options": [
+      "Rien du tout",
+      "Chaque élément interne",
+      "Uniquement les nœuds texte",
+      "L'élément racine de l'enfant, qui hérite de l'attribut de portée du parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les nœuds racine portent la portée du parent pour le layout, donc le stylage externe s'applique car Vue marque la racine de l'enfant.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "theoretical",
+    "question": "Que fait un bloc de style non scopé dans n'importe quel composant ?",
+    "options": [
+      "S'applique globalement partout où ce composant est inclus",
+      "S'applique uniquement côté serveur",
+      "Supprime les règles scopées",
+      "Devient un style de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aucun attribut de portée signifie aucune isolation, donc les règles fuient dans toute l'application car la cascade voit des sélecteurs simples.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "theoretical",
+    "question": "Que deviennent les références d'assets url() dans le CSS bundlé ?",
+    "options": [
+      "Elles restent toujours exactement telles que tapées",
+      "Elles sont résolues et peuvent être hashées/réécrites par le bundler",
+      "Elles deviennent des routes",
+      "Elles sont retirées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vite traite les références d'assets, donc les URL émises sont fiables car les fichiers sont copiés avec des noms générés.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "performance"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "theoretical",
+    "question": "Pourquoi un framework CSS utilitaire a-t-il besoin d'un scan au build ?",
+    "options": [
+      "Le scan définit des routes",
+      "Les utilitaires sont du CSS global écrit à la main",
+      "Seules les classes trouvées dans la source/templates sont générées",
+      "Cela remplace les composants"
+    ],
+    "correctIndex": 2,
+    "explanation": "La génération est pilotée par le contenu, donc les utilitaires utilisés existent car le scanner lit les templates pour l'usage des classes.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "performance"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "theoretical",
+    "question": "Que régit fallbackLocale dans @nuxtjs/i18n ?",
+    "options": [
+      "La langue du serveur",
+      "La route par défaut",
+      "La locale utilisée quand une clé de message manque dans la locale active",
+      "La famille de polices"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés manquantes dégradent vers le repli, donc les utilisateurs voient un texte utilisable car une locale soutient les autres.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "theoretical",
+    "question": "Comment fonctionne l'interpolation dans un message comme \"Hello {name}\" ?",
+    "options": [
+      "Les clés sont des URL",
+      "Le CSS remplace les accolades",
+      "Les routes remplissent les accolades",
+      "Les valeurs nommées passées à t() remplacent les espaces réservés"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le formatage nommé substitue des valeurs, donc les messages restent réutilisables car les espaces réservés se lient au moment de l'appel.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "theoretical",
+    "question": "Qu'est-ce qu'un message pluriel séparé par des barres verticales fournit ?",
+    "options": [
+      "Des formes alternatives choisies par le compte à l'exécution",
+      "Deux routes",
+      "Des polices de repli",
+      "Des valeurs de cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les choix de pluriel sont sélectionnés par le nombre, donc la grammaire s'adapte car le compte pilote la sélection de forme.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "theoretical",
+    "question": "Pourquoi configurer detectBrowserLanguage ?",
+    "options": [
+      "Cela traduit automatiquement les messages",
+      "Les premières visites peuvent rediriger vers la locale préférée du navigateur",
+      "Cela définit les polices",
+      "Cela pré-rend les pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les signaux du navigateur amorcent la locale, donc les nouveaux arrivants atterrissent correctement car la redirection choisit avant le premier rendu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "theoretical",
+    "question": "Qu'expriment des clés de message imbriquées telles que home.hero.title ?",
+    "options": [
+      "Un sélecteur CSS",
+      "Un chemin de route",
+      "Une hiérarchie dans l'objet de messages de la locale",
+      "Un chemin de fichier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins à points adressent des objets imbriqués, donc les messages s'organisent par section car la recherche parcourt l'arbre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "theoretical",
+    "question": "Pourquoi définir les locales comme des objets avec code et name ?",
+    "options": [
+      "Les noms chiffrent les messages",
+      "Les noms deviennent des routes",
+      "Les codes sont du CSS",
+      "Code pilote routage/stockage alors que name étiquette un sélecteur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le code machine et l'étiquette humaine servent des couches différentes, donc les deux champs existent car les sélecteurs montrent des noms alors que les URL utilisent des codes.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "theoretical",
+    "question": "Qu'est-ce que la stratégie no_prefix laisse inchangé lors du changement de locale ?",
+    "options": [
+      "Les URL restent sans préfixe, seuls messages/contexte changent",
+      "Tout, y compris les fichiers",
+      "Les routes sont supprimées",
+      "Les cookies sont effacés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pas de préfixe signifie que la locale est contextuelle et non structurelle, donc les chemins persistent car le routage ignore la locale.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "theoretical",
+    "question": "Pourquoi persister la locale choisie dans un cookie ?",
+    "options": [
+      "Les cookies traduisent le texte",
+      "Les visites suivantes et le SSR connaissent immédiatement la préférence",
+      "Les routes ont besoin de cookies",
+      "Le SSR ne peut jamais lire la locale autrement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une préférence portée par requête permet un premier affichage correct, donc le SSR rend la langue choisie car le cookie arrive.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "state-management"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "theoretical",
+    "question": "Qu'est-ce que le chargement paresseux des messages de locale échange ?",
+    "options": [
+      "Aucun repli",
+      "De moins bonnes traductions",
+      "De plus petits bundles initiaux contre un coût de chargement au changement",
+      "Des pages statiques"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chunks par locale diffèrent des octets, donc le premier chargement rétrécit car des langues inutilisées attendent la demande.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "performance"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "theoretical",
+    "question": "Pourquoi donner à chaque locale les mêmes clés de message ?",
+    "options": [
+      "Les serveurs l'exigent légalement",
+      "Les clés deviennent des routes",
+      "Le CSS a besoin de parité",
+      "Le repli et les contrôles de parité reposent sur un contrat de clés partagé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un contrat commun garde le changement sûr, donc les clés manquantes sont détectables car la complétude est mesurable par locale.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "theoretical",
+    "question": "Qu'est-ce que la division de code par route apporte à une application Nuxt ?",
+    "options": [
+      "Du HTML statique pour les API",
+      "Tout le JS dans un fichier toujours",
+      "Jamais d'hydratation",
+      "Chaque page télécharge son chunk à la demande/préchargement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les chunks par route diffèrent des octets, donc le chargement initial rétrécit car des pages inutilisées ne sont pas téléchargées d'avance.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "pages"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "theoretical",
+    "question": "Pourquoi le tree-shaking compte-t-il pour la taille du bundle client ?",
+    "options": [
+      "Les exports inutilisés sont supprimés du code livré",
+      "Il compresse les images",
+      "Il pré-rend les routes",
+      "Il met les cookies en cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'élimination du code mort supprime les modules non référencés, donc les bundles rétrécissent car seuls les exports utilisés survivent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "theoretical",
+    "question": "Qu'est-ce qui gonfle le poids du HTML SSR au-delà du markup ?",
+    "options": [
+      "Les réinitialisations CSS",
+      "Un gros payload/état sérialisé intégré au document",
+      "Les noms de routes",
+      "Le texte alternatif"
+    ],
+    "correctIndex": 1,
+    "explanation": "La duplication du payload gonfle la première réponse, donc un état maigre compte car chaque octet part avant l'hydratation.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "theoretical",
+    "question": "Comment le préchargement d'un NuxtLink visible aide-t-il la navigation ?",
+    "options": [
+      "Il désactive le JS",
+      "Il rend visiblement la page cible",
+      "Le chunk/données cibles peuvent arriver avant le clic",
+      "Il pré-rend côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le chargement anticipé masque la latence, donc les clics semblent instantanés car le travail a eu lieu pendant le temps d'attente.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "pages"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "theoretical",
+    "question": "Pourquoi pré-rendre des pages stables populaires pour la performance ?",
+    "options": [
+      "Les payloads disparaissent",
+      "Elles deviennent dynamiques",
+      "Le JS est supprimé",
+      "Les fichiers statiques sont servis depuis un CDN sans coût de rendu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers figés sautent le travail à l'origine, donc les répétitions sont peu coûteuses car la livraison est purement statique.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "theoretical",
+    "question": "Qu'apporte le cache SWR à grande échelle ?",
+    "options": [
+      "Moins de rendus à l'origine pour des requêtes répétées dans la fenêtre",
+      "De plus gros bundles",
+      "Un rendu réservé au client",
+      "De nouvelles routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rejeu dans le TTL absorbe le trafic, donc la charge à l'origine chute car les handlers tournent moins souvent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "caching"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "theoretical",
+    "question": "Pourquoi charger paresseusement les images sous la ligne de flottaison ?",
+    "options": [
+      "Les images deviennent des routes",
+      "Les octets hors écran ne doivent pas concurrencer le premier affichage",
+      "Le texte alternatif s'améliore",
+      "Le SSR est plus rapide à lui seul"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le report priorise le contenu visible, donc les ressources du LCP gagnent de la bande passante car les fichiers paresseux attendent la proximité.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "image-module"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "theoretical",
+    "question": "Quel est le coût de performance d'un plugin client global important une grosse bibliothèque ?",
+    "options": [
+      "Rien, les plugins sont gratuits",
+      "Seule la page du plugin paie",
+      "Chaque page paie son coût de téléchargement/analyse",
+      "Il pré-rend plus vite"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le code client universel part partout, donc de gros imports taxent toutes les routes car le plugin tourne à l'échelle de l'application.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "plugins"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "theoretical",
+    "question": "Comment l'extraction de payload aide-t-elle la navigation statique répétée ?",
+    "options": [
+      "Elle désactive le routage",
+      "Elle supprime l'hydratation",
+      "Elle gonfle le HTML",
+      "Les fichiers de données se mettent en cache séparément des coques HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des données séparées se mettent en cache indépendamment, donc les transitions réutilisent des octets car les fichiers sont adressés séparément.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "theoretical",
+    "question": "Pourquoi mesurer le temps de bundle/route avant d'optimiser ?",
+    "options": [
+      "Les devinettes visent souvent le mauvais goulot",
+      "La mesure change automatiquement le code",
+      "Les DevTools exigent des chiffres",
+      "Le SSR interdit l'intuition"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le profilage localise le vrai coût, donc l'effort atterrit où vit la latence car les hypothèses égarent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "devtools"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "theoretical",
+    "question": "Pourquoi interpoler du texte utilisateur est-il plus sûr que v-html avec le même texte ?",
+    "options": [
+      "L'interpolation échappe le markup, v-html l'insère comme HTML",
+      "v-html chiffre",
+      "L'interpolation est uniquement plus rapide",
+      "Les deux exécutent les scripts à égalité"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'échappement neutralise les balises, donc du markup injecté devient du texte inerte car Vue définit le contenu texte et non innerHTML.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "components"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "theoretical",
+    "question": "Que doit stocker un handler d'inscription au lieu du mot de passe brut ?",
+    "options": [
+      "Le mot de passe dans runtimeConfig",
+      "Un hachage de mot de passe salé comparé à la connexion",
+      "Le mot de passe dans un cookie",
+      "Du texte brut dans la base de données"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hachages sont des vérificateurs à sens unique, donc des fuites de base ne révèlent pas les mots de passe car l'inversion est infaisable.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "theoretical",
+    "question": "Pourquoi émettre un nouvel id de session après une connexion réussie ?",
+    "options": [
+      "Pour mettre les pages en cache",
+      "Pour changer l'URL",
+      "Empêcher la fixation de session par implantation de cookie avant connexion",
+      "Pour pré-rendre des tableaux de bord"
+    ],
+    "correctIndex": 2,
+    "explanation": "La rotation des identifiants casse la fixation, donc des id connus de l'attaquant meurent à l'authentification car le serveur les remplace.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "theoretical",
+    "question": "Qu'impose l'attribut de cookie Secure ?",
+    "options": [
+      "La politique SameSite",
+      "Le chiffrement du cookie au repos",
+      "Le comportement httpOnly",
+      "Le cookie envoyé uniquement en HTTPS"
+    ],
+    "correctIndex": 3,
+    "explanation": "La restriction de transport limite l'interception, donc les tokens voyagent par des canaux chiffrés car le HTTP en clair est refusé.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "theoretical",
+    "question": "Pourquoi mettre des hôtes en liste blanche quand un handler récupère une URL fournie par l'utilisateur ?",
+    "options": [
+      "Prévenir le SSRF vers des services internes",
+      "Accélérer les récupérations",
+      "Activer le pré-rendu",
+      "Masquer des URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des URL arbitraires atteignent des métadonnées internes, donc des listes blanches d'hôtes confinent la sortie car le serveur ne doit pas être un proxy ouvert.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "theoretical",
+    "question": "Qu'atténuent des en-têtes de réponse de sécurité comme X-Content-Type-Options ?",
+    "options": [
+      "La spécificité CSS",
+      "Les attaques de reniflage MIME sur le contenu servi",
+      "La confusion de routes",
+      "L'expiration de cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des types déclarés arrêtent la réinterprétation, donc les navigateurs honorent l'intention car le reniflage est désactivé par l'en-tête.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "theoretical",
+    "question": "Pourquoi limiter le débit des tentatives de connexion côté serveur ?",
+    "options": [
+      "Mettre les sessions en cache",
+      "Améliorer le texte UX",
+      "Émousser la force brute sur les identifiants indépendamment du comportement client",
+      "Pré-rendre la connexion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les attaquants ignorent les étranglements d'UI, donc des compteurs serveur imposent des délais car l'endpoint est le point de passage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "theoretical",
+    "question": "Qu'empêche principalement SameSite=Lax pour les cookies ?",
+    "options": [
+      "L'expiration de session",
+      "La lecture des cookies en JS",
+      "L'interception HTTPS",
+      "Des POST intersites portant le cookie dans de nombreux cas"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lax retient les cookies sur les POST intersites, donc des formulaires forgés perdent les identifiants car le GET de premier niveau est l'exception.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "theoretical",
+    "question": "Pourquoi faire passer une clé d'API tierce par un handler Nitro plutôt que par le navigateur ?",
+    "options": [
+      "La clé reste réservée au serveur tandis que les clients appellent votre endpoint",
+      "Les clés fonctionnent plus vite dans les navigateurs",
+      "Le proxy masque les routes",
+      "Les navigateurs chiffrent les clés"
+    ],
+    "correctIndex": 0,
+    "explanation": "Toute clé visible par le client est publique, donc une médiation serveur la protège car des identifiants ne se sérialisent jamais vers les visiteurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "theoretical",
+    "question": "Quelle est la gestion la plus sûre d'une fuite de timing de vérification de mot de passe ?",
+    "options": [
+      "Comparer des chaînes et retourner tôt",
+      "Comparer des hachages avec des bibliothèques de vérification conscientes du temps constant",
+      "Journaliser les tentatives vers les clients",
+      "Mettre les mots de passe en cache dans des cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les sorties précoces fuient des correspondances de préfixes, donc des vérificateurs de bibliothèque évitent les raccourcis car le timing ne doit pas devenir un oracle.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "```\napp/pages/settings.vue\napp/components/UserMenu.vue\nserver/api/profile.ts\n```\nUn nouvel arrivant demande quel type de projet suggère cette structure. Qu'est-ce que c'est ?",
+    "options": [
+      "Une simple bibliothèque CSS",
+      "Une application Nuxt avec pages, un composant et un endpoint Nitro",
+      "Un template Vue non configuré avec des fichiers morts",
+      "Un dossier d'images statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pages plus server/api, c'est la forme Nuxt, car les conventions de routage et d'API sont intégrées à ces dossiers.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi@latest init harbour-app\ncd harbour-app\nnpx nuxi dev\n```\nQue fait la deuxième commande après l'entrée dans le dossier ?",
+    "options": [
+      "Supprime les types générés",
+      "Publie en production",
+      "Démarre le serveur de développement local",
+      "Crée un dépôt GitHub"
+    ],
+    "correctIndex": 2,
+    "explanation": "nuxi dev lance le serveur de dev, car init ne fait que scaffolder des fichiers et ne démarre pas de serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "```\nconst { data } = await useFetch('/api/clock')\n```\nLors d'un chargement de page SSR, où et quand cette requête est-elle faite ?",
+    "options": [
+      "Jamais, Nuxt met en cache pour toujours",
+      "Uniquement après un clic sur un bouton",
+      "Uniquement dans un service worker",
+      "D'abord côté serveur, puis son résultat est réutilisé côté client"
+    ],
+    "correctIndex": 3,
+    "explanation": "useFetch est universel, donc le SSR l'exécute côté serveur car le premier HTML doit inclure les données.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "use-fetch",
+      "ssr"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "```\napp/pages/catalogue/[sku].vue\n```\nUn visiteur ouvre /catalogue/A42. Quelle capacité Nuxt rend cette URL fonctionnelle sans configuration manuelle de route ?",
+    "options": [
+      "Le routage basé sur les fichiers",
+      "Les modules CSS",
+      "L'optimisation d'images",
+      "La génération de types"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le dossier entre crochets devient un paramètre de route, car Nuxt mappe automatiquement l'arborescence des pages vers des URL.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({})\n```\nUn coéquipier attend d'une configuration vide qu'elle fournisse routage et valeurs SSR par défaut. A-t-il raison ?",
+    "options": [
+      "Non, une configuration vide désactive les fonctionnalités Nuxt",
+      "Oui, les conventions Nuxt fournissent les valeurs par défaut quand des options sont omises",
+      "Uniquement si des pages sont ajoutées manuellement à un routeur",
+      "Uniquement avec un preset statique"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nuxt est piloté par conventions, donc une configuration vide active toujours les systèmes par défaut car les valeurs par défaut comblent les manques.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "```\nserver/api/status.ts returns { ok: true }\napp/pages/status.vue awaits /api/status\n```\nQue montre ce couplage à propos de Nuxt ?",
+    "options": [
+      "Les pages ne peuvent pas appeler de code serveur",
+      "Nuxt exige un dépôt distinct par endpoint",
+      "Des pages clientes et des endpoints serveur peuvent partir dans un même projet",
+      "Les fichiers serveur rendent des templates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un seul dépôt contient les deux couches, car les routes Nitro siègent à côté des pages Vue dans la même application.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "server-api"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi build\n```\nL'équipe veut ensuite essayer exactement cette sortie de production en local. Quelle action de suivi convient à Nuxt ?",
+    "options": [
+      "Exécuter la commande d'aperçu pour l'application construite",
+      "Repasser uniquement en mode dev",
+      "Supprimer le dossier .output",
+      "Exécuter à nouveau nuxi init"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'aperçu sert le build de production, car le mode dev diffère en bundling et en rendu de l'artefact construit.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "```\napp/app.vue contains only <NuxtPage />\napp/pages/help.vue exists\n```\nUne requête pour /help rend help.vue. Quelle intégration l'explique ?",
+    "options": [
+      "NuxtPage affiche la route appariée depuis le répertoire des pages",
+      "help.vue est importé à la main dans app.vue",
+      "Le fichier de route serveur le rend",
+      "Vue Router est configuré dans help.vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le point de sortie et le routage par fichiers se couplent, car NuxtPage rend la page que la route courante apparie.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "pages"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "```\nexport default defineNuxtConfig({ ssr: false })\n```\nUn responsable marketing attend toujours un texte indexé au premier affichage. Quel problème survient ?",
+    "options": [
+      "SSR false désactive entièrement JavaScript",
+      "Le premier HTML est surtout une coque cliente, donc les crawlers peuvent voir moins de contenu immédiatement",
+      "L'application ne peut pas avoir de pages",
+      "Nuxt refuse de construire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Désactiver le SSR échange le HTML du premier affichage contre un rendu client, car le navigateur doit exécuter l'application avant que le contenu apparaisse.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro",
+      "spa"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "```\nnpx nuxi info\n```\nUn ingénieur support exécute ceci dans un dépôt cassé. Qu'est-ce que ça aide à révéler ?",
+    "options": [
+      "Une liste de secrets de production",
+      "Le contenu d'une sauvegarde de base de données",
+      "Des versions et détails d'environnement pour diagnostiquer le projet",
+      "Chaque session utilisateur"
+    ],
+    "correctIndex": 2,
+    "explanation": "nuxi info rapporte des diagnostics de configuration, car des incompatibilités de versions sont une cause fréquente d'échecs confus.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/introduction",
+    "topics": [
+      "nuxt-intro"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "```\npublic/img/ferry.png\napp/pages/index.vue uses src=\"/img/ferry.png\"\n```\nQuelle URL sert l'image en production ?",
+    "options": [
+      "/assets/img/ferry.png",
+      "/public/img/ferry.png",
+      "/img/ferry.png, copiée depuis l'arborescence public",
+      "Elle est intégrée comme un composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le dossier public correspond à la racine du site, donc son chemin interne devient directement le chemin d'URL.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "```\napp/assets/css/main.css\nnuxt.config css: [\"~/assets/css/main.css\"]\n```\nVers quoi l'alias ~ se résout-il ici ?",
+    "options": [
+      "node_modules/",
+      "Le dossier public/",
+      ".output/",
+      "Le répertoire source app/"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans Nuxt 4, ~ pointe vers le répertoire source de l'application, car c'est le srcDir par défaut du code applicatif.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "css"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "```\nshared/types/Booking.ts\nexport interface Booking { id: string }\n```\nUn handler serveur et une page importent tous deux ce type. Pourquoi shared/ convient-il ?",
+    "options": [
+      "Les types dans shared/ deviennent des routes",
+      "Il est accessible depuis le code de app et du serveur",
+      "Les fichiers shared/ tournent uniquement dans le navigateur",
+      "Il est copié vers public/"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le code partagé est conçu pour les deux environnements, donc un type utilisé par le client et le serveur appartient là plutôt que d'un seul côté.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "```bash\nrm -rf .nuxt\nnpx nuxi dev\n```\nQue fait Nuxt au démarrage ?",
+    "options": [
+      "Échoue car .nuxt est du code source",
+      "Régénère les artefacts .nuxt tels que types et tsconfig",
+      "Supprime app/pages",
+      "Publie le site"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le dossier .nuxt est généré, donc le supprimer est sûr car prepare et dev le recréent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "```\nserver/utils/formatPrice.ts\nserver/api/prices.ts calls formatPrice(100)\n```\nPourquoi cet emplacement fonctionne-t-il pour un helper réservé au serveur ?",
+    "options": [
+      "Il est servi comme un asset statique",
+      "Il devient une route de page",
+      "server/utils fait partie du côté Nitro du projet",
+      "Il tourne uniquement après l'hydratation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les helpers utilisés par les handlers vivent côté serveur, car Nitro auto-importe les utilitaires serveur dans les handlers.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "```\napp/layouts/default.vue\napp/pages/index.vue (no layout meta)\n```\nQuel layout enveloppe la page d'accueil ?",
+    "options": [
+      "app.vue remplace le layout",
+      "Aucun layout du tout",
+      "error.vue",
+      "default.vue, car aucun layout n'est sélectionné"
+    ],
+    "correctIndex": 3,
+    "explanation": "default est le layout de repli, donc une page sans métadonnée de layout hérite de cette coque.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "layouts"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "```\n.output/public/index.html exists after build\n.output/server/index.mjs exists\n```\nUn hôte Node démarre l'application avec quel fichier ?",
+    "options": [
+      "app/app.vue",
+      ".nuxt/tsconfig.json",
+      ".output/server/index.mjs",
+      "public/index.html"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le point d'entrée du preset node-server se trouve dans .output/server, car c'est l'artefact serveur Nitro déployable.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "deployment"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "```\nmodules/badge/index.ts\nnuxt.config modules: [\"~/modules/badge\"]\n```\nOù le développeur a-t-il placé un module local ?",
+    "options": [
+      "Dans app/pages/",
+      "Dans le dossier modules/ du projet à la racine",
+      "Dans public/",
+      "Dans .nuxt/"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modules locaux vivent dans le répertoire racine modules/, car les modules étendent le build plutôt que de rendre des pages.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "modules"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "```css\n/* app/assets/main.css */ .hero { color: navy; }\n```\nLe fichier est enregistré dans css de nuxt.config. Un étudiant le déplace vers public/main.css et garde la même entrée de configuration. Qu'est-ce qui change ?",
+    "options": [
+      "NuxtPage cesse de rendre",
+      "Rien, public et assets sont identiques",
+      "Le chemin de configuration ne pointe plus vers ce fichier dans app/assets",
+      "Les styles deviennent scopés"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'enregistrement pointe vers l'emplacement des assets, donc déplacer le fichier casse cette référence car la recherche se fait par chemin.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "css"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "```\nlayers/marketing/app/pages/landing.vue\nproject extends ./layers/marketing, project has no landing page\n```\nUn visiteur ouvre /landing. Qu'est-ce qui se rend ?",
+    "options": [
+      "La page d'erreur",
+      "Un 404, les layers ne peuvent pas fournir de pages",
+      "app.vue seul avec un point de sortie vide",
+      "La page du layer, héritée via extends"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les layers contribuent des fichiers d'application au projet, donc une page de layer non surchargée est une vraie route.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure",
+    "topics": [
+      "directory-structure",
+      "modules"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({ app: { head: { title: 'Harbour' } } })\n```\nAucune page n'appelle useHead. Quel titre affiche une page rendue ?",
+    "options": [
+      "Le nom dans package.json",
+      "Un titre vide",
+      "Le chemin d'URL",
+      "Harbour, depuis la valeur globale par défaut de app.head"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs globales du head s'appliquent dans toute l'application, donc des pages sans titre propre héritent de celui configuré.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "```ts\nmodules: ['@nuxt/image', '~/modules/analytics']\n```\nAu démarrage du dev, quand ces modules exécutent-ils leur setup ?",
+    "options": [
+      "Au démarrage, avant le service de l'application, dans l'ordre d'enregistrement",
+      "Au premier clic",
+      "Uniquement dans le navigateur",
+      "Après chaque navigation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modules sont des extensions au moment du build, donc leur setup tourne quand Nuxt charge la configuration car ils mutent le pipeline de build.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "modules"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "```ts\ndevServer: { port: 4000 }\n```\nUn développeur exécute nuxi dev. Où le site est-il servi ?",
+    "options": [
+      "Sur le port 443 par défaut",
+      "Sur le port 4000 du serveur de développement local",
+      "Uniquement dans .output",
+      "Le port est ignoré sans module"
+    ],
+    "correctIndex": 1,
+    "explanation": "devServer.port surcharge le port de dev par défaut, car la CLI lit cette configuration au démarrage du serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/api/**': { headers: { 'X-App': 'ferry' } } }\n```\nUn navigateur appelle /api/times. Quel en-tête de réponse apparaît ?",
+    "options": [
+      "Content-Type text/html forcé",
+      "Cache-Control depuis la page",
+      "X-App: ferry",
+      "Aucun en-tête, routeRules ne peut pas définir d'en-têtes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les règles de route d'en-têtes sont appliquées par Nitro, donc les réponses correspondantes portent l'en-tête configuré.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "caching"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "```ts\ncss: ['~/assets/a.css', '~/assets/b.css']\n/* both set h1 color */\n```\nQuelle feuille de style l'emporte pour un h1 à spécificité égale ?",
+    "options": [
+      "Seuls les styles scopés s'appliquent",
+      "a.css, la première enregistrée gagne toujours",
+      "Aucune, l'ordre est ignoré",
+      "b.css, la dernière dans le tableau"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'ordre de cascade CSS suit l'ordre d'enregistrement, donc le fichier ultérieur gagne les égalités car une spécificité égale retombe sur l'ordre source.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "css"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "```ts\nalias: { '@ui': './app/ui' }\n// page imports @ui/Button.vue\n```\nVers quoi cet import se résout-il ?",
+    "options": [
+      "Le composant Button sous app/ui",
+      "Une route serveur",
+      "Une URL d'asset public",
+      "node_modules/@ui"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les alias personnalisés sont résolus par le bundler, donc @ui correspond au dossier configuré pour tous les imports.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "```ts\ntypescript: { typeCheck: true }\n// a page has a type error\nnpx nuxi build\n```\nQue se passe-t-il pendant le build ?",
+    "options": [
+      "Les types sont ignorés silencieusement",
+      "Le build signale l'erreur de type",
+      "L'erreur devient uniquement un avertissement d'exécution",
+      "Nuxt réécrit la page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Activer typeCheck fait du vérificateur une partie du build, donc les erreurs remontent car le build valide maintenant les types.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({\n  vite: { define: { APP_VERSION: '\"1.2\"' } }\n})\n```\nLe code lisant APP_VERSION dans le bundle client obtient quoi ?",
+    "options": [
+      "undefined, la clé vite est ignorée",
+      "Une récupération d'exécution depuis le serveur",
+      "La valeur littérale remplacée 1.2 au moment du bundle",
+      "La version de package.json automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vite define effectue un remplacement au moment du build, donc l'identifiant est substitué car il est résolu pendant le bundling.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "```ts\nssr: true,\nrouteRules: { '/checkout': { ssr: false } }\n```\nComment une première visite à /checkout est-elle rendue ?",
+    "options": [
+      "Par le seul middleware serveur",
+      "Entièrement côté serveur comme les autres routes",
+      "Pré-rendue en HTML statique",
+      "Uniquement côté client, cette route se soustrait au SSR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le ssr par route surcharge le paramètre global, donc /checkout s'hydrate depuis une coque cliente car cette route s'est soustraite.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "```ts\ndir: { app: 'client' }\n```\nLe projet déplace les pages vers client/pages. De quoi le développeur doit-il se souvenir ?",
+    "options": [
+      "Nuxt lit les pages depuis le répertoire d'application configuré, pas app/",
+      "Les pages fonctionnent toujours car les dossiers sont magiques",
+      "Seul nuxt.config est scanné",
+      "client/ doit se trouver sous public/"
+    ],
+    "correctIndex": 0,
+    "explanation": "Changer dir.app déplace la racine source, donc les pages sont découvertes sous client/ car le routage scanne cette arborescence.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/nuxt-config",
+    "topics": [
+      "nuxt-config",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "```\n# production server env after build\nNUXT_API_SECRET=prod-secret\n```\nLe serveur construit redémarre. Que retourne useRuntimeConfig().apiSecret dans un handler ?",
+    "options": [
+      "prod-secret, lu au démarrage du serveur",
+      "La valeur figée au moment du build uniquement",
+      "undefined jusqu'à ce qu'un client la définisse",
+      "Une valeur depuis app.config.ts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les surcharges d'exécution s'appliquent au redémarrage, donc la nouvelle valeur d'environnement l'emporte car la configuration est lue au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "```ts\n// server/api/me.ts\nexport default defineEventHandler((event) => useRuntimeConfig(event).sessionSecret)\n```\nPourquoi l'événement est-il passé ici ?",
+    "options": [
+      "Pour récupérer le payload de la page",
+      "Pour lire la configuration d'exécution limitée à la requête dans Nitro",
+      "Pour exposer le secret au client",
+      "Pour activer le pré-rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les handlers n'ont pas de contexte de composant, donc l'événement porte l'accès à la configuration car Nitro la résout par requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "```ts\nruntimeConfig: { public: { api: { url: '/api' } } }\n// page: useRuntimeConfig().public.api.url\n```\nLe déploiement définit la surcharge NUXT_PUBLIC_ correspondante. Qu'est-ce qui change ?",
+    "options": [
+      "Le bundle CSS",
+      "La table de routes",
+      "La valeur imbriquée publique de l'url à l'exécution",
+      "Le middleware serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les clés publiques imbriquées correspondent à des noms d'env avec underscores, donc la surcharge remplace la valeur imbriquée au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "```ts\nconst c = useRuntimeConfig()\n// browser console: c.dbPassword\nruntimeConfig: { dbPassword: 'x', public: {} }\n```\nQue voit le navigateur ?",
+    "options": [
+      "Le secret dans le code source HTML",
+      "x, toute la configuration est publique",
+      "Une page d'erreur",
+      "undefined, dbPassword est privée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Seule la branche publique est sérialisée, donc une clé privée se lit undefined dans le code du navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "security"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "```\nNUXT_PUBLIC_FEATURE_CHAT=true\nruntimeConfig.public.featureChat default false\n```\nUne page vérifie le drapeau pendant le SSR en production. Qu'est-ce qui est vrai ?",
+    "options": [
+      "Elle voit true depuis l'env de déploiement, aucun rebuild nécessaire",
+      "Elle voit false jusqu'à la reconstruction de l'application",
+      "Elle doit appeler une API pour apprendre le drapeau",
+      "Les drapeaux ne peuvent pas être des chaînes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs publiques d'exécution sont injectées au démarrage du serveur, donc le drapeau reflète l'env de déploiement car le SSR lit la configuration courante.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "```ts\n// app.config.ts brand color blue\n// runtimeConfig.public.brandColor overridden to green\nconst cfg = useRuntimeConfig()\n```\nQuelle valeur cfg.public.brandColor détient-elle à l'exécution ?",
+    "options": [
+      "blue depuis app.config",
+      "green depuis la surcharge d'exécution",
+      "Les deux fusionnées en un tableau",
+      "undefined, ils sont en conflit"
+    ],
+    "correctIndex": 1,
+    "explanation": "La configuration d'exécution et la configuration d'application sont des systèmes distincts, donc la clé d'exécution détient sa surcharge car app.config a son propre namespace.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => {\n  return { region: useRuntimeConfig().public.region }\n})\n```\nUn client appelle cet endpoint deux fois sous des déploiements différents. Qu'est-ce qui diffère ?",
+    "options": [
+      "Le chemin de route",
+      "Le code du handler",
+      "La chaîne de région configurée par déploiement",
+      "Rien, les builds figent la configuration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chaque déploiement fournit son propre env, donc le même handler retourne une configuration différente car les valeurs sont lues à l'exécution.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "deployment"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "```\nNUXT_SECRET=topsecret (no matching runtimeConfig key declared)\n```\nQue retourne useRuntimeConfig().secret dans un handler ?",
+    "options": [
+      "Une copie publique de la valeur",
+      "topsecret automatiquement",
+      "Le contenu du fichier .env",
+      "undefined, des clés non déclarées ne font pas partie de la forme de configuration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les surcharges correspondent à des clés déclarées, donc un nom non déclaré n'a pas d'emplacement car la forme de configuration définit le mappage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "```ts\nruntimeConfig: { public: { title: 'Default' } }\n// page sets title from config on server and after hydration\n```\nPourquoi utiliser la même valeur publique des deux côtés ?",
+    "options": [
+      "Le HTML serveur et le client doivent concorder pour éviter une dérive d'hydratation",
+      "Pour masquer le titre aux moteurs de recherche",
+      "Pour mettre la page en cache pour toujours",
+      "Pour sauter le SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des valeurs serveur et clientes divergentes causent des problèmes d'hydratation, donc partager la configuration publique garde le premier affichage cohérent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "hydration"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "```\nNUXT_API_BASE=https://internal (runtimeConfig.apiBase declared private)\n```\nUn handler serveur l'utilise pour appeler l'amont. Où la valeur peut-elle apparaître ?",
+    "options": [
+      "Dans chaque payload de page automatiquement",
+      "Dans les résultats des handlers serveur uniquement si le handler la retourne",
+      "Dans les fichiers CSS",
+      "Dans les assets publics"
+    ],
+    "correctIndex": 1,
+    "explanation": "La configuration privée reste côté serveur, donc elle ne surgit que là où le code du handler la retourne délibérément.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
+    "topics": [
+      "runtime-config",
+      "server-api"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "```\nNUXT_PUBLIC_ASSETS_CDN=https://cdn.example\nruntimeConfig.public.assets.cdn\n```\nQue retourne useRuntimeConfig().public.assets.cdn en production ?",
+    "options": [
+      "/local par défaut",
+      "https://cdn.example depuis la surcharge d'env",
+      "undefined, les clés imbriquées ne peuvent pas surcharger",
+      "Le nom du fichier .env"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés imbriquées mappent les underscores aux niveaux, donc ASSETS_CDN atterrit sur assets.cdn au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "```bash\nNUXT_SESSION_SECRET=abc npx nuxi build\nNUXT_SESSION_SECRET=xyz node .output/server/index.mjs\n```\nUn handler lit le secret à l'exécution. Quelle valeur l'emporte ?",
+    "options": [
+      "Les deux concaténées",
+      "abc depuis le moment du build",
+      "xyz, fourni au démarrage du serveur",
+      "Aucune, le build l'a figé"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration d'exécution Nitro est lue au démarrage du serveur, donc l'environnement de lancement l'emporte car l'env du build ne la fige pas.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "```\n# .env at project root\nNUXT_PUBLIC_SITE_NAME=Harbour\nsrcDir app/, config default siteName Local\n```\nEn exécutant nuxi dev, que détient le siteName public ?",
+    "options": [
+      "app depuis le nom du dossier",
+      "Local, .env se trouve hors de app/",
+      "undefined, dev ignore .env",
+      "Harbour depuis le .env à la racine"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nuxt charge .env depuis la racine du projet, donc la surcharge s'applique indépendamment du dossier source app/.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "```\nNUXT_PUBLIC_TOKEN=should-not-ship\n```\nUn développeur place un token d'API sous NUXT_PUBLIC_. Quelle est la conséquence ?",
+    "options": [
+      "Le token peut atteindre les navigateurs et doit être traité comme exposé",
+      "Nuxt chiffre les tokens publics",
+      "Seul le serveur peut le lire",
+      "Le pré-rendu le masque"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs PUBLIC sont sérialisées vers les clients, donc un token à cet endroit est en pratique publié à chaque visiteur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "security"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "```ts\nruntimeConfig: { apiBase: '', public: { apiBase: '/api' } }\nNUXT_API_BASE=https://internal\nNUXT_PUBLIC_API_BASE=https://edge\n```\nQue lisent respectivement le serveur et le navigateur ?",
+    "options": [
+      "Les deux lisent edge",
+      "Le serveur, apiBase privé, vaut internal, le navigateur, public, vaut edge",
+      "Les deux lisent internal",
+      "Aucun, les noms entrent en collision et échouent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les branches privée et publique ont des noms d'env distincts, donc les deux emplacements détiennent des valeurs différentes par conception.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "```\n# team member clones repo, copies .env.example\nNUXT_DATABASE_URL=postgres://localhost/app\n```\nPourquoi le fichier exemple aide-t-il l'intégration ?",
+    "options": [
+      "Nuxt le charge en production",
+      "Il contient le mot de passe de production",
+      "Il liste les noms requis avec des valeurs d'espace réservé sûres",
+      "Il contourne runtimeConfig"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les exemples documentent les variables requises, donc un nouveau développeur peut remplir de vraies valeurs car des espaces réservés sont sûrs à committer.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "```bash\n# after editing .env in production\ncurl https://app.example/\n```\nLa page montre toujours l'ancienne URL de base publique. Quelle est la cause probable ?",
+    "options": [
+      "Les modifications de .env exigent un rebuild",
+      "Les navigateurs mettent les fichiers env en cache pour toujours",
+      "Les valeurs NUXT_PUBLIC_ sont uniquement au moment du build",
+      "Le serveur en cours d'exécution a lu la configuration au démarrage et a besoin d'un redémarrage"
+    ],
+    "correctIndex": 3,
+    "explanation": "La configuration d'exécution se charge au démarrage, donc changer l'environnement n'a aucun effet avant redémarrage car le processus garde ses valeurs chargées.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "```\nGREETING=\"hello harbour\"\nNUXT_PUBLIC_GREETING=\"hello harbour\"\n```\nAvec une clé publique greeting déclarée, que fournit la surcharge d'env ?",
+    "options": [
+      "La chaîne avec espace hello harbour",
+      "Uniquement hello, les guillemets sont convertis en commentaire",
+      "undefined, les espaces sont invalides",
+      "Les guillemets eux-mêmes comme caractères"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les valeurs entre guillemets préservent les espaces, donc la surcharge arrive intacte car le chargeur traite la portée entre guillemets comme une seule valeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "```ts\n// server handler\nreturn process.env.NUXT_API_KEY\n```\nLa clé n'a été déclarée que comme entrée privée de runtimeConfig, non exportée au shell au-delà du chargement .env. Meilleure pratique ?",
+    "options": [
+      "La retourner au client pour débogage",
+      "La lire via useRuntimeConfig(event) pour une configuration gérée par Nuxt",
+      "La coder en dur dans le handler",
+      "La renommer en NUXT_PUBLIC_"
+    ],
+    "correctIndex": 1,
+    "explanation": "La configuration gérée par Nuxt est le canal pris en charge, donc les handlers doivent lire runtimeConfig car un accès env direct contourne la structure déclarée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "```\nNUXT_PUBLIC_REGION=eu\n# handler in same deployment computes a signed URL with a private secret\n```\nQuelle valeur peut apparaître en sécurité dans un lien de page rendue ?",
+    "options": [
+      "Des identifiants de base de données",
+      "Le secret de signature privé",
+      "La région eu, c'est une configuration publique",
+      "Des valeurs de cookie de session"
+    ],
+    "correctIndex": 2,
+    "explanation": "La configuration publique est destinée aux navigateurs, donc la région peut se rendre alors que des secrets doivent rester côté serveur car des pages sont visibles par les visiteurs.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/env",
+    "topics": [
+      "environment-variables",
+      "security"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "```ts\n// app/composables/cart/useCartTotal.ts\nexport function useCartTotal() { /* ... */ }\n// page calls useCartTotal() with no import\n```\nQue se passe-t-il ?",
+    "options": [
+      "Il devient une route",
+      "Il échoue, seuls les fichiers de premier niveau comptent",
+      "Il se résout, les dossiers de composables imbriqués sont scannés",
+      "Il nécessite le préfixe Lazy"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'arbre des composables est scanné de manière récursive, donc les exports imbriqués sont enregistrés car la profondeur des dossiers est sans importance.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "composables"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "```ts\nimport { ref } from 'vue'\nconst n = ref(1)\n```\nDans une page Nuxt, en quoi cela diffère-t-il de l'omission de l'import ?",
+    "options": [
+      "L'import explicite duplique l'état Vue",
+      "L'import explicite casse l'auto-import",
+      "L'omettre fait toujours échouer le contrôle de types",
+      "Les deux fonctionnent, l'import explicite lie le même ref"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les liaisons explicite et implicite ciblent un même export, donc la réactivité est partagée car il y a une seule instance du module Vue.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "```ts\n// app/utils/format-date.ts (not in imports.dirs, not composables/)\nexport function formatDate() {}\n// page calls formatDate()\n```\nQue se produit-il le plus probablement ?",
+    "options": [
+      "Une erreur de référence tant que le dossier n'est pas enregistré ou le fichier déplacé",
+      "Cela fonctionne, chaque fichier de l'app est scanné",
+      "Il devient un composant",
+      "Il ne s'exécute que côté serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Seuls les emplacements scannés sont enregistrés, donc les utilitaires hors de ces dossiers restent invisibles tant qu'ils ne sont pas configurés car le scan est basé sur les dossiers.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "```ts\n// server/api/prices.ts calls getDb() with no import\n// server/utils/db.ts exports getDb\n```\nPourquoi le handler résout-il getDb ?",
+    "options": [
+      "La page l'importe pour le serveur",
+      "Nitro auto-importe les utilitaires serveur",
+      "app.vue l'enregistre",
+      "La résolution d'alias CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les utilitaires serveur sont des auto-imports Nitro, donc les handlers peuvent les appeler car le preset serveur scanne ce dossier.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "```ts\n// app/components/base/Button.vue\n<template><BaseButton /></template>\n```\nQuel fichier fournit BaseButton ?",
+    "options": [
+      "server/utils/Button.ts",
+      "app/pages/base.vue",
+      "app/components/base/Button.vue par préfixe plus nom de fichier",
+      "Un plugin enregistré manuellement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les noms de sous-dossiers préfixent les noms de composants, donc base/Button se résout en BaseButton car Nuxt dérive les noms des chemins.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "components"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "```ts\n// two files both export useUser\n// app/composables/useUser.ts and app/utils/useUser.ts (utils registered)\n```\nQuel problème peut survenir ?",
+    "options": [
+      "La génération de types s'arrête entièrement",
+      "Les routes se doublent",
+      "Le CSS fusionne",
+      "Un enregistrement auto-importé contradictoire pour useUser"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les noms exportés en double entrent en collision dans le registre, donc la résolution est ambiguë car un seul nom global ne peut pas lier deux sources.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "```ts\nimports: { autoImport: false }\nconst s = useState('s', () => 1)\n```\nSans instruction d'import, que se passe-t-il ?",
+    "options": [
+      "useState n'est pas défini tant qu'il n'est pas importé depuis #imports ou nuxt",
+      "Nuxt l'injecte quand même",
+      "Vue Router le fournit",
+      "Il devient un global depuis app.vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "La désactivation de la transformation supprime l'injection, donc l'identifiant n'est pas résolu car rien ne l'enregistre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "```ts\nimport { useFetch } from '#imports'\n```\nUn développeur l'utilise dans un helper .ts simple. Pourquoi est-ce utile ?",
+    "options": [
+      "Cela récupère du CSS",
+      "Cela obtient explicitement le composable auto-importé hors de l'injection SFC",
+      "Cela définit une route",
+      "Cela contourne Nitro"
+    ],
+    "correctIndex": 1,
+    "explanation": "#imports expose le même registre explicitement, donc les helpers hors des templates peuvent importer car le module virtuel existe indépendamment de l'injection.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "```ts\n// app/composables/useTime.ts added, editor shows red underline\nnpx nuxi prepare\n```\nQue l'éditeur doit-il ensuite connaître ?",
+    "options": [
+      "Une classe CSS",
+      "Une nouvelle route",
+      "Le nouveau global auto-importé useTime issu des types régénérés",
+      "Un port serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prepare régénère les déclarations, donc l'éditeur apprend l'export car les fichiers de types reflètent les dossiers scannés.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst doubled = computed(() => n.value * 2)\n</script>\n```\nAucun import pour computed. Dans un SFC Nuxt, cela compile car...",
+    "options": [
+      "C'est une fonction CSS",
+      "Script setup auto-importe tout globalement",
+      "Le moteur de template l'injecte",
+      "computed est un auto-import prédéfini de Vue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les helpers Vue sont des auto-imports prédéfinis, donc computed se résout car Nuxt enregistre la surface API standard de Vue.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/auto-imports",
+    "topics": [
+      "auto-imports",
+      "composables"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "```ts\ndefineProps<{ tone: 'info' | 'warn' }>()\n// usage <Badge tone=\"error\" />\n```\nQue rapporte le contrôle de types ?",
+    "options": [
+      "Il devient une classe CSS",
+      "Rien, les props ne sont qu'à l'exécution",
+      "Il se corrige automatiquement en warn",
+      "Une erreur, error n'est pas dans l'union tone"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les unions littérales restreignent les valeurs autorisées, donc un littéral non listé échoue car le type de la prop énumère les options.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "components"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useFetch<{ name: string }>('/api/x')\ndata.value.name.toUpperCase()\n```\nPourquoi cela compile-t-il sans casts ?",
+    "options": [
+      "Le générique type data, donc name est connu comme string",
+      "Nuxt devine le payload",
+      "useFetch retourne toujours any",
+      "Les templates ignorent le contrôle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le paramètre générique se propage dans data, donc l'accès aux propriétés est contrôlé par rapport à string car l'inférence utilise la forme déclarée.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "```ts\nconst route = useRoute()\nconst id: number = route.params.id\n```\nAvec un typage strict, quel est le problème ?",
+    "options": [
+      "Aucun, les params sont des nombres",
+      "params.id est une string, l'affecter à number provoque une erreur",
+      "route n'est pas typé",
+      "Seuls les objets peuvent être affectés"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les segments dynamiques arrivent sous forme de strings, donc l'affectation à number échoue car le type de paramètre déclaré est textuel.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "```ts\ndefineEmits<{ select: [id: string] }>()\nemit('select', 42)\n```\nQue dit le vérificateur ?",
+    "options": [
+      "Il convertit 42 en string",
+      "Les emits ne sont pas contrôlés",
+      "42 n'est pas assignable au payload string",
+      "Le nom de l'emit est faux"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les emits typés valident les payloads, donc un nombre là où une string est déclarée provoque une erreur car la signature contraint l'argument.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "components"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "```ts\nconst count = ref(0)\ncount.value = 'two'\n```\nEn lang=\"ts\", que se passe-t-il ?",
+    "options": [
+      "Nuxt réécrit la valeur",
+      "L'échange à l'exécution force silencieusement la conversion",
+      "Ref devient any",
+      "Erreur de type, le ref inféré number rejette une string"
+    ],
+    "correctIndex": 3,
+    "explanation": "ref infère Ref<number> à partir de la valeur initiale, donc l'affectation ultérieure est contrôlée car le type est fixé par l'inférence.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "composables"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "```ts\nreturn { total: 42 } satisfies { total: number }\n```\nQue garantit satisfies ici ?",
+    "options": [
+      "L'objet est conforme, tandis que total reste typé littéralement comme 42",
+      "Il élargit total à number uniquement",
+      "Il caste sans contrôler",
+      "Il sérialise l'objet"
+    ],
+    "correctIndex": 0,
+    "explanation": "satisfies contrôle la conformité sans élargir, donc le type littéral survit car l'inférence et la validation sont découplées.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "```ts\ndeclare module 'nuxt/schema' {\n  interface PublicRuntimeConfig { region: string }\n}\n```\nAprès régénération des types, useRuntimeConfig().public.region est...",
+    "options": [
+      "Toujours any, les augmentations sont ignorées",
+      "Typé string par l'augmentation",
+      "Une valeur d'exécution récupérée du serveur",
+      "Disponible uniquement en CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'augmentation fusionne dans les interfaces générées, donc les lectures obtiennent le type déclaré car l'interface inclut désormais region.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "```json\n{ \"paths\": { \"~/*\": [\"./app/*\"] } }\n```\nUn import de ~/components/Menu.vue dans l'éditeur...",
+    "options": [
+      "Route vers /components/Menu.vue",
+      "Échoue, les paths ne servent qu'au build",
+      "Se résout en app/components/Menu.vue pour la navigation et les contrôles",
+      "Devient une URL publique"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les paths de tsconfig reflètent les alias de build, donc la résolution dans l'éditeur correspond au bundling car les deux pointent vers le dossier app.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "```ts\ndefineProps<{ label?: string }>()\n// usage omits label\n```\nL'usage est-il valide ?",
+    "options": [
+      "Uniquement avec defineModel",
+      "Non, toutes les props sont requises",
+      "Uniquement si une valeur par défaut existe",
+      "Oui, le marqueur optionnel permet l'omission"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'optionalité autorise l'absence, donc l'omission passe le contrôle de types car le type déclaré inclut le cas manquant.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "components"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": "```ts\nconst user = useState<'guest' | 'member'>('user', () => 'guest')\nuser.value = 'admin'\n```\nQue rapporte le contrôle de types ?",
+    "options": [
+      "admin est hors de l'union, une erreur",
+      "Rien, useState n'est pas typé",
+      "Il se resserre automatiquement sur admin",
+      "Seul le stockage d'exécution change"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le générique contraint le ref, donc l'affectation d'un littéral non listé échoue car l'union énumère les états légaux.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/typescript",
+    "topics": [
+      "typescript-support",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "```vue\n<DevOnly><p>Debug: api=http://localhost:3000</p></DevOnly>\n```\nLe site de production est déployé. Que voient les visiteurs ?",
+    "options": [
+      "Rien pour ce paragraphe",
+      "La ligne de debug localhost",
+      "Une boîte grisée",
+      "Une bannière d'erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "La production supprime le contenu DevOnly, donc la ligne n'atteint jamais les visiteurs car le slot n'est pas rendu.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "```vue\n<DevOnly><SocketProbe /></DevOnly>\n<!-- SocketProbe opens a websocket in setup -->\n```\nEn production, le websocket s'ouvre-t-il ?",
+    "options": [
+      "Oui, setup s'exécute toujours",
+      "Non, le sous-arbre du composant n'est pas rendu",
+      "Uniquement côté serveur",
+      "Uniquement après l'hydratation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les branches non rendues ne sont pas instanciées, donc les effets de bord de setup ne s'exécutent pas car Vue crée les composants uniquement lorsqu'ils sont rendus.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "composables"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "```ts\nif (import.meta.dev) { console.log('debug endpoint ready') }\n```\nUn build de production exécute ce module. Qu'apparaît-il dans la console ?",
+    "options": [
+      "Une erreur",
+      "Le message de debug",
+      "Rien, la branche dev est compilée hors du code ou ignorée",
+      "Le message uniquement dans view-source"
+    ],
+    "correctIndex": 2,
+    "explanation": "import.meta.dev vaut false en production, donc la branche est inerte car le flag est résolu au moment du build.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "```vue\n<ClientOnly><ClockWidget /></ClientOnly>\n```\nUn développeur s'attendait à ce que cela masque les diagnostics uniquement en production. Quel est le problème ?",
+    "options": [
+      "Cela nécessite le mode dev",
+      "Rien, c'est identique à DevOnly",
+      "Cela s'affiche côté serveur",
+      "ClientOnly restreint au client, cela s'affiche toujours dans les navigateurs de production"
+    ],
+    "correctIndex": 3,
+    "explanation": "ClientOnly répond à la plateforme et non à l'environnement, donc les clients de production le rendent toujours car le garde contrôle le où, pas le quel build.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "```vue\n<div v-if=\"showDebug\">\n  <table>route internals</table>\n</div>\n<script setup>const showDebug = import.meta.dev</script>\n```\nComparée à DevOnly, cette version manuelle...",
+    "options": [
+      "Fonctionne, mais répand le contrôle dev dans l'état du composant",
+      "Échoue dans les templates",
+      "Se rend en production",
+      "Nécessite un plugin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un flag manuel atteint le même garde, donc DevOnly est une commodité plutôt que de la magie car les deux testent au final le mode développement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "```vue\n<DevOnly><p>Build diagnostics</p></DevOnly><h1>Status</h1>\n```\nUne réponse SSR de dev est récupérée par curl. Qu'y a-t-il dans le HTML ?",
+    "options": [
+      "Uniquement le titre",
+      "Le paragraphe de diagnostics et le titre",
+      "Uniquement les diagnostics",
+      "Ni l'un ni l'autre, curl ne peut pas faire de SSR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le SSR de développement rend le slot autorisé, donc curl voit les diagnostics car le garde passe pendant le développement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "```vue\n<DevOnly>\n  <template #fallback><p>prod</p></template>\n  <p>debug</p>\n</DevOnly>\n```\nÀ quoi sert le template fallback en production ?",
+    "options": [
+      "À un spinner de chargement",
+      "Au mot prod",
+      "À rien de standard, DevOnly rend son slot par défaut en dev ou rien",
+      "À un message d'erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "DevOnly n'a pas de contrat de fallback à la ClientOnly, donc la production omet simplement le contenu car il n'y a pas de sémantique de slot fallback.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "```vue\n<DevOnly><AdminTools /></DevOnly>\n// AdminTools performs privileged actions if rendered\n```\nPourquoi cet enveloppement est-il insuffisant comme contrôle d'accès ?",
+    "options": [
+      "Le SSR l'expose toujours publiquement",
+      "DevOnly chiffre les actions",
+      "La production le rend quand même",
+      "Masquer l'UI n'est pas une autorisation, les endpoints doivent toujours contrôler les permissions"
+    ],
+    "correctIndex": 3,
+    "explanation": "N'importe qui peut appeler les endpoints directement, donc la sécurité doit être appliquée côté serveur car masquer côté client n'arrête pas les requêtes.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "security"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi dev\n# open homepage with DevOnly banner\nnpx nuxi build\n# preview production build\n```\nQue devient la bannière en preview ?",
+    "options": [
+      "Elle disparaît dans la preview de production",
+      "Elle reste, la preview est du développement",
+      "Elle apparaît deux fois",
+      "La preview échoue"
+    ],
+    "correctIndex": 0,
+    "explanation": "La preview sert le build de production, donc le garde dev est désactivé car le mode preview n'est pas le mode développement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "```vue\n<DevOnly><HeavyProfiler /></DevOnly>\n```\nLe profileur coûte cher à bundler. Pourquoi l'envelopper ainsi ?",
+    "options": [
+      "Il se charge plus vite en dev",
+      "La production n'a pas besoin d'expédier ni d'exécuter le sous-arbre du profileur",
+      "Il devient du code serveur",
+      "Il est mis en cache indéfiniment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exclure les sous-arbres réservés au dev des rendus de production garde les diagnostics disponibles en dev tout en épargnant le coût aux utilisateurs de production.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/components/dev-only",
+    "topics": [
+      "dev-only",
+      "performance"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "```ts\nrouteRules: {\n  '/': { prerender: true },\n  '/app/**': { ssr: false },\n  '/news/**': { swr: 3600 }\n}\n```\nComment / est-elle rendue lors d'une visite ?",
+    "options": [
+      "Rendue par requête sur le serveur",
+      "Depuis le HTML statique pré-rendu et figé au build",
+      "Comme un shell SPA vide",
+      "Par le client uniquement après un clic"
+    ],
+    "correctIndex": 1,
+    "explanation": "La route racine opte pour le pré-rendu, donc le HTML du build est servi car la génération l'a déjà produit.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/app/**': { ssr: false } }\n```\nAvec curl sur /app/home, que contient la première réponse ?",
+    "options": [
+      "Uniquement un payload JSON",
+      "Le HTML complet de la page de paramètres",
+      "Principalement le shell client, et non le contenu rendu de la page",
+      "Toujours une redirection vers login"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routes rendues côté client envoient d'abord un shell, donc curl voit peu de contenu car Vue s'exécute dans le navigateur après le téléchargement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "spa"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({ ssr: true })\n```\nUn crawler demande /pricing. Que reçoit-il ?",
+    "options": [
+      "Uniquement des scripts",
+      "Une div vide nécessitant du JS",
+      "Une erreur statique",
+      "Le HTML tarifaire rendu côté serveur avec le contenu présent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le SSR global rend les pages par requête, donc les crawlers reçoivent le contenu car le HTML existe avant l'exécution des scripts.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/blog/**': { prerender: true } }\n```\nAprès le déploiement, un éditeur modifie un article dans le CMS. Quand la page se met-elle à jour ?",
+    "options": [
+      "Uniquement après qu'un rebuild la régénère",
+      "Automatiquement à la prochaine requête",
+      "À chaque navigation client",
+      "Lorsque Nitro redémarre seul"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers pré-rendus sont figés au build, donc les modifications CMS attendent une régénération car aucun rendu d'exécution n'a lieu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "```ts\nssr: false,\nrouteRules: { '/landing': { ssr: true } }\n```\nUne première visite sur /landing est rendue...",
+    "options": [
+      "Uniquement dans le navigateur comme le reste",
+      "Sur le serveur, la règle de route surcharge le mode SPA global",
+      "Pré-rendue automatiquement",
+      "Pas du tout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le ssr au niveau de la route l'emporte sur le défaut global, donc /landing est en SSR car les règles hybrides sont évaluées par route.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "```\nPage A (SSR) links with NuxtLink to Page B (prerendered, payload extraction on)\n```\nCliquer le lien récupère quoi pour les données de B ?",
+    "options": [
+      "Rien, les données sont impossibles",
+      "Le document HTML complet de B",
+      "Le fichier de données payload de B, sans re-rendu serveur complet de B",
+      "Un flux websocket"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'extraction du payload fournit les données de navigation client, donc le clic charge le payload extrait car B a été générée au build.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "```vue\n<!-- page uses window.matchMedia in setup, route is SSR -->\n```\nQuel mode d'échec apparaît ?",
+    "options": [
+      "ClientOnly est implicite",
+      "Rien, le SSR fournit window",
+      "Cela devient pré-rendu",
+      "Le rendu serveur plante ou diverge car window est absent côté serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les globaux du navigateur n'existent pas pendant le SSR, donc le code de setup qui touche window échoue car le rendu a lieu côté serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "ssr",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/api/prices/**': { swr: 60 } }\n```\nLes requêtes juste après l'expiration reçoivent...",
+    "options": [
+      "La réponse en cache obsolète pendant que la revalidation s'exécute en arrière-plan",
+      "Un rendu frais forcé qui bloque chaque requête",
+      "Un shell SPA",
+      "Un 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "SWR sert brièvement du contenu obsolète, donc les utilisateurs ne sont pas bloqués car le rafraîchissement se produit de manière asynchrone après l'expiration.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "caching"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "```\nSections: public docs (unchanging), account dashboard (private), live ticker (per-second)\n```\nQuelle répartition convient le mieux à une app Nuxt hybride ?",
+    "options": [
+      "Tout pré-rendu",
+      "Docs pré-rendues, dashboard ssr false, ticker SSR ou données récupérées par requête",
+      "Tout en SPA",
+      "Toute en génération statique, ticker inclus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque section a des besoins de fraîcheur différents, donc adapter les modes par section est le but du rendu hybride.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "```ts\nnitro: { preset: 'static' }\n```\nSans routeRules, comment les pages sont-elles généralement produites ?",
+    "options": [
+      "Des shells client-only avec un serveur Node",
+      "Rendu par requête par Node",
+      "Pré-rendues pendant generate/build pour un hébergement statique",
+      "Seules des routes API existent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le preset static cible une sortie fichier, donc les pages sont générées en avance car aucun serveur longue durée ne les rend.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "rendering-modes",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "```bash\ncurl -s https://shop.example/products/7\n```\nLa page rend le produit 7 en SSR. Que contient la sortie de curl ?",
+    "options": [
+      "Une poignée de main websocket",
+      "Uniquement une div racine vide",
+      "Le HTML du produit rendu avant l'exécution de tout JavaScript",
+      "Uniquement un fichier JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le SSR met le contenu dans la première réponse, donc curl voit le balisage car le rendu a eu lieu côté serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "```ts\n// app/plugins/theme.server.ts\nexport default defineNuxtPlugin(() => { /* reads request cookie */ })\n```\nQuand ce code de plugin s'exécute-t-il ?",
+    "options": [
+      "Dans le CSS",
+      "Uniquement après un clic",
+      "Uniquement au moment du build",
+      "Pendant le rendu serveur des requêtes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le suffixe server le charge uniquement dans le bundle serveur, donc il s'exécute par requête SSR car le rendu a lieu là.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst w = window.innerWidth\n</script>\n```\nSur une page SSR, ce setup lève une erreur. Pourquoi ?",
+    "options": [
+      "window n'existe pas sur le serveur",
+      "innerWidth vaut toujours zéro",
+      "Les refs sont interdits",
+      "Nuxt bloque setup"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu serveur n'a pas de window, donc y accéder plante car setup s'exécute d'abord sur le serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst w = ref(0)\nonMounted(() => { w.value = window.innerWidth })\n</script>\n```\nSur la page rendue côté serveur, que vaut w au premier affichage ?",
+    "options": [
+      "La largeur réelle immédiatement",
+      "0, la valeur initiale, mis à jour après le montage côté client",
+      "Une erreur 404",
+      "La taille d'écran du serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "onMounted ne s'exécute que dans le navigateur, donc le premier affichage utilise le ref initial car l'affectation attend le montage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "composables"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "```ts\n// page throws createError 404 fatal during SSR setup\n```\nQue reçoit le visiteur ?",
+    "options": [
+      "La page normale avec une bannière",
+      "Un shell SPA vide",
+      "La page d'erreur avec une réponse 404",
+      "Uniquement une redirection côté client"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les erreurs fatales en SSR court-circuitent le rendu, donc la page d'erreur répond car la requête a échoué avant qu'une page existe.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "```vue\n<Suspense>\n  <SlowReport />\n  <template #fallback><p>Loading report</p></template>\n</Suspense>\n```\nAvec le streaming SSR, un visiteur voit initialement...",
+    "options": [
+      "Un rechargement complet de page",
+      "Rien tant que chaque section n'est pas terminée",
+      "Le rapport instantanément toujours",
+      "Le shell et le fallback, puis le rapport arrive en streaming"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le streaming émet le fallback tôt, donc les blocs ultérieurs le remplacent car Suspense se résout progressivement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "performance"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useFetch('/api/ferry')\n// server rendered once, client hydrates\n```\nCombien de fois /api/ferry s'exécute-t-il au premier chargement ?",
+    "options": [
+      "Une fois sur le serveur, son payload est réutilisé à l'hydratation",
+      "Deux fois, serveur puis client toujours",
+      "Zéro, le SSR ignore les récupérations",
+      "Une fois par rendu de composant indéfiniment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des clés de payload correspondantes empêchent une re-récupération côté client, donc une seule récupération serveur sert le premier affichage et l'hydratation.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "use-fetch",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "```ts\n// server handler sets a session cookie, then page SSRs a redirect target\n```\nPourquoi le travail de session sécurisé doit-il ici se faire côté serveur ?",
+    "options": [
+      "Les cookies sont du CSS",
+      "Les handlers SSR tournent avant que le navigateur reçoive la page",
+      "Les clients ne peuvent pas stocker de cookies",
+      "Le middleware est client-only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le code serveur s'exécute pendant la requête, donc les cookies et les contrôles d'authentification ont lieu avant tout code navigateur car la réponse est en cours de construction.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "security"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "```\nTwo users request /account on an ssr:true route\n```\nQue se rend-il pour chacun ?",
+    "options": [
+      "Rien tant que le JS ne tourne pas",
+      "Un même fichier HTML figé identique",
+      "« Leur propre » page de compte rendue côté serveur par requête, si les données diffèrent",
+      "Une page anonyme pré-rendue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le SSR par requête évalue la route et les données à chaque fois, donc les réponses peuvent différer car le rendu n'est pas figé au build.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst items = useState('items', () => expensiveList())\n</script>\n```\nAprès l'hydratation, pourquoi le client ne recalcule-t-il pas expensiveList ?",
+    "options": [
+      "Le SSR désactive l'hydratation",
+      "Le setup client ne tourne jamais",
+      "useState met en cache dans localStorage",
+      "La valeur serveur a été sérialisée et l'initialiseur est ignoré lors de la réutilisation"
+    ],
+    "correctIndex": 3,
+    "explanation": "useState réutilise l'état du payload par clé, donc l'initialiseur ne tourne qu'une fois sur le serveur car l'hydratation adopte la valeur sérialisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "ssr",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst id = crypto.randomUUID()\n</script>\n<template><div :id=\"id\">x</div></template>\n```\nLa page est en SSR. Quel problème d'hydratation attendre ?",
+    "options": [
+      "Le routage change",
+      "Aucun, les UUID se synchronisent",
+      "La div est supprimée",
+      "Les ids serveur et client diffèrent, un mismatch d'attribut"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une génération indépendante produit des ids différents, donc l'attribut diverge car aucun état partagé ne fixe une seule valeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst id = useState('row-id', () => crypto.randomUUID())\n</script>\n<template><div :id=\"id\">x</div></template>\n```\nComparé à une génération dans un setup simple, ceci...",
+    "options": [
+      "Sérialise l'id serveur, évitant ce mismatch",
+      "Génère deux ids plus vite",
+      "Stocke l'id dans un cookie",
+      "Désactive le SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "useState transmet le choix du serveur au client, donc les deux rendent le même id car l'hydratation réutilise l'état.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst theme = ref('light')\nif (import.meta.client) theme.value = localStorage.getItem('t') || 'light'\n</script>\n<template><p>{{ theme }}</p></template>\n```\nLe thème stocké est dark. Que se passe-t-il au premier rendu client ?",
+    "options": [
+      "Correspondance parfaite, le stockage est lu aussi sur le serveur",
+      "Le texte dark entre en conflit avec le texte light rendu côté serveur",
+      "Le serveur envoie dark à cause du contrôle client",
+      "L'hydratation est ignorée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Seul le client lit le stockage, donc son premier rendu peut diverger du HTML serveur car la valeur est locale au navigateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "```vue\n<ClientOnly>\n  <PayWidget />\n  <template #fallback><p>Loading payments</p></template>\n</ClientOnly>\n```\nQue contient le HTML SSR pour cette section ?",
+    "options": [
+      "Rien du tout jamais",
+      "Le widget de paiement complet",
+      "Le texte de fallback, le widget se monte après l'hydratation",
+      "Le code source du widget"
+    ],
+    "correctIndex": 2,
+    "explanation": "ClientOnly réserve un placeholder côté serveur, donc le HTML de fallback est expédié car le widget ne peut pas se rendre là.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "```ts\nconst label = new Intl.DateTimeFormat('de').format(date)\n// server locale default en, client browser de\n```\nLe label formaté est rendu dans le template SSR. Problème attendu ?",
+    "options": [
+      "Le client convertit uniquement en UTC",
+      "Les dates ne peuvent pas être formatées",
+      "Le SSR ignore Intl",
+      "Le texte de locale diffère entre serveur et client, risque de mismatch"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un formatage propre à l'environnement diverge, donc le texte diverge car chaque côté a utilisé sa locale par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "```vue\n<template><p>{{ new Date().getFullYear() }}</p></template>\n```\nLe serveur rend le 31 décembre, le client hydrate le 1er janvier de l'année suivante. Résultat ?",
+    "options": [
+      "Mismatch de texte pour ce paragraphe",
+      "Rien, les années correspondent toujours",
+      "Une redirection",
+      "La génération statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une sortie dépendante du temps qui franchit une borne diffère, donc l'hydratation trouve un texte modifié car les moments de rendu diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "```vue\n<button @click=\"count++\">Clicked {{ count }} times</button>\n```\nLe HTML serveur affiche 0. Après hydratation, un utilisateur clique. Qu'est-ce qui s'incrémente ?",
+    "options": [
+      "L'état serveur",
+      "Le ref Vue hydraté, les écouteurs sont désormais attachés",
+      "Un compteur CSS",
+      "Rien avant un rechargement"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'hydratation lie les écouteurs au bouton adopté, donc les clics mettent à jour la réactivité cliente car Vue possède désormais le nœud.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "composables"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "```vue\n<template>\n  <div v-if=\"isClient\">browser only banner</div>\n</template>\n<script setup>const isClient = ref(false); onMounted(() => isClient.value = true)</script>\n```\nCe motif évite le mismatch en...",
+    "options": [
+      "Masquant avec du CSS",
+      "S'exécutant sur le serveur",
+      "Rendant la branche uniquement après le montage, post-hydratation",
+      "Pré-rendant la bannière"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les changements post-montage sont des mises à jour normales, donc aucun mismatch ne se produit car le premier rendu client correspond à la branche serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "```html\n<!-- extension injects <div id=\"ad\"> before Vue hydrates -->\n```\nVue signale un mismatch d'hydratation en dev. Cause probable ?",
+    "options": [
+      "L'extraction du payload a échoué",
+      "Le composant a mal utilisé les props",
+      "Le SSR est désactivé",
+      "Le DOM a été muté de l'extérieur avant l'adoption"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une mutation avant hydratation change l'arbre, donc Vue voit des nœuds qu'il n'a pas rendus car autre chose a édité le DOM.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "```vue\n<template><h1>{{ title }}</h1></template>\n```\ntitle vient du payload useAsyncData sur une page SSR. Hydratation ?",
+    "options": [
+      "Propre, les deux côtés rendent le titre sérialisé",
+      "Mismatch, les titres sont client-only",
+      "Le titre n'apparaît qu'après un clic",
+      "Le serveur ne peut pas rendre les titres"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les données du payload sont partagées, donc le client et le serveur rendent un texte identique car une seule valeur récupérée les alimente tous les deux.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/hydration",
+    "topics": [
+      "hydration",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "```bash\ncurl -s https://app.example/settings/profile\n# app built with ssr: false\n```\nQue contient principalement le corps de la réponse ?",
+    "options": [
+      "Le shell client et les balises script, et non le balisage de profil rendu",
+      "Le HTML complet du profil",
+      "Un profil JSON",
+      "Une page d'erreur serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le mode SPA envoie un document d'amorçage, donc curl voit peu de contenu car Vue rend après le téléchargement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "```\nStatic host, SPA build, no fallback rewrite\nUser refreshes /checkout/pay\n```\nQue renvoie l'hôte ?",
+    "options": [
+      "La page checkout rendue",
+      "404, aucun fichier n'existe à ce chemin et aucun fallback shell n'est configuré",
+      "Une redirection vers / générée par Nuxt",
+      "La réponse API"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les liens profonds nécessitent une réécriture vers le shell, donc sans elle l'hôte statique ne peut pas mapper le chemin vers un fichier.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "```\nSame static host now rewrites unknown paths to /index.html\nUser refreshes /checkout/pay again\n```\nQue se passe-t-il ?",
+    "options": [
+      "Toujours un 404, les réécritures sont ignorées",
+      "Le serveur rend le HTML checkout",
+      "Le shell se charge, le routeur rend /checkout/pay dans le navigateur",
+      "Nuxt redirige vers login"
+    ],
+    "correctIndex": 2,
+    "explanation": "La diffusion du fallback renvoie le document de l'app, donc le routage client interprète l'URL car le routeur lit l'emplacement après le démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/admin/**': { ssr: false } }\n// rest of site ssr: true\n```\nUn utilisateur connecté clique de /home vers /admin/users. Quel rechargement se produit ?",
+    "options": [
+      "Une récupération de fichier statique",
+      "Un rechargement complet du document à chaque clic",
+      "Un rendu serveur du balisage admin dans le premier HTML",
+      "Aucun, navigation cliente dans l'app en cours d'exécution"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une fois démarré, le routeur échange les pages côté client, donc la navigation est transparente car seul le rendu initial de la route différait.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst { data } = await useFetch('/api/me')\n</script>\n```\nDans une app ssr: false, quand cette récupération s'exécute-t-elle ?",
+    "options": [
+      "Dans le navigateur après le chargement de l'app",
+      "Sur le serveur pendant la première réponse",
+      "Au moment du build",
+      "Jamais, les récupérations sont désactivées"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu client-only déplace la récupération de données vers le navigateur, donc le contenu attend car aucun rendu serveur ne le précède.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "```\nVisitor disables JavaScript on an ssr: false marketing page\n```\nQue voit-il ?",
+    "options": [
+      "Le texte complet à égalité",
+      "Peu ou pas de contenu de page",
+      "Une version feuille de style d'impression",
+      "Du HTML rendu côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le shell dépend de l'exécution, donc les visiteurs sans JS sont bloqués car Vue ne construit jamais l'arbre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({ ssr: false, nitro: { preset: 'static' } })\n```\nUn utilisateur ouvre directement /reports/2024 sur cet hôte statique avec fallback. Séquence ?",
+    "options": [
+      "Node SSR le rend",
+      "Le HTML du rapport pré-rendu est servi",
+      "Le shell est servi, le routeur rend le rapport après le chargement JS et des données",
+      "404 depuis NuxtPage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les builds SPA statiques servent un seul shell, donc les URL profondes se résolvent dans le routeur client car le document est générique.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "```\nSearch crawler fetches an ssr: false pricing page without executing JS\n```\nQuel contenu indexé est immédiatement disponible ?",
+    "options": [
+      "Le tableau rendu complet",
+      "Tout le texte tarifaire",
+      "Uniquement les meta de app.head si définies",
+      "Très peu au-delà du shell"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les crawlers qui ignorent le JS voient le shell, donc le contenu tarifaire manque car le rendu ne s'est jamais exécuté côté serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "```vue\n<NuxtLink to=\"/settings\">Settings</NuxtLink>\n```\nEn mode SPA après le premier chargement, cliquer ceci...",
+    "options": [
+      "Échange la page côté client sans rechargement du document",
+      "Demande un nouveau document HTML complet rendu par un serveur",
+      "Échoue, les liens nécessitent le SSR",
+      "Télécharge un fichier statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le routeur intercepte les liens internes dans les deux modes, donc la navigation reste dans l'app car le shell persiste.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "pages"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "```\nSlow device, ssr: false app, bundle is large\n```\nQuelle est la première impression probable de l'utilisateur ?",
+    "options": [
+      "Un texte d'article instantané",
+      "Un shell vide ou minimal pendant le téléchargement et l'exécution des scripts",
+      "Un hero rendu côté serveur immédiatement",
+      "Aucun chargement jamais"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contenu attend l'exécution du bundle, donc les appareils lents affichent le shell plus longtemps car le rendu est différé au client.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "spa",
+      "performance"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "```ts\nnitro: { prerender: { routes: ['/about', '/team'] } }\nnpx nuxi build\n```\nQuels fichiers existent ensuite pour ces routes ?",
+    "options": [
+      "Uniquement du JSON d'API",
+      "Le HTML pré-rendu pour /about et /team dans .output/public",
+      "Des shells client pour les deux",
+      "Rien, le build ignore les routes de pré-rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les routes listées sont générées pendant le build, donc des fichiers statiques apparaissent car Nitro les rend avant les requêtes.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "```ts\nnitro: { prerender: { crawlLinks: true } }\n// home links to /post-a and /post-b, no explicit routes\n```\nAprès generate, quelles pages existent ?",
+    "options": [
+      "Chaque slug possible",
+      "Uniquement la page d'accueil",
+      "L'accueil plus les articles liés découverts par crawl",
+      "Uniquement les articles du sitemap"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le crawl suit les hrefs, donc les articles liés sont générés car leurs URL ont été rencontrées pendant le crawl.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "```ts\n// app/pages/items/[id].vue exists\n// no routes listed, no links to specific items\nnpx nuxi generate\n```\nQuelles pages d'items sont produites ?",
+    "options": [
+      "Un item aléatoire",
+      "Tous les ids de 1 à 1000",
+      "/items/[id] littéralement",
+      "Aucune pour des ids concrets, les valeurs sont inconnues du builder"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les paramètres nécessitent des valeurs concrètes, donc la génération ne peut pas inventer d'items car aucune instance d'URL n'a été fournie ni découverte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "```\n.output/public/about/index.html\n.output/public/index.html\n```\nUne requête vers /about sur un hôte statique est servie par...",
+    "options": [
+      "about/index.html",
+      "Le contenu d'accueil de index.html",
+      "Un 404",
+      "app.vue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fichiers index de dossier résolvent les URL de répertoire, donc /about se mappe vers son propre index car l'hôte suit cette convention.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "```\nCMS title edited after deployment, page was prerendered\n curl shows old title\n```\nPourquoi ?",
+    "options": [
+      "Le CDN a ignoré le CMS indéfiniment",
+      "Le fichier figé contient toujours le HTML du build",
+      "Le pré-rendu récupère en direct à la requête",
+      "Les titres sont client-only"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sortie pré-rendue est figée, donc les modifications attendent un rebuild car le fichier a été généré plus tôt.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "```ts\n// /landing prerendered with payloadExtraction\n// visitor clicks NuxtLink to /pricing (also prerendered)\n```\nQue récupère le client pour les données tarifaires ?",
+    "options": [
+      "Rien, les sites statiques n'ont pas de données",
+      "Un nouveau rendu SSR depuis Node",
+      "Le fichier payload tarifaire extrait",
+      "Toujours l'API du CMS directement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les fichiers payload accompagnent le HTML pré-rendu, donc la navigation charge les données depuis les fichiers générés car aucun serveur ne les rend.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi generate\n# deploy .output/public to a plain static host\n```\nQuelles requêtes n'ont besoin d'aucun serveur Node ?",
+    "options": [
+      "Les changements de configuration d'exécution",
+      "Les handlers API sous server/api",
+      "La logique de middleware serveur",
+      "Toutes les pages et ressources générées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les sites générés sont des fichiers, donc la diffusion des pages n'a besoin d'aucun moteur de rendu car le HTML a été figé au build.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/docs/**': { prerender: true } }\n// app remains ssr: true overall\n```\nUne URL de docs est demandée après le build. Comment est-elle servie ?",
+    "options": [
+      "Depuis le fichier pré-rendu, les autres routes restent en SSR",
+      "Rendu frais par requête comme les autres",
+      "Comme un shell SPA",
+      "Depuis une base de données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le pré-rendu sélectif fige les routes correspondantes, donc les docs sont statiques tandis que le reste se rend en direct car les règles sont par route.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "```ts\nnitro: { prerender: { routes: ['/launch'] } }\n// /launch throws during generate\n```\nAvec la gestion d'erreurs par défaut, quel est le résultat du build ?",
+    "options": [
+      "Un fichier vide est expédié silencieusement",
+      "L'erreur est signalée et la génération de cette route échoue",
+      "Launch est ignoré avec un succès garanti",
+      "Nuxt invente un texte de fallback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un pré-rendu en échec ne peut pas produire un HTML valide, donc le build le signale car figer une page cassée expédierait du non-sens.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "```\nStatic host has no prerendered file for /missing\n```\nQue reçoit un visiteur ?",
+    "options": [
+      "Toujours le HTML de la page d'accueil",
+      "Un rendu serveur Nuxt inventé par l'hôte",
+      "La réponse configurée de l'hôte, généralement sa page 404",
+      "Une erreur JSON d'API depuis Nitro"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hôtes statiques répondent depuis des fichiers et des règles, donc les chemins manquants obtiennent le fallback configuré car aucun moteur de rendu ne les intercepte.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/prerendering",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtConfig({ nitro: { preset: 'node-server' } })\n```\nAprès nuxi build, un hôte Node exécute...",
+    "options": [
+      ".nuxt/tsconfig.json",
+      "app/app.vue directement",
+      ".output/server/index.mjs comme entrée serveur",
+      "public/index.html uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le preset node émet un bundle serveur exécutable, donc l'hébergement démarre cette entrée car Nitro a packagé l'exécution.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "```ts\n// server/middleware/auth-ctx.ts\nreturn (event) => { event.context.user = 'marta' }\n// handler reads event.context.user\n```\nQue voit le handler ?",
+    "options": [
+      "Le corps de la requête",
+      "undefined, le contexte est client-only",
+      "Un ref Vue",
+      "marta, le middleware s'est exécuté avant le handler de route"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le middleware remplit le contexte de l'événement en amont, donc les handlers le lisent car les deux partagent le même objet événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "```ts\nnitro: { preset: 'cloudflare-pages' }\n// handler uses Node fs.readFileSync\n```\nPourquoi est-ce risqué sur ce preset ?",
+    "options": [
+      "L'exécution edge n'a pas les APIs Node fs",
+      "Cloudflare interdit les handlers",
+      "fs ne sert qu'au CSS",
+      "Le preset Pages supprime le code serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les cibles preset contraignent les APIs, donc les appels réservés à Node échouent car l'exécution workers ne les fournit pas.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "```ts\n// server/plugins/timing.ts\nhook('request', (event) => { event.context.start = Date.now() })\n```\nOù s'exécute ce code de hook ?",
+    "options": [
+      "Dans chaque composant de page",
+      "Dans le serveur Nitro pour les requêtes entrantes",
+      "Uniquement dans le navigateur",
+      "Au moment du build CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les plugins Nitro enregistrent des hooks du moteur, donc le callback s'exécute côté serveur par requête car le moteur possède les requêtes.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => '<h1>Hi</h1>')\n```\nUne route Nitro renvoie cette chaîne. Quel est le corps de la réponse ?",
+    "options": [
+      "Un tableau JSON",
+      "Un rendu de composant Vue",
+      "La chaîne HTML comme corps",
+      "Une redirection"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers sérialisent les valeurs renvoyées, donc une chaîne devient le corps littéral car Nitro l'envoie tel quel.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "```ts\nnitro: { preset: 'static' }\n```\nQue deviennent les handlers server/api dans cette sortie ?",
+    "options": [
+      "Ils sont servis comme du CSS",
+      "Ils s'exécutent dans Node par requête",
+      "Ils deviennent des pages Vue",
+      "Il n'y a pas de serveur longue durée, les routes API ne sont pas rendues par requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sortie statique n'a pas de serveur d'exécution, donc les handlers dynamiques n'ont pas d'hôte car le déploiement ne comporte que des fichiers.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "```ts\n// server/routes/health.ts returns { ok: true }\n```\nQuelle URL répond ?",
+    "options": [
+      "/health",
+      "/api/health",
+      "/server/health",
+      "/routes/health"
+    ],
+    "correctIndex": 0,
+    "explanation": "server/routes mappe les chemins sans le préfixe /api, donc health est à la racine car cet arbre n'est pas namespacé.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "```ts\n// server/api/clock.get.ts returns Date.now()\n```\nDeux appels à une seconde d'écart renvoient...",
+    "options": [
+      "L'horodatage du build indéfiniment",
+      "Des horodatages différents, le handler s'exécute par requête",
+      "La même valeur pré-rendue sauf mise en cache",
+      "Une erreur, GET n'est pas pris en charge"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les handlers en direct s'exécutent par requête, donc les valeurs temporelles changent car la fonction se réexécute sur le serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "caching"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "```ts\nnitro: { prerender: { routes: ['/status'] } }\n// rest of app is a normal SSR server\n```\nDemander /status après le build...",
+    "options": [
+      "Renvoie 404 car les serveurs ne pré-rendent pas",
+      "Rend frais comme chaque route",
+      "Sert le fichier figé, les autres routes se rendent toujours en direct",
+      "Amorce un shell SPA"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routes pré-rendues sont des fichiers au sein d'un serveur en direct, donc /status est rapide tandis que les autres restent dynamiques car les règles sont sélectives.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "```ts\n// server/utils/log.ts exports logRequest\n// server/api/a.ts and b.ts call it\n```\nPourquoi le helper est-il partagé sans imports dans chaque handler ?",
+    "options": [
+      "Les alias CSS résolvent les fonctions",
+      "Vue enregistre les fichiers serveur",
+      "Les pages importent les handlers",
+      "Nitro auto-importe les utilitaires serveur dans les handlers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les utilitaires serveur sont scannés pour les handlers, donc les deux endpoints résolvent le helper car Nitro enregistre ce dossier.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "nitro",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "```\nserver/api/users/[id].delete.ts\n```\nUn client envoie DELETE /api/users/9. Quel handler s'exécute ?",
+    "options": [
+      "Aucun handler, les suppressions nécessitent des pages",
+      "Un composant de page",
+      "Uniquement le middleware serveur comme endpoint",
+      "Le handler .delete avec l'id 9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le nom de fichier méthode plus paramètre correspond à la requête, donc l'id est lu depuis le segment car le routage le lie.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "```\nserver/api/docs/[...slug].get.ts returns getRouterParam(event, 'slug')\nGET /api/docs/guide/install\n```\nQu'est-ce qui est renvoyé ?",
+    "options": [
+      "Les segments de chemin restants pour guide/install",
+      "Uniquement guide",
+      "install comme un nombre",
+      "404 toujours"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le catch-all capture le reste, donc les segments imbriqués arrivent ensemble car le wildcard couvre les slashes.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "```\nserver/routes/sitemap.xml.ts sets Content-Type application/xml\nGET /sitemap.xml\n```\nQue reçoit le client ?",
+    "options": [
+      "Du JSON sous /api",
+      "Un corps XML avec un type de contenu XML au chemin racine",
+      "Une page Vue",
+      "Une image binaire"
+    ],
+    "correctIndex": 1,
+    "explanation": "server/routes mappe à la racine, et le type explicite étiquette le payload car les handlers contrôlent les en-têtes de réponse.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "```\nserver/api/reports/monthly.get.ts\n```\nQuelle URL ce fichier sert-il ?",
+    "options": [
+      "/monthly",
+      "/reports/monthly",
+      "/api/reports/monthly",
+      "/api/monthly/reports"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les dossiers api imbriqués étendent le préfixe /api, donc monthly se trouve sous reports car l'arbre reflète le chemin.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "```ts\n// server/api/region.ts\nexport default defineEventHandler(() => ({ region: 'eu' }))\n```\nGET /api/region accepte avec curl. Le corps est...",
+    "options": [
+      "Toujours vide",
+      "Du HTML rendu",
+      "Une redirection",
+      "JSON { \"region\": \"eu\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les retours d'objets se sérialisent en JSON, donc l'API répond avec des données car Nitro traite ainsi les objets simples.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "```\nserver/api/shop/[[category]].get.ts\nGET /api/shop\n```\nQuel est le paramètre category ?",
+    "options": [
+      "Absent/undefined, le segment est optionnel",
+      "'shop'",
+      "Une erreur de correspondance de route vide",
+      "L'URL complète"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les doubles crochets permettent l'omission, donc le chemin de base correspond sans category car le segment est optionnel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "```ts\n// server/middleware/trace.ts sets event.context.traceId\n// server/api/ping.ts returns { trace: event.context.traceId }\n```\nGET /api/ping renvoie...",
+    "options": [
+      "undefined toujours, le contexte n'est pas partagé",
+      "L'id de trace défini par le middleware pour cette requête",
+      "Un cookie client",
+      "Le chemin du fichier middleware"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le middleware et le handler partagent l'événement, donc la valeur se propage en aval car le contexte est un stockage par requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "nitro"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "```\nserver/routes/robots.txt.ts returns plain text\n```\nGET /robots.txt reçoit...",
+    "options": [
+      "Un rendu de composant de page",
+      "Du JSON avec une clé robots",
+      "Le corps en texte brut du handler de route racine",
+      "Un 404 car txt n'est pas une route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les routes serveur racine peuvent imiter des fichiers statiques, donc le corps du handler est servi à ce chemin car le routage le mappe.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "```ts\n// server/api/items/[id].put.ts reads body and returns updated id\nPUT /api/items/4 { \"name\": \"rope\" }\n```\nQuel fichier l'a traité ?",
+    "options": [
+      "server/middleware",
+      "items/[id].get.ts",
+      "Une page sous app/pages",
+      "items/[id].put.ts sous server/api"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le suffixe de verbe sélectionne le handler, donc PUT correspond au fichier .put car le routage inclut la méthode.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler((event) => {\n  setHeader(event, 'Content-Type', 'text/plain')\n  return 'ok'\n})\n```\nSous server/routes/ping.ts, GET /ping donne...",
+    "options": [
+      "Le corps ok étiqueté text/plain",
+      "JSON { ok: true }",
+      "Une page d'erreur HTML",
+      "Rien, les chaînes sont invalides"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les handlers contrôlent les en-têtes et le corps, donc le type explicite étiquette la chaîne renvoyée car Nitro envoie les deux tels que définis.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "```ts\nexport default defineCachedEventHandler(() => ({ n: ++counter }), { maxAge: 30 })\n```\nLes requêtes à t=0, t=10, t=31 reçoivent les valeurs de n...",
+    "options": [
+      "1, 1, 2 après expiration le recalcul se produit",
+      "1, 2, 3 à chaque requête",
+      "1, 1, 1 indéfiniment",
+      "0, 0, 0 cache vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dans le TTL le magasin rejoue, après expiration le corps se réexécute car maxAge s'est écoulé.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "```ts\ndefineCachedEventHandler(() => ({ v: 'new' }), { maxAge: 10, swr: true })\n// underlying source flipped to 'newer' at t=5\n```\nUne requête à t=12 (juste expirée, swr) reçoit...",
+    "options": [
+      "'newer' en bloquant, aucun stale autorisé",
+      "Le stale 'new' pendant que la régénération tourne, la requête suivante voit newer",
+      "Une erreur",
+      "La valeur du build"
+    ],
+    "correctIndex": 1,
+    "explanation": "SWR sert du stale à l'expiration, donc t=12 déclenche un rafraîchissement sans attendre car la revalidation est en arrière-plan.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/api/menu': { swr: 300 } }\n```\nVingt visiteurs frappent /api/menu en cinq minutes. Exécutions du handler ?",
+    "options": [
+      "Trois cents",
+      "Vingt, le cache est par visiteur",
+      "Environ une par fenêtre de 300s, rejouée sinon",
+      "Zéro, SWR désactive les handlers"
+    ],
+    "correctIndex": 2,
+    "explanation": "SWR indexé par URL rejoue dans la fenêtre, donc les exécutions s'effondrent car la première réponse remplit le cache.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "```ts\n// cached handler returns session-specific greeting by URL only\n/day endpoint cached 600s\n```\nDeux utilisateurs récupèrent dans la fenêtre. Risque ?",
+    "options": [
+      "Les handlers ne peuvent pas lire les sessions",
+      "Aucun, les clés de cache incluent les cookies par défaut pour ce handler",
+      "Les cookies expirent instantanément",
+      "Le deuxième utilisateur peut recevoir la salutation du premier"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le cache URL partagé ignore l'identité sauf indexation contraire, donc des données personnelles fuient car le rejeu est par URL et non par utilisateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "security"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "```ts\ndefineCachedEventHandler(handler, { maxAge: 60, staleMaxAge: 600, swr: true })\n```\nÀ t=120, après la fenêtre fraîche mais dans staleMaxAge, une requête reçoit...",
+    "options": [
+      "Des données stale pendant que la revalidation tourne",
+      "Uniquement un recalcul synchrone forcé",
+      "Une erreur 504",
+      "Rien, la fenêtre stale sert aux cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "staleMaxAge étend la diffusion stale au-delà de la fraîcheur, donc t=120 rejoue d'anciennes données car SWR reste autorisé.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "```ts\n// upstream price changes every second\nrouteRules swr: 3600 on /api/prices\n```\nQuel problème visible par l'utilisateur s'ensuit ?",
+    "options": [
+      "Les prix se rafraîchissent par requête quand même",
+      "Les prix peuvent être obsolètes jusqu'à une heure",
+      "La route casse",
+      "Le cache se supprime lui-même"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un long TTL fige les valeurs rejouées, donc des données qui changent vite paraissent obsolètes car le recalcul attend l'expiration.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => ({ t: Date.now() }))\n// same route under routeRules { swr: 60 }\n```\nDeux requêtes à 5s d'écart renvoient des horodatages...",
+    "options": [
+      "Tous deux zéro",
+      "Différents, les handlers tournent toujours",
+      "Identiques, la deuxième est un rejeu du cache",
+      "L'un est une erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "SWR rejoue le corps stocké, donc le temps n'avance pas dans la fenêtre car le handler ne s'est pas réexécuté.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "```\nA prerendered /about page was generated Monday.\nA normal SSR /api/clock route has swr: 60.\n```\nLe vendredi, lequel affiche le contenu du lundi ?",
+    "options": [
+      "Clock, SWR fige les builds",
+      "Les deux figés depuis lundi",
+      "Aucun, les fichiers se rafraîchissent en direct",
+      "/about, c'est un fichier figé ; clock se rafraîchit par fenêtre de cache"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les fichiers pré-rendus persistent jusqu'au rebuild, tandis que les entrées SWR expirent à l'exécution car un seul est une sortie de build.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "```ts\ndefineCachedEventHandler(() => expensiveReport(), { maxAge: 120 })\n```\nUn pic de trafic survient en deux minutes. Effet sur expensiveReport ?",
+    "options": [
+      "Il s'exécute une fois, les rejeus absorbent le pic",
+      "Il s'exécute par requête malgré le cache",
+      "Il s'exécute dans chaque navigateur",
+      "Il ne s'exécute jamais après le déploiement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rejeu TTL absorbe les pics, donc le corps coûteux s'exécute une fois par fenêtre car le stockage répond aux répétitions.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "performance"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/api/**': { swr: 60 } }\n// POST /api/orders handler creates an order\n```\nPourquoi la création de commande ne doit-elle pas compter sur cette règle de cache ?",
+    "options": [
+      "Les routes POST ne peuvent pas exister",
+      "Les mutations doivent s'exécuter par requête, le cache cible les rejeux GET sûrs",
+      "SWR chiffre les commandes",
+      "Le cache rend les POST statiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un rejeu de cache ignorerait les effets de bord, donc les écritures nécessitent des handlers non cachés car chaque POST doit s'exécuter.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/server-engine",
+    "topics": [
+      "caching",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "```ts\n// pages A and B prerendered, extraction on\n// A uses useFetch('menu', ...), B does not\n```\nCliquer de A vers B dans le navigateur récupère les données de B depuis...",
+    "options": [
+      "Un rendu SSR en direct",
+      "Le fichier payload de B généré au build",
+      "Le payload de la page A réutilisé",
+      "Une requête de base de données depuis le navigateur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chaque cible pré-rendue a son propre payload, donc la navigation charge ce fichier car les données ont été figées avec le HTML.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useFetch('/api/menu', { key: 'menu' })\n```\nAprès l'hydratation SSR, d'où viennent les données ?",
+    "options": [
+      "Le stockage local",
+      "Toujours une deuxième requête cliente identique",
+      "L'entrée payload sérialisée pour la clé menu",
+      "Une propriété personnalisée CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "La recherche dans le payload par clé fournit le résultat serveur, donc l'hydratation le réutilise car la récupération a été sérialisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "```\n/pricing prerendered without extraction\n/shared nav data is sizeable\n```\nQuel est le coût sur chaque page pré-rendue ?",
+    "options": [
+      "Les payloads deviennent du CSS",
+      "Rien, le HTML exclut les données",
+      "Les routes ne peuvent pas se pré-rendre",
+      "Les données partagées sont intégrées de manière répétée dans chaque fichier HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sérialisation inline copie les données par fichier, donc l'extraction existe pour éviter la répétition car les pages statiques la dupliqueraient sinon.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "```ts\n// live SSR route /search, not prerendered\n// user navigates client-side from a prerendered page\n```\nComment /search obtient-elle ses données ?",
+    "options": [
+      "Via une requête serveur/de données fraîche au moment de la navigation",
+      "Depuis un fichier payload figé",
+      "Depuis le payload de la page précédente",
+      "Elle ne peut pas naviguer côté client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les routes non pré-rendues n'ont pas de fichiers, donc la navigation doit récupérer en direct car aucun payload généré n'existe.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "rendering-modes"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "```ts\n// page calls useAsyncData('ferries', ...)\n// payload key renamed to 'boats' in code only\n```\nAvec un payload pré-rendu obsolète, l'hydratation peut...",
+    "options": [
+      "Le trouver indépendamment des clés",
+      "Manquer l'entrée ferries stockée sous la nouvelle recherche",
+      "Renommer automatiquement les clés du payload",
+      "Toujours ignorer entièrement les données"
+    ],
+    "correctIndex": 1,
+    "explanation": "La recherche se fait par clé, donc renommer casse la correspondance car les résultats sérialisés sont indexés par leurs noms d'origine.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "```\nStatic host serves /guide/index.html and its payload file\n```\nUn clic vers /guide/next nécessite les données suivantes. Le client demande...",
+    "options": [
+      "Le HTML du guide à nouveau",
+      "Un endpoint SSR Node",
+      "Le fichier payload de la page suivante, puis rend sans serveur",
+      "Un abonnement websocket"
+    ],
+    "correctIndex": 2,
+    "explanation": "La navigation pré-rendue associe le HTML aux fichiers payload, donc le client récupère les données comme un fichier car la génération les a fournies.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "```ts\n// two useFetch calls keys 'a' and 'b' on one SSR page\n```\nQue contient le payload après le rendu ?",
+    "options": [
+      "Rien avant un clic",
+      "Uniquement la dernière récupération",
+      "Uniquement du CSS",
+      "Les entrées pour les résultats a et b"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque récupération universelle se sérialise sous sa clé, donc le payload agrège les résultats car l'hydratation peut tous les nécessiter.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "```ts\nuseFetch('/api/x', { server: false })\n```\nSur une page SSR, que contient le payload initial pour cette clé ?",
+    "options": [
+      "Aucun résultat serveur, la récupération s'exécute côté client après le chargement",
+      "Le résultat API du serveur",
+      "Un fichier pré-rendu",
+      "Le HTML de la page"
+    ],
+    "correctIndex": 0,
+    "explanation": "server:false ignore l'exécution SSR, donc rien n'est sérialisé pour cette clé car le client récupère plus tard.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "```ts\nexperimental: { payloadExtraction: true }\n// pages prerendered in a normal build\n```\nOù vivent les résultats récupérés après le build ?",
+    "options": [
+      "Uniquement en mémoire navigateur",
+      "Dans des sorties payload séparées à côté du HTML",
+      "Uniquement dans le stockage Nitro à l'exécution",
+      "Dans le bundle CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'extraction écrit les données à côté du balisage, donc la navigation statique peut les charger car les fichiers persistent après le build.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "```vue\n<!-- page reads useState('cart') set during SSR -->\n```\nAprès l'hydratation, la valeur du panier vient de...",
+    "options": [
+      "Cookies automatiquement",
+      "La réexécution de l'initialiseur serveur dans le navigateur",
+      "L'état sérialisé dans le payload",
+      "Toujours un nouvel appel API"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'état est sérialisé avec les données, donc le client adopte la valeur serveur car les clés useState relient les deux rendus.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/concepts/rendering",
+    "topics": [
+      "payload-extraction",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/users.vue -->\n<template><section>Users shell <NuxtPage /></section></template>\n<!-- app/pages/users/profile.vue -->\n```\nVisiter /users/profile rend...",
+    "options": [
+      "Un 404, l'imbrication nécessite une configuration",
+      "Le profil seul sans le shell",
+      "Le shell users avec le profil dans son outlet",
+      "users.vue deux fois"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les enregistrements parent et enfant s'imbriquent, donc l'enfant se rend dans l'outlet du parent car NuxtPage y héberge les enfants correspondants.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/users.vue without NuxtPage -->\n<!-- app/pages/users/profile.vue exists -->\n```\nVisiter /users/profile affiche...",
+    "options": [
+      "Toujours une page d'erreur",
+      "Le profil remplaçant automatiquement le parent",
+      "Les deux empilés par Nuxt",
+      "Le contenu du parent, l'enfant n'a pas d'outlet où se rendre"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une route enfant nécessite un outlet parent, donc sans NuxtPage elle n'a nulle part où apparaître car l'imbrication est pilotée par le template.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "```vue\n<NuxtPage :page-key=\"(route) => route.fullPath\" />\n<!-- navigating /items/1 to /items/2 -->\n```\nQue devient le composant de page ?",
+    "options": [
+      "Il se remonte frais pour le nouveau chemin complet",
+      "Il réutilise l'état setup de l'item 1",
+      "Il est pré-rendu",
+      "Le routage est désactivé"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'indexation par chemin complet fait de chaque URL une nouvelle instance, donc setup se réexécute car l'identité Vue suit la clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/[[tab]].vue -->\n```\nVisiter / (aucun segment) rend cette page avec tab...",
+    "options": [
+      "Comme la chaîne \"index\"",
+      "Undefined/absent, le segment est optionnel",
+      "Comme un 404",
+      "Comme un tableau vide toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les paramètres optionnels permettent l'absence, donc la racine correspond à cette page sans valeur tab car le segment peut être omis.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "```ts\ndefinePageMeta({ alias: ['/home', '/start'] })\n// on app/pages/index.vue\n```\nVisiter /start rend...",
+    "options": [
+      "Un 404",
+      "Une chaîne de redirections vers / bloquée par Nuxt",
+      "La page index, les URL alias partagent la route",
+      "La page d'erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les alias sont des correspondances alternatives pour un même enregistrement, donc /start rend index car le routeur le résout vers la même page.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "```\napp/pages/docs/[...slug].vue\nGET /docs/a/b/c\n```\nroute.params.slug est...",
+    "options": [
+      "Un nombre 3",
+      "Uniquement a",
+      "Uniquement c",
+      "Les segments a, b, c collectés par le catch-all"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les paramètres catch-all rassemblent le reste, donc les chemins de docs imbriqués arrivent ensemble car le wildcard couvre les segments.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/index.vue -->\n<script setup>definePageMeta({ layout: 'bare' })</script>\n```\nAucun import pour definePageMeta. Pourquoi cela compile-t-il ?",
+    "options": [
+      "C'est une macro du compilateur Nuxt transformée au build",
+      "Vue importe toutes les macros globalement",
+      "Le moteur de template le fournit",
+      "C'est une fonction CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les macros de méta de page sont des transformations du framework, donc l'appel est réécrit par Nuxt car aucun import d'exécution n'est nécessaire.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "```\nNo app/pages file matches /no-such-thing\n```\nUn visiteur reçoit...",
+    "options": [
+      "Silencieusement le contenu de la page d'accueil",
+      "Le flux/la page d'erreur 404",
+      "Un layout vide avec un statut 200 garanti",
+      "Une route générée"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les chemins sans correspondance n'ont pas d'enregistrement de page, donc la gestion d'erreurs répond car le routage n'a rien trouvé à rendre.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "error-page"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/products/[id].vue setup reads param once -->\n<!-- navigate /products/1 -> /products/2 same component -->\n```\nSans changement de page-key, setup...",
+    "options": [
+      "Est désactivé lors de la navigation cliente",
+      "Se réexécute entièrement à chaque changement de paramètre",
+      "Ne se réexécute pas, mais les paramètres de route réactifs se mettent à jour",
+      "Ne s'exécute que sur le serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vue Router réutilise l'instance pour une navigation du même enregistrement, donc des lectures uniques de setup lisent des valeurs obsolètes sauf réactivité car l'identité persiste.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "```vue\n<!-- app/pages/account.vue -->\n<template><main>Account <NuxtPage /></main></template>\n<!-- no account/ children -->\n```\nVisiter /account affiche...",
+    "options": [
+      "Rien, les pages nécessitent des enfants",
+      "Une erreur enfant 404",
+      "Le layout par défaut imbriqué deux fois",
+      "Le shell account avec un outlet vide"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une route parente correspond seule, donc son propre template se rend et l'outlet vide attend un enfant car aucun n'a été apparié.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
+    "topics": [
+      "pages"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "```vue\n<!-- app/layouts/default.vue -->\n<template><header>Nav</header><slot /><footer>Foot</footer></template>\n<!-- app/pages/about.vue, no meta -->\n```\nVisiter /about affiche...",
+    "options": [
+      "Une erreur, les layouts nécessitent des meta",
+      "Uniquement le contenu about",
+      "Uniquement le footer",
+      "L'en-tête Nav, le contenu about dans le slot, puis le footer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le layout par défaut enveloppe les pages non configurées, donc son slot héberge la page entre l'en-tête et le footer.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "components"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "```vue\n<!-- layouts/default.vue counter in setup -->\n<!-- navigate /a -> /b, both use default -->\n```\nLe compteur du layout après navigation...",
+    "options": [
+      "Persiste, l'instance du layout est réutilisée",
+      "Se réinitialise à zéro par page",
+      "Devient le titre de la page",
+      "Est stocké dans les cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les pages sœurs partagent le layout monté, donc l'état local survit car Vue ne remonte pas le même layout.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "```vue\n<NuxtLayout :key=\"route.fullPath\">\n  <NuxtPage />\n</NuxtLayout>\n```\nNaviguer de /a à /b fait quoi au layout ?",
+    "options": [
+      "Rien, les clés sont ignorées sur les layouts",
+      "Le remonte par chemin complet via la clé",
+      "Désinstalle le routeur",
+      "Passe à error.vue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Changer les clés recrée les instances, donc le setup du layout se réexécute par chemin car l'identité suit la clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "```\napp/layouts/admin-panel.vue\ndefinePageMeta({ layout: 'adminPanel' })\n```\nQuel layout enveloppe la page ?",
+    "options": [
+      "default.vue à la place",
+      "Aucun, les noms doivent correspondre exactement en minuscules",
+      "admin-panel.vue, le nom de fichier kebab se mappe en adminPanel",
+      "Une route serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La normalisation du nom de fichier convertit le kebab en camel, donc adminPanel sélectionne ce fichier car les noms de layout sont des identifiants dérivés.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "```vue\n<!-- app/error.vue has its own full markup, no NuxtLayout -->\n```\nPourquoi omettre le layout là est-il plus sûr ?",
+    "options": [
+      "Le SSR retire les layouts uniquement sur les erreurs",
+      "Les pages d'erreur ne peuvent pas utiliser de slots",
+      "Les layouts interdisent les props d'erreur",
+      "Le layout par défaut peut être le composant qui a levé l'erreur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Éviter le shell potentiellement cassé évite un échec en cascade, donc error.vue se tient seul car le layout est suspect.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "error-page"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "```vue\n<!-- checkout.vue definePageMeta({ layout: false }) -->\n<!-- layouts/default.vue exists -->\n```\nQu'est-ce qui enveloppe checkout ?",
+    "options": [
+      "Rien, layout false désactive entièrement",
+      "default.vue quand même",
+      "error.vue",
+      "app.vue comme enregistrement de layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "False ne sélectionne aucun layout, donc la page se rend nue car l'enveloppement se désactive par page.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "```vue\n<!-- layouts/bare.vue: <main><slot /></main> -->\n<!-- login.vue definePageMeta({ layout: 'bare' }) -->\n```\nLa structure de la page login est...",
+    "options": [
+      "L'en-tête par défaut plus login",
+      "L'enveloppe bare main autour du contenu login",
+      "Login sans aucune enveloppe possible",
+      "La page d'erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "La sélection d'un layout nommé remplace le shell par défaut, donc bare enveloppe la page car les meta l'ont choisi.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "```vue\n<!-- app/app.vue has no NuxtLayout, only NuxtPage -->\n<!-- layouts/default.vue exists -->\n```\nLes pages obtiennent-elles le layout par défaut ?",
+    "options": [
+      "Uniquement en production",
+      "Oui, les layouts s'appliquent automatiquement",
+      "Non, NuxtLayout doit être présent pour rendre un layout",
+      "Uniquement côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "NuxtLayout est l'outlet des layouts, donc sans lui il n'y a pas de slot pour héberger les pages car l'enveloppe manque.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "pages"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "```vue\n<!-- layouts/docs.vue fetches nav in setup -->\n<!-- two docs pages share it, client navigation -->\n```\nNombre de récupérations de nav sur la navigation ?",
+    "options": [
+      "Deux fois à chaque clic",
+      "Une fois par page toujours",
+      "Jamais, les layouts ne peuvent pas récupérer",
+      "Une fois, le layout persiste et la récupération n'est pas répétée par page"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le setup du layout persistant ne s'exécute qu'une fois, donc la navigation réutilise sa nav récupérée car l'instance reste montée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "composables"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "```vue\n<template><div><aside>Side</aside><slot /></div></template>\n<!-- page content -->\n```\nOù apparaît le contenu de la page dans ce layout ?",
+    "options": [
+      "Après l'aside, à la position du slot",
+      "Avant l'aside toujours",
+      "Dans l'élément aside",
+      "Comme une route séparée"
+    ],
+    "correctIndex": 0,
+    "explanation": "La position du slot détermine le placement, donc le contenu coule là où se trouve le slot car les layouts sont des composants enveloppes ordinaires.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/layouts",
+    "topics": [
+      "layouts",
+      "components"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "```vue\n<!-- app/components/Map.client.vue uses window.L -->\n<template><div ref=\"el\" /></template>\n```\nSur une page SSR, le sous-arbre de la carte est initialement...",
+    "options": [
+      "Absent/placeholder jusqu'au montage client, évitant window sur le serveur",
+      "Rendu entièrement sur le serveur",
+      "En erreur car les fichiers client sont interdits",
+      "Devenu du HTML statique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le suffixe client diffère le rendu au navigateur, donc le SSR ne peut pas toucher le code window car ce côté ne l'a pas.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "```vue\n<!-- app/components/Price.server.vue pure formatting -->\n```\nDans une page hydratée, ce composant...",
+    "options": [
+      "S'hydrate avec des gestionnaires de clic",
+      "Rend le HTML uniquement sur le serveur, aucune instance cliente",
+      "Exécute du code window",
+      "Nécessite le préfixe Lazy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le suffixe server marque une sortie non hydratée, donc l'interactivité est absente car le client ne l'instancie jamais.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "```ts\ncomponents: [{ path: '~/components/ui', prefix: 'Ui', pathPrefix: false }]\n// ui/Button.vue\n```\nLa balise template est...",
+    "options": [
+      "<Button /> uniquement",
+      "<UiUiButton />",
+      "<UiButton /> par préfixe explicite sans chemin de dossier",
+      "Une route /ui/Button"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un préfixe explicite plus pathPrefix false donne UiButton, donc le nom de dossier n'est pas préfixé car la configuration de nommage contrôle la dérivation.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "```vue\n<template><app-button label=\"Save\" /></template>\n<!-- app/components/AppButton.vue -->\n```\nCela se résout-il ?",
+    "options": [
+      "Cela récupère le composant en lazy",
+      "Non, les templates exigent uniquement le PascalCase",
+      "Cela devient toujours un élément HTML simple",
+      "Oui, la balise kebab-case se mappe vers le composant PascalCase"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vue résout les variantes de casse, donc l'usage kebab atteint le composant enregistré car les noms Nuxt sont normalisés.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "```vue\n<button @click=\"show = true\">Open</button>\n<LazyReportPanel v-if=\"show\" />\n```\nQuand le chunk ReportPanel est-il téléchargé ?",
+    "options": [
+      "Quand show devient true pour la première fois et qu'il se rend",
+      "Au premier chargement de page toujours",
+      "Jamais, Lazy signifie inutilisé",
+      "Pendant le pré-rendu uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les composants Lazy se chargent au premier rendu, donc le garde conditionnel diffère le téléchargement car le sous-arbre se monte à la demande.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "```vue\n<!-- components/forms/EmailField.vue and components/EmailField.vue both exist -->\n<template><EmailField /></template>\n```\nQuelle ambiguïté survient ?",
+    "options": [
+      "Les routes entrent en collision",
+      "Deux candidats pour un nom, la résolution peut avertir ou choisir par priorité",
+      "Les props fusionnent automatiquement",
+      "Le SSR duplique la balise"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des noms dérivés dupliqués entrent en conflit, donc une balise ne peut pas se lier sans ambiguïté car les deux fichiers la revendiquent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "```ts\n// nuxt.config components dirs includes ~/shared-ui global\n// shared-ui/Badge.vue used by a page with no import\n```\nPourquoi Badge se résout-il là ?",
+    "options": [
+      "Les pages importent implicitement tous les composants",
+      "Chaque dossier du repo est scanné",
+      "Le dossier configuré est scanné et enregistré",
+      "Les utilitaires serveur enregistrent les composants"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les dossiers personnalisés étendent le scan, donc Badge est connu car la configuration a dit à Nuxt où vivent les composants.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "```vue\n<!-- wrapper with <slot name=\"header\" /> -->\n<template><TimesCard><template #header>Times</template></TimesCard></template>\n```\nOù apparaît \"Times\" ?",
+    "options": [
+      "Dans le slot footer",
+      "Comme un titre de route",
+      "Uniquement en CSS",
+      "À la position du slot header de l'enveloppe"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les slots nommés acheminent le contenu parent vers les outlets, donc le balisage header atterrit à cette position car l'enfant le rend là.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "```vue\n<!-- app/components/ui/Button.vue, default pathPrefix -->\n<template><UiButton /></template>\n```\nUiButton est-il correct ?",
+    "options": [
+      "Oui, le dossier ui préfixe Button dans le nom dérivé",
+      "Non, seul Button fonctionne jamais",
+      "Il nécessite toujours un import explicite",
+      "Il devient une route serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de sous-dossiers préfixent les composants, donc ui/Button est UiButton car la dérivation concatène les segments de chemin.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "```vue\n<LazyChart v-if=\"opened\" />\n<!-- button sets opened=true -->\n```\nEffet du premier clic sur le réseau ?",
+    "options": [
+      "Chart était déjà téléchargé au chargement",
+      "Le chunk de Chart se télécharge, puis Chart se monte",
+      "Rien ne se télécharge, Lazy est SSR uniquement",
+      "Un rechargement complet de page se produit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le rendu lazy conditionnel déclenche la récupération à la demande, donc le clic paie le coût de téléchargement car le montage attendait.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/components",
+    "topics": [
+      "components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "```ts\n// app/composables/useTotals.ts\nexport function useTotals() { const t = ref(0); return { t } }\nexport function formatTotal(n) { /* ... */ }\n```\nUne page appelle formatTotal(3) sans import. Pourquoi ?",
+    "options": [
+      "Seuls les exports commençant par use s'enregistrent",
+      "Tous les exports des fichiers de composables sont auto-importés",
+      "formatTotal devient un composant",
+      "C'est un builtin Vue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le scan indexe chaque export nommé, donc les helpers auxiliaires se résolvent car l'enregistrement n'est pas limité aux noms use.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "```ts\nfunction useBad() {\n  setTimeout(() => onMounted(() => {}), 100)\n}\n```\nPourquoi enregistrer onMounted dans le timeout est-il peu fiable ?",
+    "options": [
+      "Nuxt n'a pas besoin d'instance",
+      "Les timeouts sont interdits",
+      "Le contexte de cycle de vie a disparu après que l'async a cassé la synchronicité",
+      "Les hooks tournent sur le serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hooks doivent s'enregistrer pendant setup de manière synchrone, donc un enregistrement différé manque l'instance car le contexte a pris fin.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "```ts\nconst state = reactive({ count: 0 })\nconst { count } = useCounter(state) // returns destructured count\n```\nIncrémenter state.count ne met pas à jour le count déstructuré car...",
+    "options": [
+      "Les compteurs sont un état serveur",
+      "Les objets réactifs se figent",
+      "Vue interdit la déstructuration",
+      "La déstructuration simple copie la valeur primitive"
+    ],
+    "correctIndex": 3,
+    "explanation": "Déstructurer un objet réactif prend une valeur instantanée, donc une mutation ultérieure est invisible car la liaison est détachée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "```ts\nconst { total } = useCart() // useCart returns { total: ref } via toRefs-safe object\n```\nLe template affiche un total obsolète après l'ajout d'un article. Cause probable ?",
+    "options": [
+      "Le ref a été déstructuré perdant son lien réactif dans le script",
+      "L'état du panier se réinitialise par rendu",
+      "Les templates ne peuvent pas lire les refs",
+      "Le SSR a sérialisé un ancien payload"
+    ],
+    "correctIndex": 0,
+    "explanation": "Perdre l'objet ref casse le suivi, donc l'affichage se fige car les mises à jour ciblent un autre objet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "state-management"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "```ts\nasync function load() {\n  await someDelay()\n  return useFetch('/api/x') // after await, in an event handler\n}\n```\nPourquoi le contexte Nuxt peut-il être indisponible ici ?",
+    "options": [
+      "useFetch est client-only",
+      "Le contexte d'instance Nuxt ne survit pas aux frontières async arbitraires",
+      "Les handlers ne peuvent pas récupérer",
+      "Les awaits effacent les refs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contexte est local-async pendant setup, donc les appels après des awaits peuvent le perdre car l'instance n'est pas transmise implicitement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "```ts\n// app/utils/useTheme.ts not registered in imports.dirs\nconst t = useTheme()\n```\nQue se passe-t-il sans enregistrement ?",
+    "options": [
+      "Il devient un composant",
+      "Les utils sont toujours auto-importés",
+      "useTheme est undefined tant que le dossier n'est pas scanné ou importé",
+      "NuxtPage le fournit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seuls les dossiers scannés enregistrent, donc les utils hors d'eux sont invisibles car l'auto-import est piloté par l'emplacement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "```ts\n// composable caches last user in module variable\nlet cachedUser = null\n```\nDeux requêtes SSR sur un même serveur peuvent...",
+    "options": [
+      "Désactiver setup",
+      "S'isoler par requête automatiquement",
+      "Toujours se sérialiser en sécurité",
+      "Voir l'utilisateur mis en cache de l'autre, fuites entre requêtes"
+    ],
+    "correctIndex": 3,
+    "explanation": "La portée module est globale au processus sur le serveur, donc les requêtes concurrentes la partagent car l'isolation nécessite un état par requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "use-state",
+      "security"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "```ts\nconst url = useRequestURL()\n// SSR page builds canonical link\n```\nPourquoi est-ce meilleur que location.origin ici ?",
+    "options": [
+      "Le SSR n'a pas de location, mais l'URL de requête est disponible",
+      "location fonctionne sur les serveurs",
+      "Les URL sont des cookies",
+      "Le SSR interdit les chaînes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le rendu serveur n'a pas de globaux navigateur, donc l'objet requête fournit l'origine car Nuxt l'expose explicitement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst { data } = await useFetch('/api/report')\n</script>\n```\nUn await au niveau supérieur dans setup en SSR signifie que le premier HTML...",
+    "options": [
+      "Affiche instantanément le fallback sans données",
+      "Attend le rapport pour que le contenu soit dans la réponse initiale",
+      "Ignore la récupération sur le serveur",
+      "Ne se rend qu'après un clic"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un setup attendu suspend le rendu, donc le SSR se termine après l'arrivée des données car le composant ne peut pas finir sans elles.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "ssr",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "```ts\nexport function useWindowWidth() {\n  const w = ref(0)\n  if (import.meta.client) { onMounted(() => w.value = window.innerWidth) }\n  return w\n}\n```\nLe premier affichage SSR montre une largeur...",
+    "options": [
+      "Une page d'erreur",
+      "La largeur réelle depuis le serveur",
+      "0, puis mise à jour après le montage client",
+      "Le viewport du moniteur du serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'affectation client-only attend le montage, donc le rendu initial utilise la valeur par défaut car le serveur n'a pas de window.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/composables",
+    "topics": [
+      "composables",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "```ts\n// app/plugins/analytics.ts (universal)\nconsole.log('analytics ready')\n```\nUn premier chargement SSR journalise combien de fois ?",
+    "options": [
+      "Une fois uniquement sur le serveur",
+      "Une fois uniquement dans le navigateur",
+      "Deux fois : exécution du plugin serveur, puis du plugin client",
+      "Jamais, les plugins universels sont ignorés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les plugins universels s'exécutent dans les deux instances de l'app, donc les logs se dupliquent à travers la frontière car serveur et client amorcent chacun les plugins.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtPlugin({\n  name: 'theme', parallel: true,\n  async setup() { /* fetch remote theme */ }\n})\n// page reads $theme in setup\n```\nAvec parallel et une récupération distante attendue, qu'est-ce qui peut retarder le montage ?",
+    "options": [
+      "Le serveur réessaie automatiquement",
+      "Rien, parallel ignore setup",
+      "Seul le CSS retarde le montage",
+      "Le setup de page attend la chaîne de promesses du plugin async"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parallel autorise la concurrence mais le montage attend toujours l'achèvement, donc une récupération lente peut bloquer les pages car les plugins se terminent avant le rendu.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "performance"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtPlugin({\n  name: 'reports', dependsOn: ['auth']\n})\n```\nQuel ordonnancement est garanti ?",
+    "options": [
+      "Le plugin nommé auth se termine avant l'exécution de reports",
+      "Reports s'exécute en premier alphabétiquement",
+      "Les deux s'exécutent toujours en parallèle",
+      "Auth est chargé dans le navigateur"
+    ],
+    "correctIndex": 0,
+    "explanation": "dependsOn sérialise les prédécesseurs nommés, donc reports peut utiliser les provides de auth car l'achèvement des dépendances est appliqué.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "```ts\nconst nuxtApp = useNuxtApp()\nnuxtApp.hook('app:mounted', () => trackReady())\n```\nQuand trackReady se déclenche-t-il ?",
+    "options": [
+      "Pendant la compilation CSS",
+      "Après le montage de l'app cliente",
+      "À chaque requête serveur uniquement",
+      "Au moment du build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hooks de cycle de vie diffusent les événements de montage, donc le callback s'exécute à cette étape car le bus de hooks l'émet.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "```ts\n// plugin A provides { $mode: 'a' }\n// plugin B (later) provides { $mode: 'b' }\n```\nLes composants lisant $mode voient...",
+    "options": [
+      "Un tableau [a, b]",
+      "a, le premier gagne toujours",
+      "b, le provide ultérieur écrase la même clé",
+      "Une erreur car les doublons sont toujours fatals"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les provides fusionnent sur une même instance, donc l'affectation ultérieure remplace la clé car les propriétés sont écrasées dans l'ordre.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "```ts\n// app/plugins/broken.ts throws in setup\n// SSR request arrives\n```\nRésultat attendu ?",
+    "options": [
+      "Le client rend avec une page d'avertissement",
+      "La page se rend en ignorant les plugins",
+      "Seul ce plugin est réessayé silencieusement indéfiniment",
+      "La requête échoue au lieu de rendre la page"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'échec d'un plugin avorte la création de l'app, donc le rendu ne peut pas procéder car setup précède tout montage de page.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "```ts\n// server-only values set in universal plugin on server: secretToken\n// client logs $secretToken\n```\nQue détient par défaut l'instance plugin cliente ?",
+    "options": [
+      "Sa propre valeur exécutée côté client, et non le secret de l'instance serveur",
+      "La référence d'objet serveur identique",
+      "Une copie sérialisée automatiquement",
+      "La mémoire du serveur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des instances séparées ne partagent aucune mémoire, donc les plugins clients réexécutent setup car seule la sérialisation franchit la frontière.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtPlugin({\n  name: 'late', enforce: 'post',\n  setup(nuxtApp) { return { provide: { late: nuxtApp.$early + 1 } } }\n})\n```\nPourquoi enforce post aide-t-il ici ?",
+    "options": [
+      "Il rend le plugin client-only",
+      "Il garantit que les plugins antérieurs ont d'abord fourni $early",
+      "Il pré-rend late",
+      "Il désactive le mode parallèle"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'ordonnancement post s'exécute après les plugins par défaut, donc les dépendances existent car les provides antérieurs sont arrivés.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "```ts\n// 10. reports.ts with dependsOn none, parallel: true\n// startup on slow network\n```\nQuel est le bénéfice de démarrage par rapport aux awaits séquentiels ?",
+    "options": [
+      "Les appels réseau deviennent locaux",
+      "Les plugins sont entièrement ignorés",
+      "Les plugins indépendants se chevauchent au lieu d'attendre en série",
+      "Le montage n'attend jamais les plugins"
+    ],
+    "correctIndex": 2,
+    "explanation": "La concurrence chevauche les attentes, donc le démarrage total rétrécit car les promesses indépendantes progressent ensemble.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "performance"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "```ts\nreturn { provide: { greet: () => 'hi' } }\n// template {{ $greet() }} in a page\n```\nComment greet est-il accédé dans les templates ?",
+    "options": [
+      "Via le CSS",
+      "Comme un paramètre de requête de route",
+      "En important le fichier plugin dans le template",
+      "Comme propriété d'app $greet, fournie par le plugin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les provides s'attachent à l'instance de l'app, donc les templates les atteignent comme des propriétés car Vue expose les provides de l'app.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/plugins",
+    "topics": [
+      "plugins",
+      "components"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "```ts\n// modules/chart/index.ts\nsetup() { addImports({ name: 'useChartTheme', from: resolve('./runtime/composables/useChartTheme') }) }\n```\nAprès activation, les pages peuvent...",
+    "options": [
+      "Ignorer nuxt.config",
+      "Router vers /useChartTheme",
+      "Charger uniquement le CSS du graphique",
+      "Appeler useChartTheme() sans import"
+    ],
+    "correctIndex": 3,
+    "explanation": "addImports enregistre le helper globalement, donc les pages le résolvent car le module a enseigné son emplacement au scanner.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "auto-imports"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "```ts\nsetups: { /* module defaults */ }\n// nuxt.config sets myModule: { color: 'navy' }, default color red\n```\nQuelle option de couleur gagne dans le module ?",
+    "options": [
+      "navy, la configuration du projet surcharge les défauts",
+      "red toujours",
+      "Les deux concaténées",
+      "undefined, les défauts bloquent la configuration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les options utilisateur se superposent aux défauts, donc les valeurs du projet gagnent car la fusion de configuration favorise le projet qui l'applique.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "```ts\n// module runtime/components/Chart.vue\nsetup() { addComponentsDir({ path: resolve('./runtime/components'), prefix: 'Ui' }) }\n```\nL'usage dans le template est...",
+    "options": [
+      "<Chart> uniquement, le préfixe est ignoré",
+      "<UiChart /> par le préfixe configuré",
+      "La route /runtime/components/Chart",
+      "Un import serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'enregistrement du dossier de composants applique le préfixe, donc les balises se résolvent par nom dérivé car le module a exposé son dossier.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "components"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "```ts\nconst resolver = createResolver(import.meta.url)\naddPlugin(resolver.resolve('./runtime/plugin'))\n```\nPourquoi resolver.resolve ici ?",
+    "options": [
+      "Il crée une route",
+      "Il résout une URL à l'exécution",
+      "Il trouve le plugin par rapport à ce fichier module",
+      "Il hache le plugin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les modules sont relocalisés par les projets, donc la résolution relative ancre les chemins au module car des suppositions absolues casseraient.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "```ts\n// nuxt.config modules array no longer lists 'my-module'\n```\nAprès redémarrage, son $helper fourni devient...",
+    "options": [
+      "CSS uniquement",
+      "Toujours disponible depuis le cache",
+      "Une route de page",
+      "Indisponible, le module n'est pas chargé"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'enregistrement a lieu au démarrage depuis la liste des modules, donc le retirer supprime les provides car rien ne les enregistre.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "```ts\nmeta: { name: 'legacy-ui', compatibility: { nuxt: '^3.0.0' } }\n// project on Nuxt 4\n```\nQue peut signaler Nuxt ?",
+    "options": [
+      "Un avertissement de compatibilité pour la version majeure non prise en charge",
+      "Une rétrogradation automatique de Nuxt",
+      "Un support garanti et silencieux",
+      "La suppression des fichiers du module"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les plages déclarées permettent à Nuxt d'avertir, donc le décalage est visible car le support ne peut pas être supposé entre versions majeures.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "```ts\n// module setup logs nuxt.options.app.baseURL\n// project sets app.baseURL '/portal/'\n```\nLe baseURL journalisé est...",
+    "options": [
+      "La chaîne vide par défaut du module",
+      "/portal/, la configuration est résolue avant le setup du module",
+      "Généré par le navigateur",
+      "Une variable CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les modules lisent les options fusionnées, donc la configuration du projet est visible car la résolution précède setup.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "```ts\naddTemplate({ filename: 'chart-theme.mjs', getContents: () => 'export default \"navy\"' })\n```\nOù vit le fichier généré ?",
+    "options": [
+      "Dans app/pages/",
+      "Dans public/",
+      "Dans la sortie générée .nuxt importée par le code d'exécution",
+      "Dans la source de node_modules"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les templates génèrent des artefacts de build, donc ils atterrissent dans .nuxt car la génération est une sortie d'étape de build.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "```ts\n// layer provides app/components/Card.vue\n// module flag disables layer components via config attempt\n```\nRelation exacte : layers et modules diffèrent car...",
+    "options": [
+      "Les layers ne tournent qu'à l'exécution",
+      "Les layers sont des plugins",
+      "Les modules sont des dossiers de pages",
+      "Les layers fournissent des fichiers de projet, les modules étendent le build par programmation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les layers sont une composition de projets, les modules des extensions de code, donc leurs mécanismes diffèrent car l'un fusionne des fichiers et l'autre exécute une logique de setup.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "```ts\n// module ships runtime/plugin.ts providing $toast\nsetup() { addPlugin(resolve('./runtime/plugin')) }\n```\nActiver le module dans la configuration donne aux pages...",
+    "options": [
+      "$toast via useNuxtApp, depuis le plugin d'exécution expédié",
+      "Une route /toast",
+      "Uniquement le CSS toast sans comportement",
+      "Rien tant qu'il n'est pas copié dans app/plugins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les plugins d'exécution enregistrés fournissent des services, donc activer le module les active car setup a expédié l'enregistrement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/modules",
+    "topics": [
+      "modules",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "```ts\ndefinePageMeta({ middleware: ['track', 'auth', 'feature'] })\n```\nL'ordre de navigation est...",
+    "options": [
+      "track, puis auth, puis feature",
+      "feature, auth, track",
+      "Parallèle, l'ordre est ignoré",
+      "Alphabétique : auth, feature, track"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les tableaux de middleware s'exécutent dans l'ordre listé, donc les gardes tournent séquentiellement car le routeur attend chacun à tour de rôle.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtRouteMiddleware((to) => {\n  if (to.path === '/login') return\n  if (!loggedIn.value) return navigateTo('/login?redirect=' + encodeURIComponent(to.fullPath))\n})\n```\nUne visite non authentifiée sur /login...",
+    "options": [
+      "Boucle indéfiniment",
+      "Procède, le retour anticipé exempte la page login",
+      "Affiche la page d'erreur",
+      "Redirige vers /register"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une exemption explicite brise la boucle, donc login est accessible car le garde retourne avant de rediriger vers sa propre cible.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtRouteMiddleware(() => abortNavigation())\n```\nUn utilisateur clique un lien gardé ainsi. Résultat ?",
+    "options": [
+      "Un rechargement complet se produit",
+      "Il atterrit sur une page vide",
+      "Il reste sur la page courante, la navigation est annulée",
+      "La page d'erreur s'affiche"
+    ],
+    "correctIndex": 2,
+    "explanation": "abortNavigation annule la transition, donc le routeur reste car le garde a opposé un veto au mouvement.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "```ts\nexport default defineNuxtRouteMiddleware(async (to) => {\n  await checkAccess(to.params.id)\n})\n```\nPendant que checkAccess est en attente, la navigation...",
+    "options": [
+      "Recharge le document",
+      "Se termine immédiatement et jette le résultat",
+      "Affiche la page cible puis recule",
+      "Attend, la page ne bascule pas encore"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le middleware async est attendu par le routeur, donc la transition fait pause car les gardes doivent se terminer avant la validation.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "```ts\ndefinePageMeta({ middleware: [function () { /* inline guard */ }] })\n```\nDe quel type de middleware s'agit-il ?",
+    "options": [
+      "Un middleware inline anonyme défini dans les meta de page",
+      "Un fichier de middleware serveur",
+      "Un hook de plugin",
+      "Un layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les fonctions sont des entrées autorisées dans les meta, donc les gardes locaux à la page fonctionnent inline car aucun fichier nommé n'est requis.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "pages"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "```ts\n// global middleware checks to.meta.requiresPlan\n// pricing page sets requiresPlan true, plan missing\n```\nNaviguer vers pricing...",
+    "options": [
+      "Rend pricing indépendamment des meta",
+      "Redirige/bloque selon la logique du garde pour un plan manquant",
+      "Pré-rend pricing",
+      "Ignore entièrement les meta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les flags meta pilotent les décisions du garde, donc le contrôle de plan se déclenche car la page a déclaré cette exigence.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "pages"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "```ts\nreturn navigateTo('/login', { replace: true })\n// in auth middleware for /account\n```\nAprès un login réussi, l'utilisateur appuie sur Retour. Effet sur l'historique ?",
+    "options": [
+      "L'historique est entièrement effacé",
+      "Retour ramène toujours à l'entrée bloquée /account",
+      "La tentative /account a été remplacée, Retour ne revisite pas l'entrée bloquée de la même façon",
+      "Replace désactive le bouton Retour"
+    ],
+    "correctIndex": 2,
+    "explanation": "Replace échange l'entrée d'historique, donc la tentative échouée n'est pas empilée car la redirection a remplacé au lieu de pousser.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "```ts\nconst next = sanitizeRedirect(route.query.redirect)\nreturn navigateTo(next || '/dashboard')\n```\nPourquoi assainir ici ?",
+    "options": [
+      "Pour mettre la cible en cache",
+      "Pour accélérer le login",
+      "Pour typer la requête",
+      "Pour rejeter les URL externes fournies par des attaquants"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les redirections ouvertes pêchent les utilisateurs hors site, donc une liste d'autorisation locale compte car les valeurs de requête sont contrôlées par les attaquants.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "security"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "```ts\n// route middleware reads useCookie('session') on first SSR load of /dashboard\n```\nQuand le garde s'exécute-t-il ?",
+    "options": [
+      "Sur le serveur pour la requête initiale, et à nouveau lors des navigations clientes",
+      "Uniquement après des clics d'hydratation",
+      "Uniquement dans les builds de production",
+      "Dans les handlers Nitro uniquement"
+    ],
+    "correctIndex": 0,
+    "explanation": "La résolution initiale de route tourne côté serveur, donc les gardes s'y exécutent car le SSR valide aussi la première navigation.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "```ts\n// api route /api/orders exists, route middleware named auth\nexport default defineNuxtRouteMiddleware(/* ... */)\n```\nCe garde s'exécute-t-il pour des appels $fetch('/api/orders') directs ?",
+    "options": [
+      "Oui, toutes les requêtes serveur",
+      "Non, le middleware de route garde la navigation de pages et non les requêtes API",
+      "Uniquement pour les appels POST",
+      "Il remplace le handler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le middleware de route vit dans la couche du routeur, donc les récupérations API le contournent car seuls les handlers Nitro y répondent.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
+    "topics": [
+      "middleware",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "```ts\nconst { data, error, refresh } = await useFetch('/api/report')\nif (error.value) { /* show inline retry panel with refresh() */ }\n```\nPourquoi une gestion inline est-elle appropriée ici ?",
+    "options": [
+      "Toutes les erreurs doivent être fatales",
+      "Le shell de page s'est chargé, seule cette récupération a échoué et peut réessayer",
+      "Les 404 n'ont besoin d'aucune UI",
+      "Refresh répare automatiquement les serveurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les erreurs de données récupérables gardent le cadre, donc une UI de réessai locale convient car l'échec est limité à une requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "```ts\nthrow createError({ statusCode: 410, statusMessage: 'Gone', fatal: true })\n```\nDans un setup de page pendant le SSR, le visiteur voit...",
+    "options": [
+      "Uniquement un outlet vide",
+      "La page normale avec un toast",
+      "La page d'erreur avec la sémantique 410 Gone",
+      "Toujours une redirection vers l'accueil"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les erreurs fatales remplacent le rendu de l'app, donc la page d'erreur répond car la récupération locale a été déclinée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "```vue\n<!-- error.vue button @click clearError() with no options -->\n```\nAprès qu'une erreur fatale a été effacée ainsi, qu'est-ce qui se rend ?",
+    "options": [
+      "Uniquement du CSS",
+      "Un redémarrage du serveur",
+      "La même erreur indéfiniment par définition",
+      "L'app à nouveau à la route résolue une fois la cause corrigée/évitée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Effacer libère l'état d'erreur, donc Nuxt re-rend car la frontière ne retient plus l'échec.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "error-page"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "```ts\nthrow createError({ statusCode: 422, statusMessage: 'Invalid seats', data: { field: 'seats' } })\n```\nError.vue peut lire data.field pour...",
+    "options": [
+      "Mettre en évidence spécifiquement le problème du champ seats",
+      "Soumettre automatiquement le formulaire",
+      "Supprimer la réservation",
+      "Mettre la réponse en cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les données structurées voyagent jusqu'à la page d'erreur, donc l'UI peut être spécifique car le payload décrit le champ en échec.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "```ts\n// server handler: try DB catch (e) { console.error(e); throw createError({ statusCode: 500, statusMessage: 'Timetables unavailable' }) }\n```\nLe client reçoit...",
+    "options": [
+      "La trace de pile brute de la base de données",
+      "500 avec le message générique, les détails uniquement dans les logs serveur",
+      "200 avec des données vides",
+      "Une redirection vers /error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les handlers traduisent les échecs, donc les clients reçoivent un message sûr car les internes ont été journalisés et non divulgués.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "api-handlers",
+      "security"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "```ts\nconst { error } = await useFetch('/api/account')\nif (error.value?.statusCode === 401) navigateTo('/login')\n```\nUne session expirée donne...",
+    "options": [
+      "Une page 200 en cache",
+      "Un balisage de compte vide",
+      "Une redirection vers login plutôt qu'une UI privée cassée",
+      "Des données de compte pré-rendues"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le statut d'authentification pilote la navigation, donc le garde sort car la page ne peut pas tenir sa promesse sans authentification.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "```ts\ntry { await $fetch('/api/ferries/missing') } catch (e) { log(e.statusCode, e.statusMessage) }\n// handler threw 404 No such ferry\n```\nQu'est-ce qui est journalisé ?",
+    "options": [
+      "Rien, $fetch avale les erreurs",
+      "200 et OK",
+      "Uniquement l'URL",
+      "404 et No such ferry depuis l'objet erreur client"
+    ],
+    "correctIndex": 3,
+    "explanation": "$fetch rejette avec des erreurs porteuses de statut, donc le code catch les lit car l'erreur cliente reflète la réponse.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "```ts\nshowError({ statusCode: 403, statusMessage: 'Forbidden' })\n```\nAppelé dans une page quand un contrôle de rôle échoue, le résultat est...",
+    "options": [
+      "La page d'erreur complète pour 403",
+      "Uniquement un toast inline",
+      "Une navigation silencieuse",
+      "Une page pré-rendue"
+    ],
+    "correctIndex": 0,
+    "explanation": "showError escalade vers le flux d'erreur, donc l'accès interdit reçoit une page dédiée car la route ne peut pas procéder.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "```vue\n<!-- layout throws fatal error while rendering a page -->\n```\nOù l'utilisateur termine-t-il ?",
+    "options": [
+      "La même page avec une bannière",
+      "error.vue, contournant le shell du layout cassé",
+      "La page par défaut /",
+      "Un document vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les échecs fatals de layout ne peuvent pas se rendre à l'intérieur d'eux-mêmes, donc la page d'erreur autonome répond car le shell est la victime.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "error-page",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "```ts\n// plugin registers nuxtApp.hook('app:error', handler) logging failures\n```\nQuand handler se déclenche-t-il ?",
+    "options": [
+      "Uniquement au moment du build",
+      "À chaque clic",
+      "Quand des erreurs au niveau app surviennent sur les pages",
+      "Dans le CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le hook d'erreur diffuse les échecs, donc une journalisation centralisée les observe car l'app émet l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "```vue\n<!-- app/error.vue -->\n<script setup>const err = useError()</script>\n<template><h1>{{ err.statusCode }} {{ err.statusMessage }}</h1></template>\n```\nUn 404 fatal a été levé. Le titre affiche...",
+    "options": [
+      "Toujours le chemin de route",
+      "Uniquement un titre de crash générique",
+      "404 plus son message de statut",
+      "Rien, useError échoue dans error.vue"
+    ],
+    "correctIndex": 2,
+    "explanation": "useError expose l'erreur active, donc les champs de statut se rendent car la frontière les a passés dans la page.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "```vue\n<template>\n  <p v-if=\"error.statusCode === 404\">That crossing does not exist.</p>\n  <p v-else>Something went wrong.</p>\n</template>\n```\nUne erreur fatale 500 rend...",
+    "options": [
+      "Le composant qui a levé l'erreur",
+      "Le texte 404 de crossing",
+      "Une page vide",
+      "Le texte générique something-went-wrong"
+    ],
+    "correctIndex": 3,
+    "explanation": "Brancher sur statusCode sépare les causes, donc 500 tombe dans le else car seul 404 correspond à la première condition.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "```vue\n<button @click=\"clearError({ redirect: '/' })\">Home</button>\n```\nAprès une erreur fatale, cliquer...",
+    "options": [
+      "Efface l'état d'erreur et navigue vers l'accueil",
+      "Journalise uniquement le clic",
+      "Recharge nécessairement depuis le serveur",
+      "Supprime la page d'erreur"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'appel combiné réinitialise et route, donc la récupération est une action unique car clearError accepte une cible de redirection.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "```vue\n<NuxtLink to=\"/\">Home</NuxtLink>\n<!-- inside error.vue after fatal error, no clearError -->\n```\nPourquoi l'utilisateur peut-il rester bloqué ?",
+    "options": [
+      "Les liens ne fonctionnent jamais dans les pages d'erreur",
+      "L'état d'erreur fatale persiste tant que clearError ne s'exécute pas",
+      "La route d'accueil est manquante",
+      "Le SSR bloque les liens"
+    ],
+    "correctIndex": 1,
+    "explanation": "La frontière tient tant qu'elle n'est pas effacée, donc une navigation simple ne la libère pas car l'état d'erreur est séparé du routage.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "```vue\n<script setup>\ndefineProps({ error: { type: Object, required: true } })\n</script>\n<template><p>{{ error.statusMessage }}</p></template>\n```\nLa prop error ici est...",
+    "options": [
+      "Le corps de la requête",
+      "Un objet de route",
+      "L'erreur levée que Nuxt passe au composant d'erreur racine",
+      "Une variable CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nuxt fournit l'échec comme une prop, donc le rendu la lit car le contrat de la frontière définit cette entrée.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "```ts\nthrow createError({ statusCode: 404, data: { path: '/ferries/9' } })\n```\nError.vue affiche data.path pour montrer...",
+    "options": [
+      "Des classes CSS",
+      "Le système de fichiers du serveur",
+      "Des mots de passe utilisateur",
+      "Quel chemin demandé était introuvable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les données personnalisées voyagent avec l'erreur, donc le contexte peut se rendre car le payload fait partie de l'objet levé.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "```vue\n<!-- app/error.vue renders header/footer itself, no NuxtLayout -->\n```\nPourquoi est-ce juste pour un crash causé par un layout ?",
+    "options": [
+      "Le layout cassé est entièrement contourné",
+      "Les layouts sont interdits par la loi",
+      "Les pages d'erreur n'ont besoin que de titres",
+      "Les slots ne peuvent pas rendre de texte"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un balisage autonome évite le shell en échec, donc la page d'erreur peut se rendre car elle ne suppose rien des layouts.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "```ts\n// no app/error.vue in the project, fatal 500 in dev\n```\nQue voit le développeur ?",
+    "options": [
+      "Un onglet navigateur vide",
+      "La page d'erreur par défaut Nuxt avec des détails",
+      "La page d'accueil avec un toast",
+      "Uniquement un corps JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le rendu d'erreur intégré est expédié par défaut, donc les échecs s'affichent toujours car Nuxt fournit une racine de secours.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "```ts\n// $fetch('/api/missing') throws 404 JSON from a handler\n```\nApp/error.vue se rend-il pour ce catch ?",
+    "options": [
+      "Uniquement si fatal est défini dans $fetch",
+      "Oui, une page d'erreur HTML remplace le catch",
+      "Non, l'erreur API est gérée en code ; error.vue sert aux échecs de rendu de l'app",
+      "Via le layout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les erreurs API remontent comme des promesses rejetées, donc error.vue n'est pas impliqué car aucun rendu Vue n'a échoué.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "```vue\n<template v-if=\"error.statusCode === 500\">\n  <p>Reference shown to support: {{ error.data?.ref }}</p>\n</template>\n```\nPourquoi inclure une référence de support ?",
+    "options": [
+      "Pour pré-rendre la page",
+      "Pour exposer des traces de pile",
+      "Pour définir des cookies",
+      "Les utilisateurs peuvent citer un id traçable sans voir les internes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une référence sûre aide le support, donc le détail est partagé comme un id car les internes bruts restent côté serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/directory-structure/app/error",
+    "topics": [
+      "error-page",
+      "security"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "```\napp/pages/users/[userId]/posts/[postId].vue\nGET /users/7/posts/9\n```\nroute.params contient...",
+    "options": [
+      "Uniquement postId",
+      "Un paramètre combiné \"7/9\"",
+      "Les nombres 7 et 9",
+      "userId \"7\" et postId \"9\" comme chaînes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Chaque segment lie son propre nom, donc les identifiants imbriqués arrivent séparément car les crochets définissent les captures.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "```vue\n<script setup>\nconst route = useRoute()\nconst item = ref(null)\nwatch(() => route.params.id, loadItem, { immediate: true })\n</script>\n```\nNaviguer de /items/1 à /items/2...",
+    "options": [
+      "Le watcher récupère l'item 2 dans le composant réutilisé",
+      "Setup se réexécute automatiquement depuis le début",
+      "Rien ne change, les params se figent",
+      "Un rechargement complet est forcé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les instances réutilisées nécessitent une surveillance réactive des paramètres, donc le watcher recharge car setup ne s'est exécuté qu'une fois.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "composables"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "```ts\nconst slug = useRoute().params.slug\nconst path = Array.isArray(slug) ? slug.join('/') : slug\n```\nPour /docs/guide/install avec [...slug], path est...",
+    "options": [
+      "guide uniquement",
+      "guide/install",
+      "install uniquement",
+      "Une erreur, les slugs sont des nombres"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le catch-all collecte les segments, donc joindre reconstruit le chemin imbriqué car le tableau préserve l'ordre.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "```\napp/pages/shop/[[category]].vue\nGET /shop\n```\nroute.params.category est...",
+    "options": [
+      "Toujours une chaîne vide",
+      "\"shop\"",
+      "undefined, segment optionnel absent",
+      "Un déclencheur 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les segments optionnels peuvent être omis, donc la route de base correspond sans valeur car l'absence est autorisée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "```ts\n// pages menu.vue static and [name].vue dynamic\nGET /menu\n```\nQuelle page se rend ?",
+    "options": [
+      "La page d'erreur",
+      "[name].vue avec name menu toujours",
+      "Les deux imbriquées",
+      "menu.vue, le segment statique exact gagne"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les frères statiques sont plus spécifiques, donc ils correspondent en premier car le routage classe les segments exacts plus haut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "```ts\nconst name = useRoute().name\n// from app/pages/users/[id].vue\n```\nLe nom généré typique est...",
+    "options": [
+      "users-id",
+      "index",
+      "users/[id]",
+      "Le hash du fichier composant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms de route dérivent du chemin de fichier, donc les segments deviennent le nom car Nuxt génère les enregistrements de manière prévisible.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "```ts\nconst code = useRoute().params.code // /ferries/007\n```\nUtilisé comme code d'affichage avant conversion, code vaut...",
+    "options": [
+      "7",
+      "\"007\" avec les zéros de tête intacts",
+      "undefined",
+      "007 comme littéral nombre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les params sont des chaînes, donc le formatage survit jusqu'à une conversion délibérée car le parsing est le choix du développeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "```ts\nif (!/^\\d+$/.test(String(route.params.id))) throw createError({ statusCode: 404 })\n```\nPour /items/abc, ce garde...",
+    "options": [
+      "Redirige vers l'accueil",
+      "Interroge quand même la base de données avec abc",
+      "Produit un 404 propre avant toute recherche",
+      "Pré-rend les items"
+    ],
+    "correctIndex": 2,
+    "explanation": "Valider la forme rejette tôt le non-sens, donc l'erreur est intentionnelle car les segments non fiables nécessitent des contrôles.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "validation"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "```ts\nconst route = useRoute()\n// at /items/5?tab=crew#top\n```\nroute.fullPath est...",
+    "options": [
+      "Uniquement le hash",
+      "/items/5 uniquement",
+      "Le motif items-[id]",
+      "/items/5?tab=crew#top"
+    ],
+    "correctIndex": 3,
+    "explanation": "fullPath est l'URL concrète visitée, donc la requête et le hash sont inclus car il enregistre l'emplacement tel quel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "```\napp/pages/blog/[slug].vue\nNuxtLink built with { name: 'blog-slug', params: { slug: 'hello' } }\n```\nLe href résultant est...",
+    "options": [
+      "/blog/hello depuis la route nommée",
+      "/blog-slug/hello",
+      "Uniquement une chaîne de requête",
+      "Une erreur, les noms ne peuvent pas prendre de params"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les routes nommées acceptent des params, donc le lien construit le chemin concret car le motif de l'enregistrement remplit le segment.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/routing",
+    "topics": [
+      "dynamic-routes",
+      "pages"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "```ts\nconst { data, status } = await useAsyncData('report', () => $fetch('/api/report'))\n```\nAprès un succès, status.value vaut...",
+    "options": [
+      "\"success\"",
+      "\"pending\"",
+      "\"idle\"",
+      "\"error\""
+    ],
+    "correctIndex": 0,
+    "explanation": "L'achèvement définit success, donc le statut se stabilise car le cycle de vie a atteint son état terminal favorable.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "```ts\nconst { data } = useAsyncData('menu', () => $fetch('/api/menu'), { default: () => [] })\n```\nAvant la résolution, data.value vaut...",
+    "options": [
+      "null toujours",
+      "[] depuis l'option default",
+      "La réponse API devinée",
+      "undefined, les défauts sont ignorés"
+    ],
+    "correctIndex": 1,
+    "explanation": "default amorce le ref, donc les templates peuvent itérer en sécurité car une valeur initiale existe avant l'achèvement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "```ts\nconst id = ref(1)\nconst { data } = useAsyncData('item', () => $fetch(`/api/items/${id.value}`), { watch: [id] })\nid.value = 2\n```\nChanger id déclenche...",
+    "options": [
+      "Un changement de route",
+      "Rien, watch est décoratif",
+      "Une re-récupération pour l'item 2",
+      "Un redémarrage du serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les sources watch déclarées réexécutent le handler, donc de nouveaux paramètres récupèrent des données fraîches car les dépendances sont suivies explicitement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "```ts\nconst { data, execute } = useAsyncData('search', () => $fetch('/api/search'), { immediate: false })\n```\nStatut avant l'appel à execute() ?",
+    "options": [
+      "pending indéfiniment",
+      "success avec des données vides",
+      "error",
+      "idle, rien ne s'est exécuté"
+    ],
+    "correctIndex": 3,
+    "explanation": "immediate false laisse la récupération non démarrée, donc le statut reste idle car aucune exécution n'a été demandée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "```ts\n// key computed from route param: `item-${route.params.id}`\n// navigate /items/1 -> /items/2\n```\nPourquoi la nouvelle clé compte-t-elle ?",
+    "options": [
+      "Une entrée de cache séparée se charge pour l'item 2",
+      "Les clés forcent des rechargements du document",
+      "Les anciennes données sont écrasées globalement",
+      "Le SSR est désactivé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les clés dérivées des paramètres partitionnent le cache, donc chaque item réutilise sa propre entrée car l'adressage suit la clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "caching"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useAsyncData('lazy-feed', () => $fetch('/api/feed'), { lazy: true })\n```\nLors d'une navigation cliente, la validation de route...",
+    "options": [
+      "Attend chaque octet indépendamment",
+      "N'attend pas la fin du feed",
+      "Échoue sans données",
+      "Est pré-rendue"
+    ],
+    "correctIndex": 1,
+    "explanation": "La récupération lazy débloque la navigation, donc les shells apparaissent d'abord car la résolution continue en arrière-plan.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "performance"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "```ts\n// handler returns { users: [{name:'Ada'}] }\n// transform: (r) => r.users.map(u => u.name)\n```\ndata.value après résolution vaut...",
+    "options": [
+      "undefined, transform jette les données",
+      "{ users: [...] } inchangé",
+      "[\"Ada\"]",
+      "Une chaîne \"Ada\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Transform remplace les données stockées, donc les consommateurs reçoivent le tableau mappé car le stockage détient la sortie transformée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "```ts\nconst { data, error, refresh } = await useAsyncData('times', fetchTimes)\n// server fixed; button calls refresh()\n```\nAprès un premier échec, refresh...",
+    "options": [
+      "Relit uniquement le cache",
+      "Efface la route",
+      "Reconstruit l'app",
+      "Réexécute fetchTimes et met à jour data/error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Refresh réexécute le handler, donc une récupération est possible car la récupération basée sur une fonction peut tourner à nouveau.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "```ts\nawait useAsyncData('profile', () => $fetch('/api/bad'))\n// handler responds 500\n```\nL'hydratation cliente voit la récupération comme...",
+    "options": [
+      "Un état d'erreur porté dans le payload/statut",
+      "Un succès avec un profil vide",
+      "Une redirection vers l'accueil",
+      "Rien, les erreurs disparaissent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les erreurs SSR se sérialisent dans l'état async, donc le client apprend l'échec car l'erreur fait partie du résultat.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "```ts\nconst results = []\n// two components call useAsyncData same key different handlers in one setup pass\n```\nLe résultat dédupliqué est typiquement...",
+    "options": [
+      "Deux entrées indépendantes sous une clé",
+      "Un résultat partagé pour la clé, les handlers ne vont pas tous deux jusqu'au bout",
+      "Un crash sur les clés dupliquées",
+      "Une fusion CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les appels de même clé partagent l'état, donc le registre réutilise une récupération car l'identité l'emporte sur les enregistrements dupliqués.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-async-data",
+    "topics": [
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useLazyFetch('/api/slow-report')\n```\nLors de la navigation, la page...",
+    "options": [
+      "Bloque jusqu'à la fin du rapport",
+      "Se valide sans attendre slow-report, les données se remplissent plus tard",
+      "Échoue car la récupération lazy est invalide",
+      "Pré-rend le rapport"
+    ],
+    "correctIndex": 1,
+    "explanation": "La récupération lazy se résout après la navigation, donc le shell se valide car le blocage a été désactivé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "performance"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "```ts\nconst api = $fetch.create({ baseURL: 'https://cms.example', headers: { 'x-locale': 'en' } })\nawait api('/pages/home')\n```\nLa requête cible...",
+    "options": [
+      "Une route nommée pages-home",
+      "/pages/home sur le serveur Nuxt uniquement",
+      "https://cms.example/pages/home avec l'en-tête x-locale",
+      "Rien, les instances ne peuvent pas appeler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les défauts d'instance préfixent et ajoutent l'en-tête, donc les appels héritent de la configuration car la fabrique les a capturés.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "```ts\nawait useFetch('/api/items', { query: { tags: ['a', 'b'], page: 2 } })\n```\nLa requête de l'URL est structurée comme...",
+    "options": [
+      "Ignorée, query nécessite des chaînes",
+      "tags=a,b-page2 brut",
+      "Uniquement un corps JSON",
+      "tags répété pour a et b, plus page=2, encodés par la couche"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les valeurs de requête en tableau se sérialisent par item, donc l'encodage est géré car les options sont des données structurées.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useFetch('/api/boats/1', { pick: ['name', 'seats'] })\n// API returns { name, seats, secretInternal }\n```\ndata.value contient...",
+    "options": [
+      "Uniquement name et seats",
+      "Tous les champs, secretInternal inclus",
+      "Uniquement secretInternal",
+      "Rien, pick vide les données"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pick sous-ensemble la réponse stockée, donc les champs supplémentaires tombent car le stockage conserve les clés sélectionnées.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "```ts\nawait useFetch('/api/me', {\n  onRequest({ options }) { options.headers = { Authorization: `Bearer ${token.value}` } }\n})\n```\nLe but de l'intercepteur est de...",
+    "options": [
+      "Rendre la réponse",
+      "Attacher le jeton courant avant l'envoi",
+      "Mettre le jeton en cache",
+      "Changer le chemin de l'URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les hooks de requête mutent les options sortantes, donc les identifiants voyagent car l'interception précède l'envoi.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "security"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "```ts\nconst { data } = await useFetch('/api/orders', { method: 'POST', body: { seats: 2 }, immediate: false })\n// later: execute()\n```\nQuand le POST se produit-il ?",
+    "options": [
+      "Au moment du build",
+      "Immédiatement dans setup",
+      "Uniquement lorsque execute() est appelé",
+      "Jamais, POST nécessite un formulaire"
+    ],
+    "correctIndex": 2,
+    "explanation": "immediate false diffère l'exécution, donc la mutation attend car setup n'a pas déclenché la requête.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "```ts\n// page SSR calls internal /api/clock via useFetch\n```\nComment l'appel côté serveur atteint-il Nitro ?",
+    "options": [
+      "Il échoue toujours côté serveur",
+      "Via le proxy du navigateur visiteur",
+      "Par résolution DNS vers lui-même nécessairement",
+      "Nuxt l'effectue en interne sans nécessiter une URL d'origine publique"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les appels internes sont raccourcis pendant le SSR, donc les URL relatives fonctionnent car le composable connaît le serveur local.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "```ts\nawait useFetch('/api/x', { onResponseError({ response }) { trackError(response.status) } })\n```\nUne réponse 500 déclenche...",
+    "options": [
+      "trackError(500), puis l'erreur remonte à l'appelant",
+      "Rien, les hooks d'erreur avalent les échecs",
+      "Automatiquement une redirection vers l'accueil",
+      "Une valeur de données réussie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les intercepteurs d'erreur observent les échecs, donc les effets de bord tournent car le rejet passe par le hook.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "```ts\nconst token = useCookie('session')\nconst { data } = await useFetch('/api/me', { headers: computed(() => ({ Authorization: token.value })) })\n```\nAprès un login qui fait tourner le cookie (re-récupération d'URL surveillée), les en-têtes...",
+    "options": [
+      "Restent avec le premier jeton indéfiniment",
+      "Utilisent la nouvelle valeur du jeton à la re-récupération",
+      "Deviennent un paramètre de route",
+      "Sont retirés par Nuxt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les en-têtes réactifs se recalculent par récupération, donc des identifiants frais s'appliquent car la source est suivie.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "security"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => $fetch('/upstream/report'))\n```\nPourquoi $fetch, et non useFetch, dans ce handler ?",
+    "options": [
+      "Les handlers ne peuvent pas récupérer",
+      "useFetch rend du HTML là",
+      "Les handlers ont besoin de promesses simples, les composables payload appartiennent au setup de l'app",
+      "$fetch est un composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les handlers serveur tournent hors du cycle de vie des composants, donc une récupération simple convient car l'état payload SSR y est sans rapport.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-fetch",
+    "topics": [
+      "use-fetch",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "```ts\nlet calls = 0\n// setup SSR and hydration both call useState('n', () => ++calls)\n```\nAprès hydratation, le total de calls est...",
+    "options": [
+      "0, les initialiseurs ne tournent jamais",
+      "2, l'initialiseur a tourné des deux côtés",
+      "1, le client réutilise la valeur serveur sérialisée",
+      "calls est undefined côté client"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'état sérialisé ignore l'initialisation cliente, donc la fabrique n'a tourné qu'une fois côté serveur car la réutilisation se fait par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "```ts\n// CompA: useState('shared', () => 'from-a')\n// CompB: useState('shared', () => 'from-b')\n```\nLes deux composants affichent...",
+    "options": [
+      "Une erreur sur les clés dupliquées",
+      "Chacun le résultat de son propre initialiseur",
+      "Un tableau des deux",
+      "La valeur créée en premier pour 'shared'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une clé se mappe vers un ref, donc les initialiseurs ultérieurs sont ignorés car l'identité existe déjà.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "```ts\nconst cart = useState('cart', () => [])\ncart.value.push({ id: 1 })\n```\nUn autre composant lisant cart voit...",
+    "options": [
+      "L'item poussé, même tableau réactif",
+      "Un tableau vide jusqu'au rechargement",
+      "Uniquement l'instantané serveur",
+      "Une copie figée à la création"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les refs partagés exposent un même proxy, donc la mutation est visible car les deux détiennent le même tableau réactif.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "```ts\nconst user = useState('user', () => null)\nuser.value = { name: 'Ada' }\n// full page reload, no persistence configured\n```\nAprès rechargement, user vaut...",
+    "options": [
+      "{ name: 'Ada' } restauré",
+      "null à nouveau depuis un initialiseur frais",
+      "L'utilisateur de la session précédente",
+      "undefined indéfiniment"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'état mémoire ne survit pas aux rechargements, donc l'initialiseur réamorce car le stockage n'a jamais été durable.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "state-management"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "```ts\n// SSR sets useState('visits', () => 0), increments during render\n// second concurrent request renders same page\n```\nLa valeur visits de la deuxième réponse est...",
+    "options": [
+      "Un compteur module global",
+      "Le compte de la première requête continué",
+      "Son propre compte démarrant à 0, les requêtes sont isolées",
+      "Partagé entre utilisateurs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les instances d'app par requête isolent l'état, donc les rendus concurrents ne fuient pas car chacun a son propre magasin.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "```ts\nconst copied = useState('theme', () => 'light').value\n// elsewhere theme changes to dark\n```\nLe composant affichant copied affiche...",
+    "options": [
+      "undefined",
+      "dark, les chaînes se synchronisent par magie",
+      "Une erreur",
+      "light, il détient un instantané détaché"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lire .value dans une variable simple capture les primitifs, donc des changements ultérieurs du ref sont invisibles car le lien a été coupé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "composables"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "```ts\n// feature X: useState('data', () => ({total: 1}))\n// feature Y: useState('data', () => ({name: 'x'}))\n```\nLa fonctionnalité Y lisant data trouve...",
+    "options": [
+      "La forme d'objet de la fonctionnalité X, une collision de clé",
+      "Son propre objet, les clés sont namespacées par fonctionnalité",
+      "Une forme fusionnée automatiquement",
+      "Un objet vide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des clés non namespacées aliassent un même emplacement, donc les formes se heurtent car l'identité est globale par clé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "```ts\nconst prefs = useState('prefs', () => ({ lang: 'en' }))\nprefs.value.lang = 'fr'\n```\nUn composant d'en-tête lisant prefs.value.lang affiche...",
+    "options": [
+      "en jusqu'au remontage",
+      "fr, mutation profonde via le proxy",
+      "Uniquement en rendu serveur indéfiniment",
+      "Une erreur, les écritures imbriquées sont bloquées"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les proxies réactifs suivent les écritures profondes, donc les lecteurs se mettent à jour car le même objet est partagé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "```ts\n// page A sets useState('draft', () => 'hello')\n// navigate (no reload) to page B with no such key yet\nconst d = useState('draft', () => 'empty')\n```\nLa page B lit d.value comme...",
+    "options": [
+      "undefined",
+      "empty, l'état se réinitialise par page",
+      "hello, la navigation cliente préserve l'état de l'app",
+      "Une valeur re-récupérée du serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La navigation cliente garde l'instance de l'app, donc l'état persiste entre pages car seuls les rechargements le réinitialisent.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "pages"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "```ts\n// SSR payload contains useState('cart-count', 3)\n// client setup: useState('cart-count', () => 0)\n```\nLa valeur hydratée est...",
+    "options": [
+      "undefined jusqu'à un clic",
+      "0 depuis l'initialiseur client",
+      "Les deux selon l'ordre de lecture",
+      "3 depuis le payload serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les entrées sérialisées surchargent les initialiseurs clients, donc l'hydratation adopte l'état serveur car les clés correspondent.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/composables/use-state",
+    "topics": [
+      "use-state",
+      "hydration"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "```ts\nconst lang = useCookie('lang', { default: () => 'en' })\n// user sets lang to fr, reloads\n```\nLe SSR au rechargement lit lang comme...",
+    "options": [
+      "Une valeur aléatoire fraîche",
+      "en, les défauts gagnent toujours",
+      "undefined, les cookies sont client-only",
+      "fr, le cookie arrive avec la requête"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'état cookie persiste et voyage, donc le SSR rend fr car la requête porte la préférence stockée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "```ts\nconst store = usePrefsStore()\nconst { theme } = storeToRefs(store)\n// another component calls store.setTheme('dark')\n```\ntheme se met à jour réactivement car...",
+    "options": [
+      "storeToRefs a renvoyé un ref vivant lié au magasin",
+      "Les copies déstructurées sont réactives quand même",
+      "Pinia sonde les composants",
+      "Le SSR a sérialisé dark"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les refs liés suivent les champs du magasin, donc des actions externes se propagent car la liaison a été préservée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "composables"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "```ts\nconst store = usePrefsStore()\nconst { theme } = store // plain destructure\n// store.setTheme('dark') elsewhere\n```\nLe theme local après l'action...",
+    "options": [
+      "Se met à jour automatiquement",
+      "Reste obsolète, la déstructuration simple a capturé la valeur",
+      "Lève une erreur",
+      "Devient dark via un cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "La déstructuration simple détache les primitifs, donc le suivi est perdu car la copie n'est pas un ref.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "```ts\n// @pinia/nuxt installed, action during SSR sets cart.count = 2\n// client component reads store after hydration\n```\nLe client lit count...",
+    "options": [
+      "undefined jusqu'à ce qu'une action se réexécute",
+      "0, les magasins se réinitialisent à l'hydratation",
+      "2, sérialisé par le module Pinia Nuxt",
+      "Une valeur serveur uniquement inaccessible"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'état initial se sérialise dans le payload, donc le magasin client démarre hydraté car le module relie les instances.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "```vue\n<!-- page A local ref open=false, navigates to B and back -->\n```\nLe ref local après le retour vaut...",
+    "options": [
+      "Sérialisé dans le payload",
+      "Préservé comme useState",
+      "Stocké dans un cookie",
+      "Réinitialisé, le composant de page s'est remonté frais"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'état local au composant meurt avec l'instance, donc naviguer ailleurs le jette car rien de partagé ne détient la valeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "```ts\nconst drawer = useState('drawer', () => false)\n// page A opens drawer, navigate to B (no reload)\n```\nLa page B voit drawer...",
+    "options": [
+      "true, useState persiste à travers la navigation cliente",
+      "false, l'état se réinitialise par page",
+      "undefined",
+      "Uniquement après le SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'état au niveau app survit au routage, donc B l'hérite car l'instance de l'app Nuxt persiste.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "```ts\n// preference must render correctly in SSR after reload\nconst theme = useCookie('theme', { default: () => 'light' })\n```\nUn utilisateur revenant avec un cookie dark, le thème du premier HTML est...",
+    "options": [
+      "light, puis bascule après le JS",
+      "dark, cookie lu pendant le SSR",
+      "Vide jusqu'à l'hydratation",
+      "light indéfiniment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cookies sont des données de requête, donc le SSR rend le choix stocké car le serveur le reçoit.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "```ts\n// simple shared counter composable wrapping useState('count')\n// two components increment via the composable\n```\nLes deux affichages restent synchronisés car...",
+    "options": [
+      "Le SSR les fusionne plus tard",
+      "Chacun a reçu sa propre copie du compteur",
+      "Ils lisent le même ref useState par clé",
+      "Les cookies synchronisent les comptes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une clé égale un ref, donc les incréments sont partagés car les deux consommateurs détiennent la même source réactive.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "```ts\nconst region = useCookie('region', { default: () => 'eu', maxAge: 60 * 60 * 24 * 30 })\n```\nmaxAge ici signifie que le cookie...",
+    "options": [
+      "Se renouvelle à chaque lecture",
+      "Est valide pour 30 requêtes serveur",
+      "Se pré-rend pendant un mois",
+      "Expire après 30 jours dans le navigateur"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxAge est une durée en secondes, donc la persistance prend fin selon le calendrier car le navigateur applique l'expiration.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "security"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "```ts\n// server action in Pinia store fetches user during SSR setup of a page\n```\nQu'est-ce qui doit exister pour que les composants clients le réutilisent ?",
+    "options": [
+      "La sérialisation @pinia/nuxt de l'état initial dans le payload",
+      "Un cookie par champ",
+      "Toujours une re-récupération cliente au montage",
+      "Du code manuel de miroir localStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sérialisation gérée par le module porte l'état à travers, donc la réutilisation se produit car l'hydratation adopte l'instantané du magasin payload.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/state-management",
+    "topics": [
+      "state-management",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "```ts\n// server/api/tickets/[id].get.ts\nreturn { id: getRouterParam(event, 'id') }\n// GET /api/tickets/007\n```\nL'id de la réponse est...",
+    "options": [
+      "\"007\" comme chaîne avec les zéros de tête",
+      "7 comme un nombre",
+      "undefined jusqu'au parsing",
+      "Le chemin complet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les segments de chemin sont du texte, donc les zéros de tête survivent car aucune coercition numérique n'a lieu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "```ts\nconst q = getQuery(event)\n// GET /api/items?tag=a&tag=b&page=2\nreturn { tags: q.tag, pageType: typeof q.page }\n```\nLe résultat est...",
+    "options": [
+      "tags \"a\" et page 2 numérique",
+      "tags ['a','b'] et pageType \"string\"",
+      "tags undefined, les répétitions sont invalides",
+      "page comme booléen true"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les clés répétées deviennent des tableaux et les scalaires restent des chaînes, donc les deux observations suivent car le parsing d'URL est textuel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler((event) => {\n  setResponseStatus(event, 201)\n  return { id: 42 }\n})\n```\nLe client reçoit...",
+    "options": [
+      "Une redirection vers /42",
+      "Toujours le statut 200",
+      "Le statut 201 avec le JSON { id: 42 }",
+      "Une page HTML"
+    ],
+    "correctIndex": 2,
+    "explanation": "setResponseStatus estampille la réponse sortante, donc la sémantique de création se combine avec le corps JSON car les deux sont définis sur l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "```ts\n// GET /api/users/7/posts/9\nreturn getRouterParams(event)\n```\nL'objet renvoyé est...",
+    "options": [
+      "L'objet d'en-têtes",
+      "{ id: '7/9' } combiné",
+      "Uniquement les valeurs de requête",
+      "Des captures au style { userId: '7', postId: '9' }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les params pluriels collectent chaque segment nommé, donc les ids imbriqués se déstructurent car la carte détient chaque capture.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => { throw createError({ statusCode: 409, statusMessage: 'Seat taken' }) })\n```\nL'appelant $fetch attrape une erreur avec...",
+    "options": [
+      "statusCode 409 et message Seat taken",
+      "Un objet vide résolu",
+      "Un succès 200",
+      "Uniquement un échec réseau générique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les erreurs serveur levées rejettent les récupérations clientes avec des métadonnées, donc l'appelant peut brancher car le statut voyage dans l'erreur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler(() => 42)\n// GET that route\n```\nLe corps de la réponse est...",
+    "options": [
+      "Une erreur JSON",
+      "42 comme corps texte/nombre simple",
+      "Toujours vide",
+      "Un composant rendu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les retours primitifs se sérialisent directement, donc les endpoints scalaires répondent avec la valeur car Nitro l'envoie comme corps.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "```ts\nconst { seats } = await readBody(event)\nif (typeof seats !== 'number') throw createError({ statusCode: 400 })\n```\nUn client POST { \"seats\": \"two\" }. Résultat ?",
+    "options": [
+      "201 créé",
+      "Une réservation pour deux",
+      "400, la validation rejette la chaîne seats",
+      "Une coercition silencieuse vers 2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les contrôles de type gardent la logique, donc une entrée malformée échoue tôt car les handlers ne doivent pas faire confiance aux payloads.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "validation"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "```ts\n// cached expensive report handler, maxAge 120\n// 100 requests arrive in one minute\n```\nLes calculs du rapport coûteux sont à peu près...",
+    "options": [
+      "Un par IP cliente nécessairement",
+      "Cent",
+      "Zéro, les handlers cachés ignorent le premier appel",
+      "Un seul dans la fenêtre TTL"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le rejeu dans le TTL sert les répétitions, donc le calcul s'effondre car l'enveloppe met en cache par route.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "```ts\nreturn { q: getQuery(event).q, id: getRouterParam(event, 'id') }\n// GET /api/items/9?q=hat\n```\nLa réponse est...",
+    "options": [
+      "{ q: 'hat', id: '9' } depuis des sources distinctes",
+      "{ q: '9', id: 'hat' } inversés",
+      "{ q: undefined, id: undefined }",
+      "Une erreur, les sources entrent en conflit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les params viennent du chemin et la requête du ?, donc chacun lit son propre canal car les helpers ciblent des parties distinctes de l'URL.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "```ts\nexport default defineEventHandler((event) => {\n  const body = await readBody(event)\n  return body.name\n})\n```\nPour POST { \"name\": \"Aurora\" } avec un await correct, renvoie...",
+    "options": [
+      "La chaîne de requête",
+      "\"Aurora\" depuis le corps JSON parsé",
+      "Une valeur d'en-tête",
+      "undefined toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "readBody parse les payloads JSON, donc les champs sont accessibles car le canal du corps a été lu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "api-handlers",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "```ts\n// middleware: event.context.requestId = 'r-7'\n// handler returns { id: event.context.requestId }\n```\nGET renvoie...",
+    "options": [
+      "{ id: undefined } le contexte est local au handler",
+      "{ id: 'r-7' } depuis le contexte d'événement partagé",
+      "Une valeur de cookie",
+      "Le nom du fichier middleware"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le contexte persiste dans le pipeline de requête, donc l'aval lit les écritures amont car les deux partagent l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "```ts\nsetHeader(event, 'X-Mode', 'a')\nsetHeader(event, 'X-Mode', 'b')\nreturn {}\n```\nL'en-tête de réponse X-Mode vaut...",
+    "options": [
+      "a et b combinés",
+      "a, b ajouté comme liste",
+      "b, set remplace la valeur précédente",
+      "Absent, set est pour la requête uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "setHeader écrase par nom, donc le dernier appel gagne car les en-têtes sont à valeur unique sous la sémantique set.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "```ts\nappendHeader(event, 'Set-Cookie', 'a=1')\nappendHeader(event, 'Set-Cookie', 'b=2')\nreturn {}\n```\nLa réponse porte...",
+    "options": [
+      "Un cookie combiné invalide",
+      "Uniquement b=2, append remplace",
+      "Aucun cookie, append est côté requête",
+      "Les deux en-têtes cookie comme valeurs séparées"
+    ],
+    "correctIndex": 3,
+    "explanation": "Append préserve les en-têtes multi-valeurs, donc les deux cookies sont expédiés car chaque appel ajoute une valeur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "security"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "```ts\nreturn getHeader(event, 'X-Request-Trace')\n// client sent x-request-trace: t-9\n```\nLe handler renvoie...",
+    "options": [
+      "t-9, la recherche d'en-tête est insensible à la casse",
+      "undefined, la casse doit correspondre exactement",
+      "La chaîne de requête",
+      "Un 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les noms d'en-têtes HTTP plient la casse, donc la recherche réussit car la casse n'est pas significative.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "```ts\nconst headers = readHeaders(event)\nreturn headers['accept-language']\n```\nLe client a envoyé Accept-Language: fr. Résultat...",
+    "options": [
+      "undefined, readHeaders est côté réponse",
+      "fr depuis la carte d'en-têtes normalisée",
+      "Le corps complet de la requête",
+      "en toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "readHeaders met les noms en minuscules dans un objet, donc la négociation de langue le lit car les clés sont normalisées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "```ts\n// logout handler\ndeleteCookie(event, 'session')\nreturn { ok: true }\n```\nL'effet navigateur est...",
+    "options": [
+      "Tous les cookies du navigateur supprimés",
+      "Le cookie devient un cookie de session indéfiniment",
+      "Cookie de session expiré/supprimé, les requêtes suivantes ne l'ont pas",
+      "Rien, delete est uniquement en mémoire serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La suppression envoie un cookie expiré, donc le navigateur retire ce nom car l'expiration ordonne la suppression.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "security"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "```ts\nsetCookie(event, 'prefs', 'dark', { path: '/', maxAge: 60 * 60 * 24 * 7 })\n```\nLe cookie...",
+    "options": [
+      "Devient un paramètre de requête",
+      "Ne vit que pendant ce rendu de réponse",
+      "Est httpOnly par supposition par défaut",
+      "Est stocké par le navigateur pendant une semaine au chemin racine"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un Set-Cookie serveur avec maxAge persiste côté client, donc des requêtes ultérieures le lisent car le navigateur le conserve.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "state-management"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "```ts\n// middleware branches: if (event.path.startsWith('/api/')) { /* api logic */ }\n```\nQuelles requêtes prennent cette branche ?",
+    "options": [
+      "Uniquement les chemins sous /api/, les autres passent",
+      "Chaque requête, pages incluses",
+      "Uniquement les requêtes POST",
+      "Aucune, path est indisponible"
+    ],
+    "correctIndex": 0,
+    "explanation": "event.path porte le pathname de l'URL, donc les contrôles de préfixe délimitent le middleware car les données de routage sont lisibles.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "```ts\nconst body = await readBody(event)\nreturn { echoed: body.title }\n// POST { \"title\": \"Aurora\" }\n```\nLa réponse est...",
+    "options": [
+      "{ echoed: undefined } le corps est la requête",
+      "{ echoed: 'Aurora' }",
+      "Une redirection",
+      "{ echoed: '' } parsing vide"
+    ],
+    "correctIndex": 1,
+    "explanation": "readBody parse le JSON en champs, donc title fait écho car le payload a été matérialisé.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "```ts\nsetCookie(event, 'session', token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/' })\n```\nPourquoi combiner ces flags pour une session ?",
+    "options": [
+      "Ils mettent le jeton en cache",
+      "Ils rendent le cookie public",
+      "Ils limitent l'accès script, le transport HTTPS uniquement et l'envoi cross-site",
+      "Ils pré-rendent le login"
+    ],
+    "correctIndex": 2,
+    "explanation": "La composition de flags durcit les sessions, donc le vol et le mésusage rétrécissent car chaque attribut ferme un canal.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/server",
+    "topics": [
+      "server-api",
+      "security"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "```ts\nconst schema = z.object({ email: z.string().email(), seats: z.number().int().min(1) })\n// POST { email: 'nope', seats: 2 } via readValidatedBody\n```\nLe résultat du handler est...",
+    "options": [
+      "Les seats sont contraints et l'email ignoré",
+      "201 avec un mauvais email stocké",
+      "400 erreur de validation, la réservation n'est pas créée",
+      "Une redirection vers l'inscription"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'échec du schéma rejette avant la logique, donc un email invalide arrête la création car la lecture validée lève une erreur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "```ts\nz.coerce.number().int().min(1)\n// form sends seats as \"3\"\n```\nLa valeur seats parsée est...",
+    "options": [
+      "Boolean true",
+      "La chaîne \"3\" rejetée",
+      "NaN toujours",
+      "Le nombre 3 après coercition"
+    ],
+    "correctIndex": 3,
+    "explanation": "La coercition convertit le texte explicitement, donc les calculs en aval sont numériques car le schéma a défini la conversion.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "```ts\ndefinePageMeta({ validate: (route) => /^\\d+$/.test(route.params.id) })\n// visit /items/abc\n```\nLa navigation...",
+    "options": [
+      "Échoue à la validation avec une erreur 404",
+      "Se rend quand même avec id abc",
+      "Redirige vers /items",
+      "Pré-rend abc"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une validation fausse rejette l'enregistrement, donc la page d'erreur répond car des params invalides ne doivent pas rendre la page.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "```ts\nconst { age } = await readBody(event)\nif (age === undefined) throw createError({ statusCode: 400, statusMessage: 'Age required' })\n```\nPOST {} donne à l'appelant $fetch...",
+    "options": [
+      "Un succès 201 avec un age undefined",
+      "Une erreur attrapée 400 Age required",
+      "Uniquement un crash serveur silencieux",
+      "Un rendu de page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les champs manquants échouent tôt avec un statut visible par le client, donc les appelants peuvent montrer le message car le rejet se propage.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "```ts\n// client form validates email, attacker posts directly with curl bypassing UI\n```\nQu'est-ce qui protège l'endpoint ?",
+    "options": [
+      "L'état désactivé du bouton",
+      "Les champs de formulaire cachés",
+      "Des contrôles schéma/manuels côté serveur à chaque requête",
+      "Le type=email du navigateur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les requêtes directes ignorent les règles d'UI, donc seule la validation serveur compte car la frontière réseau est le point d'application.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "```ts\nif (file.size > 5_000_000) throw createError({ statusCode: 413, statusMessage: 'Too large' })\n```\nUn téléversement de 8MB reçoit...",
+    "options": [
+      "Un succès partiel 200",
+      "Stocké puis avertissement",
+      "Une acceptation compressée automatiquement",
+      "Un rejet 413 avant que le travail de stockage continue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les gardes de taille rejettent tôt les payloads surdimensionnés, donc les ressources sont protégées car le contrôle précède le traitement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "```ts\nconst level = z.enum(['basic', 'pro'])\n// POST { level: 'enterprise' }\n```\nLe résultat validé est...",
+    "options": [
+      "Un rejet, enterprise est hors de l'énumération",
+      "Une coercition vers pro",
+      "Une acceptation comme niveau personnalisé",
+      "L'usage silencieux d'une valeur par défaut"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les énumérations mettent les valeurs en liste blanche, donc des niveaux inconnus échouent car seules les options nommées passent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "```ts\n// shared schema used in page for instant feedback and in handler via readValidatedBody\n// rule changes in one place only\n```\nL'effet est...",
+    "options": [
+      "Seul le client se met à jour",
+      "Les deux couches se mettent à jour de manière cohérente",
+      "Seul le serveur se met à jour",
+      "Les pages cessent de compiler"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une définition partagée ne peut pas diverger, donc le retour correspond à l'application car une seule source alimente les deux.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "typescript-support"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "```vue\n<p>{{ userComment }}</p>\n<!-- comment text is <script>alert(1)</script> -->\n```\nLa page rendue montre...",
+    "options": [
+      "Un commentaire vide",
+      "Une alerte en exécution",
+      "Un texte littéral échappé, aucune exécution de script",
+      "Le script comme composant"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'interpolation échappe le HTML, donc le balisage devient du texte car Vue traite les valeurs comme du texte par défaut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "security"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "```ts\n// handler checks seats > availableSeats and throws 422 'Not enough seats'\n```\nPourquoi 422 ici plutôt que 400 ?",
+    "options": [
+      "Les statuts sont des étiquettes interchangeables",
+      "422 signifie un crash serveur",
+      "400 est pour les routes",
+      "La syntaxe est fine mais la requête entre en conflit avec l'état/règles courants"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un conflit sémantique correspond à la sémantique unprocessable, donc les clients peuvent expliquer la disponibilité car l'échec est au niveau du domaine.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "validation",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "```vue\n<form @submit.prevent=\"save\"><input v-model=\"form.title\" /><button>Save</button></form>\n```\nSoumettre...",
+    "options": [
+      "Envoie toujours un GET à la même URL",
+      "Recharge la page nativement",
+      "Pré-rend le titre",
+      "Appelle save en JS sans rechargement du document"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le modificateur prevent arrête la soumission native, donc le handler possède le transport car l'app reste montée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "```ts\nconst { pending, execute } = useFetch('/api/booking', { method: 'POST', body: form, immediate: false })\n// button :disabled=\"pending\" @click=\"execute()\"\n```\nPendant la requête, le bouton...",
+    "options": [
+      "Est désactivé tant que pending vaut true",
+      "Soumet de manière répétée sans effet",
+      "Devient un lien",
+      "Masque le formulaire indéfiniment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pending lie l'état du contrôle, donc les doublons sont bloqués car l'UI reflète le travail en cours.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "```ts\nconst fd = new FormData()\nfd.append('title', 'Aurora')\nfd.append('ticket', file)\nawait $fetch('/api/tickets', { method: 'POST', body: fd })\n```\nLa lecture multipart côté serveur trouve...",
+    "options": [
+      "Uniquement des clés JSON",
+      "Le champ title Aurora et la partie fichier ticket",
+      "Uniquement des paramètres de requête",
+      "Rien, FormData nécessite du JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les parties multipart portent champs et fichiers, donc le serveur lit les deux car l'encodage sépare les parties par nom.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "```ts\nconst file = input.files[0]\nawait $fetch('/api/upload', { method: 'POST', body: { file } })\n// user chose no file\n```\nLe risque dans ce code est...",
+    "options": [
+      "Le serveur devine un fichier",
+      "Aucun, files[0] existe toujours",
+      "file est undefined et le téléversement n'a pas de sens/échoue",
+      "Cela devient le texte Aurora"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une sélection vide donne undefined, donc des téléversements non gardés cassent car il n'y a rien à envoyer.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "validation"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "```ts\ntry { await $fetch('/api/bookings', { method: 'POST', body: form }) }\ncatch (e) { fieldError.value = e.data?.message }\n```\nUn 422 du serveur affiche...",
+    "options": [
+      "Nécessairement une page d'erreur pré-rendue",
+      "Un état de succès vide",
+      "Uniquement un log console invisible pour les utilisateurs",
+      "Le message serveur à côté de la gestion du champ concerné"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les erreurs attrapées se mappent vers l'état d'UI, donc les utilisateurs voient la cause car le handler fait remonter le message.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "```vue\n<form @submit=\"save\">\n```\nSans .prevent dans une SPA Nuxt, soumettre...",
+    "options": [
+      "Déclenche la soumission/rechargement natif du navigateur au lieu de rester dans l'app",
+      "Est toujours intercepté automatiquement par le routeur Nuxt",
+      "Ne fait absolument rien",
+      "Pré-rend le formulaire"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les défauts non prévenus appartiennent au navigateur, donc le document se recharge car aucun handler n'a pris l'événement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "```ts\n// after successful POST\nform.title = ''; form.seats = 1; saved.value = true\n```\nPourquoi réinitialiser les champs ici ?",
+    "options": [
+      "Pour supprimer des données serveur",
+      "Pour présenter une entrée suivante propre et un état de succès",
+      "Pour effacer les cookies",
+      "Pour désactiver la validation"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'achèvement fait basculer l'UI, donc des valeurs obsolètes n'invitent pas à des envois dupliqués car le succès est accusé réception.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "```ts\nfd.append('email', form.email)\nfd.append('note', form.note)\n// server reads multipart fields\n```\nLe serveur peut lire note car...",
+    "options": [
+      "Les fichiers portent des champs texte",
+      "Les notes deviennent des paramètres de requête",
+      "Les parties nommées sont indexées dans le corps multipart",
+      "Le JSON est créé automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les noms de parties adressent les valeurs, donc les champs survivent au transport car multipart est un conteneur étiqueté.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "```vue\n<input v-model=\"form.email\" type=\"email\" required>\n```\nTaper puis lire form.email dans submit donne...",
+    "options": [
+      "L'élément d'entrée lui-même",
+      "L'adresse validée par le serveur",
+      "Toujours une chaîne vide",
+      "La valeur actuellement tapée depuis l'état réactif"
+    ],
+    "correctIndex": 3,
+    "explanation": "v-model synchronise l'état à chaque frappe, donc la soumission lit le texte vivant car la liaison reflète le champ.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "composables"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "```ts\nawait $fetch('/api/contact', { method: 'POST', body: { name: 'Ann', msg: 'Hi' } })\n```\nLe readBody serveur reçoit...",
+    "options": [
+      "Un objet { name: 'Ann', msg: 'Hi' }",
+      "Des paramètres de requête",
+      "Des parties de fichier FormData",
+      "Uniquement la chaîne name"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les corps JSON se parsent en objets, donc les champs arrivent structurés car l'encodage de contenu était JSON.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
+    "topics": [
+      "form-handling",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1301,
+    "type": "practical",
+    "question": "```ts\nuseSeoMeta({ title: 'Timetable', robots: 'noindex' })\n```\nLe head rendu inclut...",
+    "options": [
+      "Le titre Timetable et la meta robots noindex",
+      "Uniquement le titre, robots est ignoré",
+      "Automatiquement un lien canonique",
+      "Du JSON-LD par défaut"
+    ],
+    "correctIndex": 0,
+    "explanation": "useSeoMeta émet chaque champ mappé, donc robots se rend car le composable traduit les options en balises meta.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1302,
+    "type": "practical",
+    "question": "```ts\nuseSeoMeta({ ogType: 'article', ogTitle: 'Harbour news', ogUrl: 'https://example/news' })\n```\nUn crawler social lit...",
+    "options": [
+      "Uniquement le titre du document",
+      "Les balises og:type article, og:title et og:url",
+      "Par inférence par défaut une carte twitter",
+      "Les paramètres de route"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les options préfixées og deviennent des propriétés Open Graph, donc type/title/url apparaissent car le mapping est direct.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1303,
+    "type": "practical",
+    "question": "```ts\nuseHead({ htmlAttrs: { lang: 'fr' } })\n```\nLe document rendu commence par...",
+    "options": [
+      "Une meta nommée lang",
+      "<html uniquement dans le navigateur après l'hydratation",
+      "<html lang=\"fr\" ...>",
+      "Aucun changement de l'élément html"
+    ],
+    "correctIndex": 2,
+    "explanation": "htmlAttrs cible l'élément racine, donc la sortie SSR porte lang car la configuration du head s'applique à tout le document.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "i18n"
+    ]
+  },
+  {
+    "id": 1304,
+    "type": "practical",
+    "question": "```ts\nuseHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@type': 'Article' }) }] })\n```\nCeci injecte...",
+    "options": [
+      "Une définition de route",
+      "Un script de suivi exécutable",
+      "Une feuille de style",
+      "Un script JSON-LD de données structurées dans le head"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les entrées script de type ld+json intègrent des blocs de données, donc les parseurs de résultats enrichis peuvent les lire car le type marque le payload.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1305,
+    "type": "practical",
+    "question": "```ts\nuseSeoMeta({ twitterCard: 'summary_large_image', twitterTitle: 'Ferries' })\n```\nLe head contient...",
+    "options": [
+      "La meta twitter:card large-image et twitter:title",
+      "og:type forcé à website",
+      "Uniquement la description",
+      "Une balise canonique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les champs Twitter se mappent vers leurs noms meta, donc les cartes se rendent en grand car le composable les traduit.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1306,
+    "type": "practical",
+    "question": "```ts\nuseHead({ link: [{ rel: 'canonical', href: 'https://example.com/pricing' }] })\n```\nSur /pricing?plan=pro, ceci déclare...",
+    "options": [
+      "Une redirection vers plan=pro",
+      "L'URL tarifaire propre comme canonique malgré la variante de requête",
+      "Le chemin de requête comme maître",
+      "Aucun canonique, la requête le bloque"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le href canonique est explicite, donc les variantes se consolident vers l'URL déclarée car les crawlers honorent le lien.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1307,
+    "type": "practical",
+    "question": "```ts\nuseSeoMeta({ title: 'Guide', description: 'Install steps' })\n// page is SSR\n```\nUn curl de la page montre dans...",
+    "options": [
+      "Des commentaires CSS",
+      "Uniquement après l'exécution du JS",
+      "Le titre et la meta description du head de la première réponse",
+      "Du JSON d'API"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le SSR rend le head pendant le rendu serveur, donc curl voit les balises car elles font partie du document.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1308,
+    "type": "practical",
+    "question": "```vue\n<!-- layout useSeoMeta title 'Site', page useSeoMeta title 'Pricing' -->\n```\nL'onglet navigateur affiche...",
+    "options": [
+      "Un titre vide en conflit",
+      "Site, les layouts gagnent toujours",
+      "Site | Pricing concaténés",
+      "Pricing, l'appel au niveau page gagne dans la portée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les appels head imbriqués surchargent les défauts extérieurs, donc le titre de page prévaut car la proximité de portée décide la précédence.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1309,
+    "type": "practical",
+    "question": "```ts\nuseHead({ titleTemplate: (t) => `${t} - Ferry Tales` })\n// page title Timetables\n```\nLe titre du document devient...",
+    "options": [
+      "Timetables - Ferry Tales",
+      "Ferry Tales - Timetables",
+      "Timetables uniquement, les fonctions sont ignorées",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les templates fonction reçoivent le titre brut, donc un formatage personnalisé s'applique car le template est un callback.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1310,
+    "type": "practical",
+    "question": "```ts\nuseSeoMeta({ ogImage: '/og-ferries.jpg', ogImageAlt: 'Ferry at pier' })\n```\nL'aperçu social gagne...",
+    "options": [
+      "Un fichier image généré",
+      "L'URL og:image et le texte og:image:alt",
+      "Automatiquement une carte Twitter large",
+      "Seul le titre reste"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les champs image émettent les balises correspondantes, donc les aperçus s'illustrent correctement car le texte alt accompagne les métadonnées d'image.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/seo-meta",
+    "topics": [
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1311,
+    "type": "practical",
+    "question": "```ts\ndevtools: { enabled: false }\n// developer runs npx nuxi devtools\n```\nQuel est le but de le désactiver ici ?",
+    "options": [
+      "Les builds de production deviennent plus rapides par ce seul fait",
+      "Le panneau n'est pas exposé pour cette configuration dev",
+      "Les routes sont masquées du routeur",
+      "Les modules cessent de se charger"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le flag enabled contrôle la diffusion du panneau, donc le désactiver masque l'outil car l'exposition est opt-in.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1312,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi dev\n# terminal prints a DevTools URL\n```\nOuvrir cette URL...",
+    "options": [
+      "Construit la sortie de production",
+      "Déploie la preview",
+      "Montre le panneau DevTools connecté à l'app dev",
+      "Ouvre l'administration de la base de données"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le serveur dev affiche l'adresse du panneau, donc l'inspection commence là car l'outil est servi localement.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 1313,
+    "type": "practical",
+    "question": "```\n# DevTools Payload view for /times shows key ferry-times = [...]\n```\nUn développeur l'utilise pour vérifier...",
+    "options": [
+      "L'état Git",
+      "Le contenu du bundle CSS",
+      "L'usage CPU du serveur",
+      "Si les données horaires sérialisées ont réellement atteint le client"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les clés du payload sont inspectables, donc le flux de données est confirmé car DevTools lit l'état sérialisé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 1314,
+    "type": "practical",
+    "question": "```\n# @nuxt/image expected but <NuxtImg> is unresolved\n# developer opens Modules tab\n```\nQue vérifie-t-il ?",
+    "options": [
+      "Si le module image est enregistré/chargé",
+      "Si des images existent dans public",
+      "Le cache du navigateur",
+      "Les paramètres de route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Des composants non résolus signifient souvent des modules non chargés, donc l'onglet prouve l'enregistrement car les modules chargés sont listés.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "modules",
+      "image-module"
+    ]
+  },
+  {
+    "id": 1315,
+    "type": "practical",
+    "question": "```\n# /users/7 renders the wrong page\n# developer opens Pages/routes view\n```\nLa vue répond...",
+    "options": [
+      "Quel fichier CSS a gagné",
+      "Quel enregistrement de route a correspondu et ses paramètres",
+      "Quel cookie a été défini",
+      "Quel fournisseur d'image s'est chargé"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'inspection de route montre l'enregistrement apparié, donc une confusion de paramètre ou de fichier se résout car la correspondance est affichée.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1316,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi build\n# production preview\nexport default defineNuxtConfig({ devtools: { enabled: true } })\n```\nPourquoi le laisser activé en production est-il discutable ?",
+    "options": [
+      "Il minifie moins",
+      "Il désactive le SSR",
+      "Il peut exposer des internes de débogage aux visiteurs",
+      "Il casse les ressources"
+    ],
+    "correctIndex": 2,
+    "explanation": "Une exposition dev en production élargit la surface d'attaque, donc le défaut sensé est désactivé car l'outillage révèle des internes.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "security",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1317,
+    "type": "practical",
+    "question": "```\n# After navigation data looks stale\n# developer inspects payload keys in DevTools instead of adding logs\n```\nIl s'attend à trouver...",
+    "options": [
+      "Des secrets de configuration du build",
+      "Le code source du serveur",
+      "Des mots de passe utilisateur",
+      "Si la clé attendue détient des données sérialisées fraîches ou anciennes"
+    ],
+    "correctIndex": 3,
+    "explanation": "L'inspection du payload sépare les problèmes de récupération des problèmes de rendu car les valeurs stockées sont visibles.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "use-async-data"
+    ]
+  },
+  {
+    "id": 1318,
+    "type": "practical",
+    "question": "```\n# Timeline view shows a long task on page load\n```\nLa prochaine étape de diagnostic est de...",
+    "options": [
+      "Identifier quel travail bloque le thread principal en dev",
+      "Désactiver globalement le SSR",
+      "Supprimer des composants",
+      "Expédier plus vite en production"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les chronométrages pointent les phases lourdes, donc le profilage guide l'optimisation car le coupable est localisé.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "performance"
+    ]
+  },
+  {
+    "id": 1319,
+    "type": "practical",
+    "question": "```ts\n// module contributes a custom DevTools tab showing its cache\n```\nOù ce panneau apparaît-il ?",
+    "options": [
+      "Comme une route de page publique",
+      "Dans DevTools à côté des onglets intégrés",
+      "Uniquement dans les devtools CSS du navigateur",
+      "Dans .output"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les onglets de module hébergent dans le même panneau, donc l'état de la fonctionnalité est inspectable car les contributions sont cadrées par le shell.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools",
+      "modules"
+    ]
+  },
+  {
+    "id": 1320,
+    "type": "practical",
+    "question": "```\n# Versions in DevTools overview mismatch docs (Nuxt 3 vs project 4)\n```\nLe développeur apprend...",
+    "options": [
+      "Que les routes nécessitent un renommage",
+      "Que le CSS est cassé",
+      "Que les APIs suspectées peuvent ne pas exister dans cette version majeure",
+      "Que la base de données est en panne"
+    ],
+    "correctIndex": 2,
+    "explanation": "La visibilité des versions explique les fonctionnalités manquantes, donc une dérive de documentation est confirmée ou écartée car les versions majeures diffèrent.",
+    "docUrl": "https://nuxt.com/docs/4.x/api/commands/devtools",
+    "topics": [
+      "devtools"
+    ]
+  },
+  {
+    "id": 1321,
+    "type": "practical",
+    "question": "```bash\nPORT=8080 node .output/server/index.mjs\n```\nSur un hôte Node, ce serveur écoute sur...",
+    "options": [
+      "Le port 443 toujours",
+      "Le port 3000 codé en dur par Nuxt",
+      "Le port 8080 depuis l'environnement",
+      "Aucun port, serverless uniquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "La sortie node Nitro honore PORT, donc l'affectation par la plateforme fonctionne car l'exécution lit son environnement au démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nitro"
+    ]
+  },
+  {
+    "id": 1322,
+    "type": "practical",
+    "question": "```\nApp served under https://example.com/portal/ but built with default baseURL\nAssets request /_nuxt/... and 404\n```\nLe correctif est de reconstruire avec...",
+    "options": [
+      "Une route serveur",
+      "Uniquement un changement CSS",
+      "La suppression de .output",
+      "app.baseURL '/portal/' et un préfixage d'assets assorti"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les chemins préfixés doivent être figés dans les URL générées, donc un rebuild de configuration corrige car les références d'assets sont générées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1323,
+    "type": "practical",
+    "question": "```ts\n// server/api/health.get.ts returns { ok: true }\n```\nUne sonde post-déploiement vers /api/health vérifie...",
+    "options": [
+      "Que le serveur Nitro répond avec des handlers vivants",
+      "Le texte HTML de la page d'accueil",
+      "Le contenu de la base de données",
+      "Le commit Git"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un handler trivial prouve l'exécution, donc la disponibilité est contrôlée car la sonde exerce des chemins de code serveur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "server-routes"
+    ]
+  },
+  {
+    "id": 1324,
+    "type": "practical",
+    "question": "```bash\n# same .output artifact to staging and prod\nNUXT_PUBLIC_API_BASE=https://staging-api.example node .output/server/index.mjs\n```\nLa base d'API publique diffère car...",
+    "options": [
+      "L'artefact a été reconstruit par hôte",
+      "L'environnement d'exécution est injecté au démarrage du serveur par déploiement",
+      "Les navigateurs devinent l'hôte",
+      "Des variables CSS surchargent la configuration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un même artefact lit des environnements différents, donc le comportement se sépare par déploiement car la configuration d'exécution est une donnée de démarrage.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 1325,
+    "type": "practical",
+    "question": "```bash\nnpx nuxi preview\n```\nCette commande...",
+    "options": [
+      "Pré-rend uniquement",
+      "Démarre le serveur dev avec HMR",
+      "Sert le build de production localement pour un contrôle final",
+      "Publie automatiquement"
+    ],
+    "correctIndex": 2,
+    "explanation": "La preview cible .output, donc des problèmes propres à la production remontent car l'artefact tourne tel que déployé.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1326,
+    "type": "practical",
+    "question": "```\nLatest deploy is broken; previous .output artifact retained\n```\nLe rollback le plus rapide est...",
+    "options": [
+      "Reconstruire en mode dev",
+      "Éditer la source et espérer",
+      "Supprimer les variables d'environnement",
+      "Redéployer l'artefact précédent inchangé"
+    ],
+    "correctIndex": 3,
+    "explanation": "Des artefacts immuables reviennent proprement, donc redéployer les octets précédents restaure le service car rien ne les a mutés.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1327,
+    "type": "practical",
+    "question": "```ts\nnitro: { preset: 'static' }\n// app relies on POST /api/bookings at runtime\n```\nSur un hôte statique, les réservations...",
+    "options": [
+      "N'ont aucun handler vivant, le preset était faux pour cette app",
+      "Tournent dans le navigateur comme du code serveur",
+      "Deviennent des fichiers statiques par POST",
+      "Fonctionnent via des réécritures de fallback"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un hébergement statique n'exécute aucun handler, donc les APIs d'exécution disparaissent car le preset n'émet que des fichiers.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1328,
+    "type": "practical",
+    "question": "```bash\nnpm ci && npm run build\n# in CI, lockfile mismatched\n```\nComportement CI attendu avec npm ci...",
+    "options": [
+      "Mettre automatiquement à jour le lockfile",
+      "Échouer bruyamment au lieu d'installer silencieusement des versions différentes",
+      "Ignorer le build",
+      "Déployer quand même"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des installations propres appliquent le lock, donc des erreurs de décalage remontent car la reproductibilité est le but.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1329,
+    "type": "practical",
+    "question": "```ts\napp: { cdnURL: 'https://cdn.example/assets/' }\n```\nLes pages construites référencent les assets JS/CSS depuis...",
+    "options": [
+      "Des routes serveur",
+      "Uniquement la racine d'origine de l'app",
+      "L'origine CDN configurée pour les assets",
+      "Des URL de base de données"
+    ],
+    "correctIndex": 2,
+    "explanation": "cdnURL réécrit les URL d'assets générées, donc les fichiers statiques se chargent depuis le CDN car les builds émettent des références absolues.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1330,
+    "type": "practical",
+    "question": "```\nDeployed serverless function: first request after idle is slow\n```\nLa cause probable est...",
+    "options": [
+      "Le nommage des fichiers de route",
+      "L'expiration du HTML pré-rendu",
+      "La taille du cookie",
+      "Un cold start qui réveille l'instance de fonction"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les instances à la demande s'initialisent au premier impact, donc la latence grimpe car aucune exécution chaude n'attendait.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/deployment",
+    "topics": [
+      "deployment",
+      "nitro"
+    ]
+  },
+  {
+    "id": 1331,
+    "type": "practical",
+    "question": "```ts\nimport { setup, url } from '@nuxt/test-utils/e2e'\nawait setup({})\nconst data = await $fetch(url('/api/health'))\n```\nurl() fournit...",
+    "options": [
+      "Une réponse mockée",
+      "Une URL de production",
+      "Le chemin de fichier du handler",
+      "L'URL de base du serveur de test éphémère"
+    ],
+    "correctIndex": 3,
+    "explanation": "Setup assigne un port aléatoire, donc url() le résout car les tests doivent cibler l'écouteur réel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1332,
+    "type": "practical",
+    "question": "```ts\nconst wrapper = await mountSuspended(Counter)\nawait wrapper.get('button').trigger('click')\nexpect(wrapper.text()).toContain('1')\n```\nL'assertion prouve...",
+    "options": [
+      "Que la gestion du clic a mis à jour le texte réactif dans le contexte Nuxt",
+      "Que la sortie SSR avait 1",
+      "Que la route serveur fonctionne",
+      "Que le CSS s'est appliqué"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'interaction montée exerce la réactivité, donc le changement de texte valide le comportement car le harnais a exécuté le composant.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "components"
+    ]
+  },
+  {
+    "id": 1333,
+    "type": "practical",
+    "question": "```ts\nmockNuxtImport('useRoute', () => () => ({ params: { id: '7' } }))\n```\nLes composants sous test appelant useRoute voient...",
+    "options": [
+      "Toujours les vrais paramètres du routeur",
+      "params.id '7' depuis la fabrique mock",
+      "undefined, les mocks nécessitent des serveurs",
+      "Un composant de page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les mocks fabrique remplacent le composable, donc les tests contrôlent l'état de route car l'import est intercepté.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1334,
+    "type": "practical",
+    "question": "```ts\nregisterEndpoint('/api/ferries', () => [{ id: 1, name: 'MV Aurora' }])\n// component useFetch('/api/ferries')\n```\nLes données du composant sont...",
+    "options": [
+      "Vides car aucun serveur ne tourne",
+      "Une réponse de production en direct",
+      "La liste factice de ferries enregistrée",
+      "Un asset CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'enregistrement intercepte les récupérations en interne, donc la réponse factice coule car l'app de test la sert.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "use-fetch"
+    ]
+  },
+  {
+    "id": 1335,
+    "type": "practical",
+    "question": "```ts\nconst res = await $fetch(url('/api/missing'), { catch: true })\n```\nAvec une récupération catch-all, le test peut affirmer...",
+    "options": [
+      "Un 200 mocké",
+      "Uniquement un contenu HTML",
+      "Rien sur le statut",
+      "Le statut 404 depuis le routage du vrai serveur de test"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les réponses HTTP réelles portent un statut, donc les assertions vérifient les contrats car le serveur a réellement répondu.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1336,
+    "type": "practical",
+    "question": "```ts\n// Counter needs useState in setup\nconst wrapper = await mountSuspended(Counter)\n```\nComparé à un montage simple, ceci ajoute...",
+    "options": [
+      "Le contexte d'app Nuxt pour que useState fonctionne",
+      "Une vraie fenêtre navigateur",
+      "La sortie d'un build de production",
+      "Nécessairement une interception réseau"
+    ],
+    "correctIndex": 0,
+    "explanation": "Un montage conscient de Nuxt fournit les services de l'app, donc les composables se résolvent car le harnais amorce une instance d'app.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "use-state"
+    ]
+  },
+  {
+    "id": 1337,
+    "type": "practical",
+    "question": "```ts\nregisterEndpoint('/api/prices', { method: 'POST', handler: () => ({ saved: true }) })\n```\nUn $fetch POST dans le test reçoit...",
+    "options": [
+      "Un 405 car les endpoints sont GET uniquement",
+      "{ saved: true } depuis le handler enregistré",
+      "Des données amont en direct",
+      "Rien, l'enregistrement est en lecture seule"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un enregistrement conscient de la méthode émule les routes, donc les doubles POST répondent car les handlers définissent le comportement.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1338,
+    "type": "practical",
+    "question": "```ts\n// spec file named ferry.spec.ts in tests/\n```\nLa découverte Vitest...",
+    "options": [
+      "Nécessite un enregistrement manuel dans l'app",
+      "L'ignore sauf renommage en .test.vue",
+      "Le prend par le motif .spec.ts",
+      "Ne tourne qu'en production"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'inclusion glob repose sur une convention, donc le nommage compte car le runner collecte les chemins correspondants.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1339,
+    "type": "practical",
+    "question": "```vue\n<!-- component awaits useFetch in setup -->\nconst wrapper = await mountSuspended(Report)\n```\nImmédiatement après la résolution de mountSuspended...",
+    "options": [
+      "Le SSR doit d'abord tourner",
+      "La récupération est toujours en attente indéfiniment",
+      "Seul le fallback existe",
+      "Le setup async est terminé et les données sont rendues"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le montage suspendu attend l'achèvement de setup, donc les assertions voient des données stabilisées car la promesse s'est résolue.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "composables"
+    ]
+  },
+  {
+    "id": 1340,
+    "type": "practical",
+    "question": "```ts\nconst html = await $fetch(url('/'))\nexpect(html).toContain('Harbour Ferries')\n```\nCette assertion e2e vérifie...",
+    "options": [
+      "Que le HTML SSR du serveur de test contient le titre",
+      "Uniquement l'hydratation cliente",
+      "Un rendu de composant mocké",
+      "Des classes CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Récupérer le document exerce le rendu serveur, donc la présence du contenu est prouvée car la réponse est venue en HTTP.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/testing",
+    "topics": [
+      "testing",
+      "ssr"
+    ]
+  },
+  {
+    "id": 1341,
+    "type": "practical",
+    "question": "```ts\nimage: { presets: { card: { modifiers: { width: 640, format: 'webp' } } } }\n// <NuxtImg src=\"/x.jpg\" preset=\"card\" />\n```\nLe composant demande...",
+    "options": [
+      "Une variante WebP de 640px depuis le preset nommé",
+      "Le fichier original intact",
+      "Une route nommée card",
+      "Du CSS depuis le preset"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les modificateurs du preset s'appliquent par nom, donc la sortie est transformée car la configuration définit le bundle une fois.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1342,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/hero.jpg\" width=\"1200\" height=\"600\" fetchpriority=\"high\" />\n```\nPourquoi fetchpriority high ici ?",
+    "options": [
+      "Il désactive globalement le chargement lazy",
+      "Le hero est probablement l'élément LCP et doit se charger tôt",
+      "Il compresse davantage",
+      "Il définit le texte alt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les indices de priorité ordonnent les requêtes concurrentes, donc le hero gagne en bande passante car le navigateur a été informé de son importance.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 1343,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/team.jpg\" width=\"400\" height=\"400\" loading=\"lazy\" />\n<!-- below the fold in a long page -->\n```\nLe comportement de chargement est...",
+    "options": [
+      "Bloqué jusqu'au clic",
+      "Immédiat avec une haute priorité",
+      "Différé jusqu'à proximité du viewport par le chargement lazy",
+      "Bloqué côté serveur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les images lazy économisent la bande passante initiale, donc les fichiers sous le pli attendent car le navigateur dépriorise les chargements hors écran.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 1344,
+    "type": "practical",
+    "question": "```vue\n<NuxtPicture src=\"/banner.jpg\" width=\"1600\" height=\"900\">\n  <source media=\"(max-width: 700px)\" srcset=\"/banner-mobile.jpg\">\n</NuxtPicture>\n```\nUn téléphone de 390px affiche...",
+    "options": [
+      "Uniquement un placeholder",
+      "La bannière bureau recadrée par CSS uniquement",
+      "Les deux images empilées",
+      "La source mobile choisie par la condition media"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les sources picture font une direction artistique par viewport, donc le téléphone obtient son recadrage car la correspondance media le sélectionne.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "components"
+    ]
+  },
+  {
+    "id": 1345,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/photo.jpg\" width=\"800\" height=\"400\" densities=\"1x 2x\" />\n```\nSur un écran rétina 2x, le navigateur peut récupérer...",
+    "options": [
+      "La variante de densité 2x pour la netteté",
+      "Uniquement le fichier 1x agrandi",
+      "Deux copies affichées ensemble",
+      "Une miniature lazy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les candidats de densité permettent aux écrans capables de monter en gamme, donc la netteté correspond au matériel car srcset offre des variantes.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 1346,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/card.jpg\" width=\"600\" height=\"300\" fit=\"cover\" />\n```\nUne image carrée originale dans cette boîte sera...",
+    "options": [
+      "Déformée exactement en 2:1",
+      "Recadrée pour remplir le 2:1 plutôt qu'étirée",
+      "Toujours montrée avec de grandes bandes letterbox",
+      "Rejetée comme mauvais ratio"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le comportement cover recadre le débordement, donc la boîte se remplit sans distorsion car la gestion d'aspect est explicite.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 1347,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/logo.png\" alt=\"\" />\n<!-- decorative divider -->\n```\nUn alt vide signale correctement...",
+    "options": [
+      "Une image cassée",
+      "Toujours un bug d'alt manquant",
+      "Une image décorative à ignorer par les technologies d'assistance",
+      "Un échec SEO"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un alt vide est la convention décorative, donc les lecteurs d'écran l'ignorent car aucun sens n'est transmis.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module"
+    ]
+  },
+  {
+    "id": 1348,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/missing.jpg\" alt=\"Ferry timetable chart\" />\n```\nSi le fichier renvoie 404, les utilisateurs sans images obtiennent toujours...",
+    "options": [
+      "Un arrière-plan CSS",
+      "Absolument rien",
+      "La page d'erreur de route",
+      "La description alt du graphique manquant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le texte alt est le rendu de secours, donc le sens persiste car le texte remplace les visuels en échec.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1349,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/hero.jpg\" format=\"avif\" />\n```\nAvec des fallbacks Picture générés par NuxtImg, les navigateurs plus anciens...",
+    "options": [
+      "Peuvent toujours recevoir un format compatible depuis les sources",
+      "Ne rendent aucune image",
+      "Reçoivent des octets AVIF indépendamment",
+      "Voient toujours uniquement le texte alt"
+    ],
+    "correctIndex": 0,
+    "explanation": "La négociation de format garde des fallbacks, donc la capacité décide car les sources listent les alternatives dans l'ordre.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "components"
+    ]
+  },
+  {
+    "id": 1350,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/gallery.jpg\" placeholder />\n```\nPendant le chargement de l'image complète, les utilisateurs voient...",
+    "options": [
+      "Un trou vide et sautillant",
+      "Un placeholder minuscule flouté remplissant la boîte réservée",
+      "Uniquement le texte alt",
+      "La page d'erreur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les placeholders adoucissent le chargement perçu, donc la boîte au ratio réservé montre un aperçu car les dimensions ont été déclarées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/images",
+    "topics": [
+      "image-module",
+      "performance"
+    ]
+  },
+  {
+    "id": 1351,
+    "type": "practical",
+    "question": "```ts\nfonts: { families: [{ name: 'Inter', weights: [400, 700] }] }\n```\nLes pages utilisant Inter en gras récupéreront...",
+    "options": [
+      "Tous les poids Inter jamais créés",
+      "Les faces régulière et grasse nécessaires, pas chaque poids",
+      "Uniquement un fallback système",
+      "Une police depuis un CDN tiers à l'exécution"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les poids déclarés limitent les faces générées, donc le navigateur télécharge les fichiers nécessaires car l'énumération a élagué le reste.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1352,
+    "type": "practical",
+    "question": "```css\nbody { font-family: 'Inter', Arial, sans-serif; }\n```\nAvec @nuxt/fonts enregistrant Inter, si Inter ne se charge pas, le texte s'affiche en...",
+    "options": [
+      "Un serif forcé par le module",
+      "Rien, page vide",
+      "Arial puis le fallback générique sans-serif",
+      "La page d'erreur"
+    ],
+    "correctIndex": 2,
+    "explanation": "La pile descend en cas d'échec, donc un texte lisible persiste car les fallbacks sont ordonnés.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1353,
+    "type": "practical",
+    "question": "```ts\nfonts: { families: [{ name: 'Inter', display: 'swap' }] }\n```\nSur un réseau lent, les titres se rendent initialement en...",
+    "options": [
+      "Une image raster du texte",
+      "Invisible jusqu'à l'arrivée d'Inter",
+      "Inter instantanément depuis le texte serveur",
+      "Police de fallback, puis échange vers Inter une fois chargée"
+    ],
+    "correctIndex": 3,
+    "explanation": "Swap affiche d'abord le fallback, donc la lecture n'est pas bloquée car la police arrive de manière asynchrone.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1354,
+    "type": "practical",
+    "question": "```ts\nmodules: ['@nuxt/fonts']\nfonts: { families: [{ name: 'Roboto', provider: 'google' }] }\n```\nAu build avec auto-hébergement, les fichiers Roboto sont...",
+    "options": [
+      "Téléchargés/bundlés localement pour le site",
+      "Récupérés depuis Google à chaque requête visiteur",
+      "Ignorés sauf si le CSS les lie",
+      "Convertis en images"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fournisseur se résout au build et les assets se localisent, donc les appels tiers à l'exécution disparaissent car la diffusion est first-party.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1355,
+    "type": "practical",
+    "question": "```ts\nfonts: { adjustFontFallbacks: false }\n// Inter used in hero heading\n```\nLe compromis accepté ici est...",
+    "options": [
+      "Aucune police du tout",
+      "Plus de décalage de mise en page quand le fallback s'échange vers Inter",
+      "Un texte SSR plus rapide",
+      "Un HTML plus petit"
+    ],
+    "correctIndex": 1,
+    "explanation": "Des fallbacks non ajustés divergent en métriques, donc le reflux grandit car les tailles n'ont pas été alignées sur la vraie face.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1356,
+    "type": "practical",
+    "question": "```ts\nfamilies: [{ name: 'Fraunces', styles: ['normal', 'italic'] }]\n```\nUn titre italique...",
+    "options": [
+      "Tombe sur la police système serif italic",
+      "Synthétise toujours un oblique depuis le normal",
+      "Utilise la face italique si générée/chargée",
+      "Ne se rend pas"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les styles déclarés génèrent des faces correspondantes, donc le texte stylé utilise de vraies italiques car la famille les inclut.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1357,
+    "type": "practical",
+    "question": "```css\nh1 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }\n```\nSi seul le poids 400 a été configuré, les titres gras...",
+    "options": [
+      "Bloquent le rendu",
+      "Récupèrent automatiquement le 700 depuis Google à l'exécution",
+      "Se rendent en 400 fin",
+      "Peuvent synthétiser du gras ou retomber avec un décalage visible"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les poids manquants ne sont pas téléchargés, donc le navigateur simule ou retombe car seules les faces déclarées existent.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1358,
+    "type": "practical",
+    "question": "```\nSite is French-only, font configured with latin subset only\n```\nUn caractère de citation cyrillique inattendu...",
+    "options": [
+      "Retombe sur une autre police système pour ce glyphe",
+      "Casse toute la ligne",
+      "Se rend nécessairement en tofu dans la police de marque",
+      "Déclenche un échec SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le fallback par glyphe comble les lacunes, donc une couverture manquante dégrade localement car les piles de polices sont par caractère.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1359,
+    "type": "practical",
+    "question": "```ts\n// variable font family configured, CSS uses font-weight 100..900 range via one face\n```\nUn changement de poids dans l'UI coûte...",
+    "options": [
+      "Un nouveau fichier par poids",
+      "Aucun téléchargement supplémentaire, interpolation dans le navigateur",
+      "Un re-rendu serveur",
+      "Un changement de route"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les polices variables interpolent les axes, donc les poids sont gratuits après le téléchargement unique car le fichier encode la plage.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1360,
+    "type": "practical",
+    "question": "```css\n@font-face { font-family: 'Inter'; src: url(/fonts/inter.woff2) format('woff2'); }\n```\nAvec @nuxt/fonts gérant Inter, un @font-face écrit à la main...",
+    "options": [
+      "Désactive l'auto-hébergement",
+      "Est requis pour que le module fonctionne",
+      "Est une duplication inutile que le module émet déjà",
+      "Définit uniquement globalement le nom de famille"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les faces générées par le module couvrent l'enregistrement, donc les règles manuelles dupliquent car le pipeline possède la sortie @font-face.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1361,
+    "type": "practical",
+    "question": "```vue\n<!-- Parent.vue scoped -->\n<style scoped>.title { color: red; }</style>\n<!-- Child.vue renders <span class=\"title\"> internally -->\n```\nLe span interne de l’enfant est...",
+    "options": [
+      "Rouge uniquement sur le serveur",
+      "Rouge, les classes sont globales",
+      "Pas rendu rouge par le CSS à portée limitée du parent",
+      "Masqué par le CSS à portée limitée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les éléments internes de l’enfant n’ont pas l’empreinte du parent, donc la règle ne s’applique pas, car les attributs de portée sont propres à chaque composant.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 1362,
+    "type": "practical",
+    "question": "```vue\n<style scoped>\n.panel :deep(.inner) { border: 1px solid navy; }\n</style>\n```\nCeci met en forme...",
+    "options": [
+      "Les transitions de route",
+      "Uniquement l’élément .panel lui-même",
+      "Les .inner globaux partout",
+      "Les éléments .inner à l’intérieur des composants enfants au sein de .panel"
+    ],
+    "correctIndex": 3,
+    "explanation": ":deep franchit la frontière de portée, donc les éléments internes imbriqués correspondent, car l’exigence d’empreinte est abandonnée au-delà du combinateur.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 1363,
+    "type": "practical",
+    "question": "```vue\n<style module>.btn { padding: 8px; }</style>\n<template><button :class=\"$style.btn\">Go</button></template>\n```\n$style.btn se résout en...",
+    "options": [
+      "La classe hachée générée pour .btn",
+      "La chaîne littérale \"btn\" comme classe globale",
+      "Une route nommée btn",
+      "Un objet de style en ligne"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les liaisons de module associent les noms à des classes générées, donc les collisions sont évitées, car l’identifiant est réécrit.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 1364,
+    "type": "practical",
+    "question": "```ts\ncss: ['~/assets/base.css', '~/assets/theme.css']\n/* both: h1 { font-size: ... } equal specificity */\n```\nLa règle h1 gagnante provient de...",
+    "options": [
+      "base.css, le premier enregistré gagne toujours",
+      "theme.css, plus tard dans le tableau",
+      "Aucun des deux, l’ordre est ignoré",
+      "Les styles de composant à portée limitée"
+    ],
+    "correctIndex": 1,
+    "explanation": "À spécificité égale, c’est l’ordre des sources qui tranche, donc la feuille la plus tardive gagne, car la cascade est séquentielle.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1365,
+    "type": "practical",
+    "question": "```ts\ncss: ['some-lib/dist/lib.css', '~/assets/main.css']\n```\nLa première entrée...",
+    "options": [
+      "Crée une route pour lib.css",
+      "La récupère à l’exécution depuis un CDN",
+      "Regroupe cette feuille de style de la bibliothèque depuis node_modules",
+      "Échoue, car seuls les fichiers du projet sont autorisés"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins de paquet sont résolus par l’outil de regroupement, donc le CSS de la bibliothèque rejoint la cascade, car Vite l’importe.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1366,
+    "type": "practical",
+    "question": "```css\n/* app/assets/main.css */\n.hero { background-image: url('../img/hero.png'); }\n```\nAprès la compilation, l’URL d’arrière-plan émise...",
+    "options": [
+      "Est supprimée par Nuxt",
+      "Reste ../img/hero.png, littéralement cassée",
+      "Devient une route serveur",
+      "Pointe vers la copie traitée et hachée de la ressource"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les outils de regroupement réécrivent les références url(), donc les chemins émis sont valides, car les ressources sont copiées et renommées.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "performance"
+    ]
+  },
+  {
+    "id": 1367,
+    "type": "practical",
+    "question": "```ts\nuseHead({ link: [{ rel: 'stylesheet', href: '/vendor.css' }] })\n```\nD’où vient /vendor.css ?",
+    "options": [
+      "Un fichier public servi tel quel, non regroupé par la configuration css",
+      "La chaîne de traitement du tableau css",
+      "Un bloc de style de composant",
+      "Le stockage Nitro"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les liens de Head référencent directement des documents, donc aucun regroupement n’a lieu, car le href est servi tel quel.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "seo-meta"
+    ]
+  },
+  {
+    "id": 1368,
+    "type": "practical",
+    "question": "```vue\n<style lang=\"scss\">\n$brand: navy;\n.title { color: $brand; }\n</style>\n```\nAvec sass installé, la couleur du titre rendu est...",
+    "options": [
+      "Le texte littéral $brand",
+      "navy, issu de la variable compilée",
+      "Rouge par défaut",
+      "Sans style, scss non pris en charge"
+    ],
+    "correctIndex": 1,
+    "explanation": "La compilation Sass résout les variables, donc le CSS produit porte la valeur, car le prétraitement a été exécuté.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1369,
+    "type": "practical",
+    "question": "```vue\n<!-- Parent scoped: .card { margin: 12px; } -->\n<!-- Child root element has class card -->\n```\nLa racine de l’enfant...",
+    "options": [
+      "Devient un conteneur de route",
+      "L’ignore comme les éléments internes",
+      "Reçoit la marge, la racine hérite de la portée du parent",
+      "Perd ses propres classes"
+    ],
+    "correctIndex": 2,
+    "explanation": "La racine de l’enfant porte l’id de portée du parent pour la mise en page externe, donc .card s’applique, car la racine est marquée.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "components"
+    ]
+  },
+  {
+    "id": 1370,
+    "type": "practical",
+    "question": "```css\n/* public/print.css linked via useHead */\n@page { margin: 2cm; }\n```\nCe fichier est...",
+    "options": [
+      "Haché par l’outil de regroupement",
+      "Compilé automatiquement par Sass",
+      "Restreint à un composant",
+      "Servi tel quel depuis public, sans traitement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les ressources publiques contournent le traitement, donc les règles arrivent au navigateur telles qu’écrites, car la copie est littérale.",
+    "docUrl": "https://nuxt.com/docs/4.x/getting-started/styling",
+    "topics": [
+      "css",
+      "directory-structure"
+    ]
+  },
+  {
+    "id": 1371,
+    "type": "practical",
+    "question": "```ts\n// en message: greeting: \"Hello {name}\"\nconst { t } = useI18n()\nt('greeting', { name: 'Marta' })\n```\nLe résultat est...",
+    "options": [
+      "\"Marta Hello\" réordonné",
+      "\"Hello {name}\" inchangé",
+      "Uniquement un avertissement de clé manquante",
+      "\"Hello Marta\""
+    ],
+    "correctIndex": 3,
+    "explanation": "L’interpolation nommée remplit les espaces réservés, donc la chaîne rendue intègre la valeur, car la substitution a lieu à l’appel.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 1372,
+    "type": "practical",
+    "question": "```ts\n// message items: \"1 item | {count} items\"\nt('items', { count: 1 })\nt('items', { count: 5 })\n```\nLes sorties sont...",
+    "options": [
+      "La forme singulière pour 1, la forme plurielle avec 5 pour cinq",
+      "Le même texte deux fois",
+      "Des erreurs, les pluriels nécessitent des modules",
+      "Les compteurs ignorés dans la sortie"
+    ],
+    "correctIndex": 0,
+    "explanation": "La sélection du pluriel dépend du compteur, donc la grammaire change, car les formes séparées par une barre sont choisies selon le nombre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 1373,
+    "type": "practical",
+    "question": "```ts\n// fr lacks key 'tagline', en defines it, fallbackLocale en\n// active locale fr, template {{ t('tagline') }}\n```\nL’utilisateur voit...",
+    "options": [
+      "La clé brute tagline",
+      "La tagline anglaise par le repli",
+      "Un titre vide",
+      "Une page d’erreur serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "La locale de repli comble les manques, donc les traductions absentes se dégradent au lieu de casser, car la recherche se poursuit.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 1374,
+    "type": "practical",
+    "question": "```ts\n// current /en/about?from=nav, strategy prefix\nconst fr = useSwitchLocalePath('fr')\n```\nLe chemin fr est...",
+    "options": [
+      "/en/about inchangé",
+      "/fr seulement, route abandonnée",
+      "/fr/about en préservant la route, gestion des paramètres de requête selon l’usage du lien",
+      "Un objet de nom de route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les chemins de changement de locale reconstruisent la même route dans la locale cible, donc la destination reste équivalente, car seul le segment de locale change.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "pages"
+    ]
+  },
+  {
+    "id": 1375,
+    "type": "practical",
+    "question": "```ts\n// prefix_except_default, locales en default and fr\nlocalePath('product', { id: 5 })\n// active locale fr\n```\nLe chemin construit est...",
+    "options": [
+      "/product/5 littéral",
+      "/products/5 sans préfixe français alors que fr est actif",
+      "Une chaîne de requête ?id=5",
+      "/fr/products/5, chemin localisé de ce style avec le paramètre rempli"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les assistants de chemin localisé combinent le préfixe de stratégie avec les paramètres, donc des URL françaises apparaissent, car la locale active ajoute le préfixe.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1376,
+    "type": "practical",
+    "question": "```ts\n// detectBrowserLanguage true, browser prefers fr, strategy prefix_except_default\n// first visit to /\n```\nLe comportement attendu est...",
+    "options": [
+      "Une redirection ou une préférence place l’utilisateur dans la locale française",
+      "L’anglais toujours lors de la première visite",
+      "Une page de sélection de langue imposée",
+      "Une 404 pour la racine"
+    ],
+    "correctIndex": 0,
+    "explanation": "La détection lit la préférence du navigateur, donc le premier rendu se localise, car le module négocie avant le rendu.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "pages"
+    ]
+  },
+  {
+    "id": 1377,
+    "type": "practical",
+    "question": "```ts\n// messages: { home: { hero: { title: 'Welcome aboard' } } }\nt('home.hero.title')\n```\nLe résultat est...",
+    "options": [
+      "\"home.hero.title\" en sortie de clé manquante",
+      "\"Welcome aboard\", extrait de l’objet imbriqué",
+      "Une route /home/hero/title",
+      "Une erreur levée"
+    ],
+    "correctIndex": 1,
+    "explanation": "La notation pointée parcourt les messages imbriqués, donc la chaîne feuille se résout, car les clés sont des chemins dans l’objet.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 1378,
+    "type": "practical",
+    "question": "```ts\nlocales: [{ code: 'en', name: 'English' }, { code: 'fr', name: 'Français' }]\n// switcher iterates locales\n```\nLes libellés affichés sont...",
+    "options": [
+      "Les chemins de route",
+      "en et fr uniquement, les noms ignorés",
+      "English et Français selon le nom, les codes pilotent le routage",
+      "Des classes CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les locales sous forme d’objet portent des noms d’affichage, donc les sélecteurs s’étiquettent lisiblement, car l’interface utilise le nom tandis que les liens utilisent le code.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n"
+    ]
+  },
+  {
+    "id": 1379,
+    "type": "practical",
+    "question": "```ts\n// strategy no_prefix, active en at /about, setLocale('fr')\n```\nL’URL après le changement est...",
+    "options": [
+      "Accueil /",
+      "/fr/about avec préfixe",
+      "/about?locale=fr obligatoire",
+      "Toujours /about, les messages et le contexte passent en français"
+    ],
+    "correctIndex": 3,
+    "explanation": "La stratégie sans préfixe dissocie la locale de l’URL, donc les chemins restent en place, car le routage ne porte aucun segment de locale.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "pages"
+    ]
+  },
+  {
+    "id": 1380,
+    "type": "practical",
+    "question": "```ts\nconst { locale, setLocale } = useI18n()\nawait setLocale('fr')\n// strategy prefix_except_default, was /about in en\n```\nL’effet visible pour l’utilisateur inclut...",
+    "options": [
+      "Des messages en français et une URL /fr/about",
+      "Un simple changement de cookie, l’interface reste en anglais",
+      "Un redémarrage complet du serveur",
+      "Des messages en anglais sur une URL française"
+    ],
+    "correctIndex": 0,
+    "explanation": "setLocale met à jour la locale réactive et le routage localisé, donc le texte et le chemin s’alignent, car les deux suivent la nouvelle locale.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/modules/ecosystem",
+    "topics": [
+      "i18n",
+      "state-management"
+    ]
+  },
+  {
+    "id": 1381,
+    "type": "practical",
+    "question": "```vue\n<NuxtLink to=\"/reports\">Reports</NuxtLink>\n<!-- visible in viewport in production build, not clicked yet -->\n```\nQue peut faire NuxtLink avant tout clic ?",
+    "options": [
+      "Précharger le fragment et les données de reports lorsqu’il entre dans le champ de vision",
+      "Rendre la page reports invisible sur place",
+      "Pré-générer reports sur le serveur",
+      "Rien, le préchargement est uniquement manuel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les liens visibles se préchargent en production, donc la latence de navigation est masquée, car le chargement commence pendant l’attente.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "pages"
+    ]
+  },
+  {
+    "id": 1382,
+    "type": "practical",
+    "question": "```ts\nimport _ from 'lodash'\n// client plugin uses _.capitalize once\n```\nUn import plus précis pour la taille du paquet est...",
+    "options": [
+      "Importer depuis le fichier serveur",
+      "Importer uniquement l’utilitaire nécessaire afin que l’élimination du code inutilisé puisse écarter le reste",
+      "Intégrer toute la bibliothèque en CSS",
+      "Charger le greffon à la demande sur le serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les imports nommés permettent à l’outil de regroupement d’élaguer, donc le code livré rétrécit, car les fonctions inutilisées sont éliminées.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "plugins"
+    ]
+  },
+  {
+    "id": 1383,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/below-fold-1.jpg\" loading=\"lazy\" />\n<NuxtImg src=\"/below-fold-2.jpg\" loading=\"lazy\" />\n```\nLe chargement initial de la page devrait...",
+    "options": [
+      "Bloquer le rendu sur toutes les images",
+      "Télécharger d’abord toutes les images à égalité",
+      "Prioriser les ressources au-dessus de la ligne de flottaison, différer ces images",
+      "Ignorer complètement les images"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le report paresseux libère de la bande passante pour le premier rendu, donc le contenu visible l’emporte, car les fichiers hors écran attendent.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "image-module"
+    ]
+  },
+  {
+    "id": 1384,
+    "type": "practical",
+    "question": "```ts\n// page payload embeds a 200KB product catalogue in __NUXT_DATA__ though only 5 items render\n```\nLe symptôme de performance probable est...",
+    "options": [
+      "De meilleurs classements SEO directement",
+      "Une hydratation toujours plus rapide",
+      "Un paquet automatiquement plus petit",
+      "Un HTML SSR gonflé, un premier octet et une analyse plus lents"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un état sérialisé surdimensionné alourdit le document, donc la livraison et l’analyse ralentissent, car la charge utile voyage avec lui.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "payload-extraction"
+    ]
+  },
+  {
+    "id": 1385,
+    "type": "practical",
+    "question": "```vue\nconst Report = defineAsyncComponent(() => import('~/components/Report.vue'))\n<!-- shown only after a filter button -->\n```\nLe fragment de Report se télécharge...",
+    "options": [
+      "Lors du premier rendu du composant",
+      "Toujours avec le paquet d’entrée initial",
+      "Uniquement à la compilation",
+      "Jamais, async signifie inutilisé"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les composants asynchrones découpent les fragments, donc une interface conditionnelle diffère le téléchargement jusqu’à son affichage, car le montage déclenche l’import.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "components"
+    ]
+  },
+  {
+    "id": 1386,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/api/top-stories': { swr: 300 } }\n```\nUn pic de trafic en cinq minutes entraîne environ... exécutions du gestionnaire",
+    "options": [
+      "Une par visiteur",
+      "Une par fenêtre, les rejeux servent le pic",
+      "Trois cents par minute",
+      "Zéro après le premier déploiement, pour toujours"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le rejeu SWR absorbe les rafales, donc les exécutions sur l’origine s’effondrent, car les réponses en cache répondent aux répétitions.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "caching"
+    ]
+  },
+  {
+    "id": 1387,
+    "type": "practical",
+    "question": "```\n/output chunk for /admin is 900KB, initial route is 120KB\n```\nDécouper admin dans son propre fragment de route signifie...",
+    "options": [
+      "La page admin devient statique",
+      "Tout le monde télécharge tout de toute façon",
+      "Les visiteurs arrivant sur l’accueil évitent le téléchargement d’admin",
+      "L’hydratation est désactivée"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les fragments de route se chargent selon la destination, donc les pages lourdes sans rapport restent hors du coût d’entrée, car le découpage les isole.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "pages"
+    ]
+  },
+  {
+    "id": 1388,
+    "type": "practical",
+    "question": "```vue\n<!-- heavy globe widget behind a tab -->\n<LazyGlobe v-if=\"tab === 'globe'\" />\n```\nLe premier rendu sur l’onglet par défaut...",
+    "options": [
+      "Échoue sans WebGL sur le serveur",
+      "Inclut le code du globe quoi qu’il arrive",
+      "Pré-génère le globe",
+      "Exclut le fragment du globe jusqu’à l’ouverture de l’onglet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le rendu paresseux conditionnel diffère le fragment, donc le rendu par défaut reste léger, car le gadget se monte à la demande.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "components"
+    ]
+  },
+  {
+    "id": 1389,
+    "type": "practical",
+    "question": "```ts\n// /about prerendered and served by a CDN in front of the app\n```\nLes visites répétées de /about coûtent à l’origine...",
+    "options": [
+      "Rien par visite, les fichiers et le CDN répondent",
+      "Un rendu SSR complet à chaque fois",
+      "Une requête de base de données à chaque fois",
+      "Une régénération des données d’hydratation"
+    ],
+    "correctIndex": 0,
+    "explanation": "La livraison statique contourne le serveur, donc les répétitions sont gratuites, car la génération a eu lieu à la compilation.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1390,
+    "type": "practical",
+    "question": "```vue\n<NuxtImg src=\"/hero.jpg\" width=\"1600\" height=\"900\" fetchpriority=\"high\" />\n```\nL’indice de priorité dit au navigateur de...",
+    "options": [
+      "Le charger paresseusement sous la ligne de flottaison",
+      "Récupérer tôt cette image probablement LCP avant les autres",
+      "Sauter la compression",
+      "Le rendre sur le serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "L’ordre de priorité élève les ressources critiques, donc l’image principale obtient la bande passante, car le navigateur planifie selon l’indice.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/best-practices/performance",
+    "topics": [
+      "performance",
+      "image-module"
+    ]
+  },
+  {
+    "id": 1391,
+    "type": "practical",
+    "question": "```vue\n<div v-html=\"userBio\" />\n<!-- userBio contains <img src=x onerror=alert(1)> -->\n```\nRendre ceci est...",
+    "options": [
+      "Sûr, car Vue assainit v-html",
+      "Une faille XSS, le balisage et les gestionnaires s’exécutent",
+      "Échappé comme une interpolation",
+      "Du HTML réservé au serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "v-html fait confiance à son entrée, donc le balisage non assaini s’exécute, car l’insertion est brute par conception.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "components"
+    ]
+  },
+  {
+    "id": 1392,
+    "type": "practical",
+    "question": "```ts\n// signup stores: await hashPassword(password) in users.passwordHash\n// login verifies against the hash\n```\nUne fuite de base de données expose désormais...",
+    "options": [
+      "Les cookies de session",
+      "Les mots de passe en clair pour une connexion instantanée",
+      "Les hachages, pas les mots de passe en clair réversibles",
+      "Les secrets d’exécution"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les hachages salés résistent à l’inversion, donc les lignes fuies ne permettent pas directement le bourrage d’identifiants, car la vérification est à sens unique.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1393,
+    "type": "practical",
+    "question": "```ts\n// proxy handler reads user-supplied ?target= URL and $fetches it\n```\nLe risque est le SSRF, car un attaquant peut le pointer vers...",
+    "options": [
+      "Des fichiers CSS",
+      "Uniquement des sites publics par nécessité",
+      "Son propre navigateur",
+      "Des hôtes internes de métadonnées ou d’administration joignables depuis le serveur"
+    ],
+    "correctIndex": 3,
+    "explanation": "La sortie réseau du serveur atteint des réseaux de confiance, donc des cibles arbitraires sont dangereuses, car le récupérateur se trouve à l’intérieur du périmètre.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1394,
+    "type": "practical",
+    "question": "```ts\nrouteRules: { '/app/**': { headers: { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } } }\n```\nLes réponses de cette section gagnent...",
+    "options": [
+      "Des en-têtes contre le reniflage de type et de restriction du référent",
+      "L’authentification automatique",
+      "Le pré-rendu",
+      "Le chiffrement des cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les en-têtes des règles de route marquent les réponses, donc les protections du navigateur s’appliquent, car les métadonnées accompagnent chaque correspondance.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "nuxt-config"
+    ]
+  },
+  {
+    "id": 1395,
+    "type": "practical",
+    "question": "```ts\nsetCookie(event, 'session', id, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 })\n```\nEn HTTP simple (hors localhost), le navigateur...",
+    "options": [
+      "L’envoie quand même en ignorant secure",
+      "N’enverra pas le cookie Secure, la connexion semble ne pas persister",
+      "Met la page à niveau vers HTTPS",
+      "Le stocke côté serveur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les cookies Secure exigent un transport HTTPS, donc les déploiements HTTP les écartent, car l’attribut restreint le canal.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1396,
+    "type": "practical",
+    "question": "```ts\n// browser code: useRuntimeConfig().public.weatherKey used to call provider directly\n```\nPourquoi repenser cela comme un relais serveur ?",
+    "options": [
+      "Les fournisseurs interdisent fetch",
+      "Les navigateurs ne peuvent pas appeler des API",
+      "La configuration public est visible par chaque visiteur, clé incluse",
+      "Le SSR a besoin de la clé"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les valeurs publiques sérialisées sont publiées, donc la clé doit passer côté serveur derrière un gestionnaire, car l’exposition est totale.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "runtime-config"
+    ]
+  },
+  {
+    "id": 1397,
+    "type": "practical",
+    "question": "```ts\n// login handler counts failures per account and returns 429 after threshold\n```\nUn script attaquant essayant des milliers de mots de passe obtient...",
+    "options": [
+      "Des cookies de session à chaque tentative",
+      "Une connexion réussie au bout du compte",
+      "Une page de connexion pré-rendue",
+      "Une limitation 429 indépendante de toute interface client"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les compteurs serveur émoussent les devinettes, donc la force brute ralentit, car l’application de la règle se fait au niveau du point de terminaison.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "api-handlers"
+    ]
+  },
+  {
+    "id": 1398,
+    "type": "practical",
+    "question": "```vue\n<p>{{ comment }}</p>\n<!-- comment text: <b>hi</b> -->\n```\nLa sortie rendue est...",
+    "options": [
+      "Le texte littéral <b>hi</b> affiché, balises échappées",
+      "Le balisage hi en gras exécuté",
+      "Un élément image",
+      "Une alerte de script"
+    ],
+    "correctIndex": 0,
+    "explanation": "L’interpolation échappe, donc le balisage est un texte inerte, car Vue l’assigne comme contenu textuel.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "components"
+    ]
+  },
+  {
+    "id": 1399,
+    "type": "practical",
+    "question": "```ts\n// after successful login server issues a brand-new session cookie value\n```\nCette rotation protège contre...",
+    "options": [
+      "L’injection CSS",
+      "La fixation de session avec un id pré-planté",
+      "Un SSR lent",
+      "Le lien direct sur les images"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le changement de privilège invalide l’ancien identifiant, donc les id plantés perdent leur valeur, car l’authentification forge un état neuf.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
+    ]
+  },
+  {
+    "id": 1400,
+    "type": "practical",
+    "question": "```ts\n// handler: if (hostOf(target) !== 'allowed.example') throw 400\n// const data = await $fetch(target)\n```\nÀ quoi sert la vérification par liste d’autorisation ?",
+    "options": [
+      "Elle met en cache les réponses de la cible",
+      "Elle accélère la récupération",
+      "Elle limite la récupération côté serveur aux hôtes approuvés",
+      "Elle masque l’URL cible"
+    ],
+    "correctIndex": 2,
+    "explanation": "La validation de l’hôte est la frontière SSRF, donc seules les origines vérifiées sont récupérées, car toute sortie arbitraire est refusée.",
+    "docUrl": "https://nuxt.com/docs/4.x/guide/recipes/sessions-and-authentication",
+    "topics": [
+      "security",
+      "server-api"
     ]
   }
 ];
